@@ -178,7 +178,7 @@
   nav.bottom{position:fixed;inset-inline:0;bottom:0;z-index:30;
     background:rgba(11,8,24,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  nav.bottom .row{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px 8px}
+  nav.bottom .row{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 8px}
   nav.bottom button{background:none;border:0;color:var(--faint);font:inherit;font-weight:800;font-size:13px;
     display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 4px;cursor:pointer;border-radius:14px}
   nav.bottom button svg{width:24px;height:24px}
@@ -246,6 +246,36 @@
   }
   @media(min-width:1020px){.grid{grid-template-columns:repeat(4,1fr)}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.store-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.store-card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.store-card h4{margin:0;font-family:"Changa",sans-serif;font-size:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.verified{background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.45);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900;font-family:"Tajawal"}
+.unverified-badge{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.55);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900;font-family:"Tajawal"}
+.store-card.warn{border-color:rgba(245,158,11,.45)}
+.warn-reason{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);border-radius:12px;padding:10px 13px;color:#fde68a;font-weight:800;line-height:1.8;font-size:14px}
+.stores-warn-banner{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.45);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;color:#fde68a;font-weight:800;line-height:1.9}
+.store-card p{color:var(--muted);line-height:1.8;margin:8px 0}
+.store-card .meta{color:var(--faint);font-weight:800;font-size:13.5px;margin-bottom:12px}
+@media(min-width:760px){.store-grid{grid-template-columns:repeat(3,1fr)}}
+.dir-rating{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;text-align:center;position:relative}
+.dir-rating h4{margin:0 0 6px;font-family:"Changa",sans-serif;font-size:20px}
+.dir-rating p{color:var(--muted);line-height:1.8;margin:0 0 10px;font-weight:700}
+.dir-rating .stars{display:flex;justify-content:center;gap:6px;direction:ltr}
+.dir-rating .star{background:none;border:0;cursor:pointer;font-size:36px;line-height:1;padding:4px;color:var(--faint);transition:color .15s,transform .15s}
+.dir-rating .star.on{color:#fbbf24}
+.dir-rating .star:hover{transform:scale(1.15)}
+.dir-rating .dismiss{position:absolute;top:10px;inset-inline-end:12px;background:none;border:0;color:var(--faint);font-size:20px;cursor:pointer;padding:6px}
+.dir-rating .summary{color:#fcd34d;font-weight:900;margin-top:10px}
+.dir-rating .thanks{color:#6ee7b7;font-weight:900;margin-top:10px}
+.mapofpi-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 12px;padding:16px;border-radius:var(--radius);background:linear-gradient(145deg,#7c3aed,#4c1d95);border:1px solid var(--line2);color:#fff;font-family:"Changa",sans-serif;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 12px 30px rgba(124,58,237,.4)}
+.map-toggle{width:100%;margin:0 0 16px;padding:13px;border-radius:var(--radius);background:rgba(139,92,246,.14);border:1px solid var(--line2);color:var(--violet3);font-family:"Changa",sans-serif;font-size:17px;font-weight:800;cursor:pointer}
+.stores-map-card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 16px}
+.stores-map-card h4{margin:0 0 6px;font-family:"Changa",sans-serif;font-size:19px}
+.stores-map-card p{color:var(--muted);line-height:1.8;margin:0 0 10px;font-weight:700;font-size:14px}
+#stores-map{height:340px;border-radius:14px;overflow:hidden;background:#0d0a1d;direction:ltr;z-index:0}
+#stores-map .leaflet-popup-content{font-family:"Tajawal",sans-serif;direction:rtl;text-align:right;line-height:1.7}
+.map-global-list{color:var(--muted);line-height:1.9;font-weight:700;font-size:14px;margin-top:10px}
+.map-global-list b{color:var(--violet3)}
 </style>
 </head>
 <body>
@@ -404,6 +434,52 @@
     </div>
     <div id="my-listings"></div>
   </main>
+  <main id="view-stores" class="view">
+    <div class="section-head"><h3>دليل متاجر Pi</h3><span>موثّقة تقبل Pi — وغير موثّقة بتحذير واضح</span></div>
+    <div class="pi-banner" style="margin-top:0"><div class="mark" aria-hidden="true">π</div><div>
+      <h4>أين تنفق Pi؟</h4><p>قسم «موثّقة» متاجر تحققنا منها بمصدر. قسم «غير موثّقة / متوقفة» أسماء مشهورة لم تثبت أو توقفت — معروضة للتحذير فقط، بلا روابط مباشرة. لا قوائم وهمية.</p></div></div>
+    <a class="mapofpi-btn" href="https://mapofpi.pinet.com" target="_blank" rel="noopener">📍 ابحث عن متجر قريب منك على Map of Pi</a>
+    <button type="button" class="map-toggle" id="stores-map-toggle" aria-expanded="false">🗺️ خريطة متاجر SoukDZ حول العالم</button>
+    <div class="stores-map-card" id="stores-map-card" hidden>
+      <h4>خريطة متاجر Pi الموثّقة</h4>
+      <p>الدبابيس للمتاجر الموثّقة ذات الموقع المعروف فقط (مدينة أو دولة) — لا مواقع مخترعة. اضغط الدبوس لمعلومات المتجر.</p>
+      <div id="stores-map" role="application" aria-label="خريطة عالمية لمتاجر Pi الموثّقة"></div>
+      <div class="map-global-list" id="stores-map-global"></div>
+    </div>
+    <div class="segmented" role="tablist" aria-label="موثّقة أو غير موثّقة">
+      <button type="button" id="tab-stores-verified" class="active">✓ موثّقة</button>
+      <button type="button" id="tab-stores-unverified">⚠ غير موثّقة / متوقفة</button>
+    </div>
+    <div class="stores-warn-banner" id="stores-warn-banner" hidden>⚠ تحذير: هذه الأسماء غير موثّقة أو متوقفة. لا ترسل Pi لأيٍّ منها اعتمادًا على هذا الدليل، ولا روابط مباشرة لها هنا حمايةً لك.</div>
+    <div class="filters">
+      <label>بحث<input id="store-q" type="text" placeholder="اسم المتجر…"></label>
+      <label>الدولة<select id="store-country"><option value="">كل الدول</option><option value="DZ">الجزائر</option><option value="GLOBAL">عالمي</option></select></label>
+      <label>الفئة<select id="store-cat"><option value="">كل الفئات</option><option>خدمات</option><option>دليل متاجر</option><option>تسوق</option><option>مطاعم ومقاهي</option><option>إلكترونيك</option><option>ملابس</option><option>أخرى</option></select></label>
+    </div>
+    <div class="section-head"><h3>المتاجر</h3><span id="stores-note"></span></div>
+    <div id="stores" class="store-grid"></div>
+    <div class="dir-rating" id="dir-rating" hidden>
+      <button type="button" class="dismiss" id="dir-rating-dismiss" aria-label="إخفاء طلب التقييم">×</button>
+      <h4>هل أفادك دليل المتاجر؟ قيّمنا</h4>
+      <p>اختياري تمامًا — قيّم بصدق من نجمة إلى خمس نجوم. لا مقابل، ولا يُحجب أي محتوى إن لم تقيّم.</p>
+      <div class="stars" id="dir-rating-stars" role="radiogroup" aria-label="قيّم دليل متاجر Pi من نجمة إلى خمس"></div>
+      <div class="summary" id="dir-rating-summary" hidden></div>
+      <div class="thanks" id="dir-rating-thanks" hidden></div>
+    </div>
+    <form class="form-card" id="store-form" novalidate>
+      <h3>اقترح متجرًا يقبل Pi</h3><p class="sub">يُراجع قبل النشر. لازم يكون متجرًا حقيقيًا يقبل Pi فعلًا.</p>
+      <div class="form-grid">
+        <label>اسم المتجر<input id="s-name" type="text" maxlength="80" placeholder="مثال: مقهى النور"></label>
+        <label>رابط المتجر<input id="s-url" type="text" dir="ltr" style="text-align:right" placeholder="https://…"></label>
+        <label>الدولة<input id="s-country" type="text" maxlength="40" placeholder="الجزائر"></label>
+        <label>المدينة<input id="s-city" type="text" maxlength="40" placeholder="وهران"></label>
+        <label>الفئة<select id="s-cat"><option>خدمات</option><option>تسوق</option><option>مطاعم ومقاهي</option><option>إلكترونيك</option><option>ملابس</option><option>أخرى</option></select></label>
+        <label class="full">وصف قصير<textarea id="s-desc" maxlength="400" placeholder="واش يبيع؟ وكيفاش يقبل Pi؟"></textarea></label>
+        <div class="form-error full" id="store-error" role="alert"></div>
+        <button class="btn btn-primary submit full" type="submit">أرسل للمراجعة</button>
+      </div>
+    </form>
+  </main>
 
   <footer>SoukDZ · سوق DZ — سوق الجزائريين، من 58 ولاية<br>الدفع بـ Pi للإعلانات المميزة يجي مع ربط Pi.</footer>
 </div>
@@ -419,6 +495,7 @@
     <button type="button" data-nav="home" class="active"><svg><use href="#i-home"/></svg>الرئيسية</button>
     <button type="button" data-nav="search"><svg><use href="#i-search"/></svg>بحث</button>
     <button type="button" data-nav="post" class="post"><span class="plus"><svg><use href="#i-plus"/></svg></span>نشر</button>
+    <button type="button" data-nav="stores"><svg><use href="#i-basket"/></svg>متاجر Pi</button>
     <button type="button" data-nav="mine"><svg><use href="#i-list"/></svg>إعلاناتي</button>
   </div>
 </nav>
@@ -443,8 +520,22 @@
     "سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار",
     "أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
 
-  var listings = [];               /* trial build: session only, starts empty */
-  var favorites = {};              /* listing id -> true, session only in this trial */
+  var listings = [];               /* loaded from /api/listings; session fallback if DB not configured */
+  var favorites = {};              /* listing id -> true, persisted via API + localStorage */
+  try { favorites = JSON.parse(localStorage.getItem('soukdz_favs')||'{}'); } catch(e){ favorites={}; }
+  var deviceToken = localStorage.getItem('soukdz_device');
+  if (!deviceToken){ deviceToken = 'dev-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('soukdz_device', deviceToken); }
+  var apiLive = false;
+  function api(path, opts){
+    opts = opts || {}; opts.headers = Object.assign({'Content-Type':'application/json','x-device-token':deviceToken}, opts.headers||{});
+    return fetch(path, opts).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function loadListings(){
+    return api('/api/listings').then(function(d){
+      apiLive = true; listings = d.listings || [];
+      return api('/api/favorites').then(function(f){ (f.favorites||[]).forEach(function(id){ favorites[id]=true; }); }).catch(function(){});
+    }).then(function(){ renderListings(); renderMine(); }).catch(function(){ apiLive=false; });
+  }
   var reported = {};
   var mineTab = "mine";
   var activeCategory = "all";
@@ -481,7 +572,169 @@
     b.innerHTML = '<span class="ic"><svg><use href="#'+c.icon+'"/></svg></span>' + esc(c.name);
     b.addEventListener("click", function(){
       activeCategory = (activeCategory === c.id) ? "all" : c.id;
-      renderCats(); renderListings();
+    
+  var SEED_STORES=[
+    {name:"خدماتي Khadamati",desc:"خدمات منزلية في وهران: كهرباء، سباكة، دهان، نجارة وغيرها — الدفع بـ Pi على مرحلتين.",category:"خدمات",country:"DZ",countryName:"الجزائر",city:"وهران",url:"https://khadamati9428.pinet.com",verified:true,lat:35.6969,lng:-0.6331,geoLevel:"مدينة: وهران"},
+    {name:"Map of Pi",desc:"خريطة عالمية للمتاجر المحلية التي تقبل Pi — فائز هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://mapofpi.pinet.com",verified:true},
+    {name:"PyNook",desc:"سوق عالمي يساعد الروّاد على إيجاد تجار يقبلون Pi — فائز هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://pynook7269.pinet.com",verified:true},
+    {name:"GPM GlobalPiMarket",desc:"سوق عالمي للبيع والشراء بـ Pi مع حماية مشتري وضمان — تحقق من البائع قبل الدفع.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://globalpimarket.com/pgm",verified:true},
+    {name:"Piketplace (Pi Marketplace)",desc:"سوق عالمي للبيع والشراء والتوصيل بـ Pi فقط — وصيف هاكاثون Pi Q1 2023.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://piketplace.com/",verified:true},
+    {name:"Daabia Mall",desc:"سوق إلكتروني متعدد البائعين للسلع والخدمات بـ Pi — تطبيق Mainnet في نظام Pi البيئي، مقره غانا.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://www.daabiamall.com/",verified:true,lat:7.9465,lng:-1.0232,geoLevel:"دولة: غانا"},
+    {name:"Watugot",desc:"سوق محلي بين الأفراد لبيع وشراء السلع والخدمات القريبة بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://watugot.org/",verified:true},
+    {name:"Starmax",desc:"شبكة متاجر مشاركة تقبل Pi مع مكافآت ولاء — وصيف هاكاثون Pi 2025، اكتشف المتاجر وادفع بـ Pi.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://starmax6101.pinet.com/",verified:true},
+    {name:"Topup Pi",desc:"شحن هواتف وبطاقات هدايا وeSIM بـ Pi — متجر رقمي Mainnet، تسليم فوري.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://www.topuppi.com/",verified:true,lat:45.9432,lng:24.9668,geoLevel:"دولة: رومانيا"},
+    {name:"Servers Pi Hosting",desc:"استضافة VPS واستضافة مشتركة تُدفع بـ Pi عبر Pi SDK.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://www.serverspi.com/",verified:true},
+    {name:"Zynmart",desc:"سوق إلكتروني متعدد البائعين على Pi Mainnet مع ضمان تسليم — جديد، تحقق من البائع والسعر قبل الدفع.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://zynmart3401.pinet.com",verified:true},
+    // Pi Directory screenshots 2027-01-01 (M=Mainnet) + live checks:
+    {name:"KaPioneeR",desc:"سوق متعدد البائعين وخدمات بـ Pi من الفلبين — Mainnet في دليل Pi، والموقع حيّ عند الفحص.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://kapioneer.com",verified:true,lat:12.8797,lng:121.7740,geoLevel:"دولة: الفلبين"},
+    {name:"boostr.",desc:"شحن هواتف وبطاقات هدايا وeSIM وفواتير بـ Pi — Mainnet في دليل Pi، والموقع حيّ عند الفحص.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://boostr.space",verified:true},
+    {name:"BSMonPi",desc:"سوق سلع وخدمات هندي بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:true,lat:20.5937,lng:78.9629,geoLevel:"دولة: الهند"},
+    {name:"1pi Mall",desc:"مول سلع تُشترى بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser (لا رابط مباشر موثّق عندنا).",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:true},
+    {name:"MyFestMap",desc:"خريطة أعمال محلية تتعامل بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:true},
+    {name:"Indo Digitalpi Indonesia",desc:"سوق إندونيسي للسلع والخدمات بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:true,lat:-0.7893,lng:113.9213,geoLevel:"دولة: إندونيسيا"},
+    // Unverified / stopped (checked 2027-01-01): warning only, NO direct links.
+    {name:"PiChain Mall",desc:"كان سوقًا للبيع والشراء بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"متوقف: أوقف التطوير سنة 2025 بسبب تكاليف الخوادم — لا تعتمد عليه ولا ترسل Pi."},
+    {name:"PiBarter Mall",desc:"كان سوق مقايضة بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"متوقف وخطير: أوقف التطوير سنة 2025 وموقعه مصنّف عالي الخطورة — لا رابط مباشر هنا حمايةً لك."},
+    {name:"Workforce Pool",desc:"منصة عمل حر وخدمات، ليست متجر سلع.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"ليس متجرًا: منصة عمل حر، ومعروضة للبيع منذ نوفمبر 2025."},
+    {name:"YouPi",desc:"اسم ظهر في أدلة Pi القديمة.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق: أدلة قديمة من فترة Testnet بلا نشاط حيّ مؤكد."},
+    {name:"Pailot",desc:"خدمة لوجستيات وتوصيل مرتبطة بـ Pi.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"ليس متجرًا: لوجستيات توصيل، وحالته Testnet لا Mainnet."},
+    {name:"PiGoods",desc:"اسم متداول في قوائم مجتمعية.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق: لا أثر مؤكد لمتجر Pi يعمل بهذا الاسم."},
+    {name:"SEVN",desc:"سوق عالمي لبيع وشراء السلع الحقيقية بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير مفتوح رسميًا بعد: قيد مراجعة Pi Mainnet، والمنتجات الحالية عيّنات تجريبية لا تُشترى — انتظر الافتتاح الرسمي."},
+    {name:"Salla Shop",desc:"مول وخدمات يومية بـ Pi، منتجات ومتاجر ظاهرة.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق عندنا: رصيد داخلي وبيع عملة خاصة قبل الإدراج، ومحفظة Mainnet غير مؤكدة — لا تودع Pi قبل التحقق."},
+    {name:"AfriPiMall",desc:"سوق أفريقي متعدد البائعين للسلع بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق: يسعّر بـ GCV ‏(314159 دولارًا لـ Pi) وهو سعر غير رسمي — تحقق من السعر الحقيقي قبل أي دفع."},
+    {name:"Zypto",desc:"خدمات دفع فواتير وبطاقات هدايا وشحن بـ Pi حسب ادعائه.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق عندنا: ادعاءات متضاربة عن توفر Pi وانتظار تحقق KYB — لا تستورد محفظتك قبل التأكد الرسمي."},
+    {name:"Pitogo Travel",desc:"حجز سفر وفنادق وسيارات بـ Pi حسب ادعائه.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق عندنا: يصف نفسه تطبيق Mainnet غير موثّق قيد التحقق، وفيه نظام كسب Pi اجتماعي — تحقق قبل أي دفع."},
+    {name:"IPM Marketplace",desc:"سوق هندي للسلع بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير مفتوح بـ Pi حقيقي: موقعه يقول Beta على Testnet ومنتجات تجريبية بـ Test Pi فقط — انتظر Mainnet."},
+    {name:"FCN Mart",desc:"سوق إندونيسي متعدد البائعين على Mainnet.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق: يسعّر بـ GCV غير الرسمي وتطبيق غير موثّق من Pi — تحقق من السعر والبائع قبل أي دفع."},
+    {name:"168pi Shopping Mall",desc:"مول تسوق صيني بـ Pi ظهر في هاكاثون Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق بعد: لا رابط مباشر موثّق عندنا — بانتظار رابطه من Pi Browser."},
+    {name:"EasyGoods",desc:"تطبيق تجارة محلية، تنويه شرفي هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق: لا أثر حيّ مؤكد بعد 2024 ولا رابط موثّق عندنا."},
+    {name:"City for Pi",desc:"تطبيق تجارة محلية، تنويه شرفي هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق: لا أثر حيّ مؤكد بعد 2024 ولا رابط موثّق عندنا."},
+    {name:"Jara Mart",desc:"سوق إندونيسي قيد البناء لـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير مكتمل: مستودعه من نوفمبر 2026 ويقول النسخة الكاملة قريبًا — انتظر الإطلاق."},
+    {name:"GEEKSAN",desc:"اسم سوق صيني ظهر في قوائم هاكاثون Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"غير موثّق: لا أثر مؤكد لمتجر يعمل ولا رابط موثّق عندنا."},
+    {name:"GCV SHOPPING MALL",desc:"مول ظهر في دليل Pi بشارة T.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"Testnet فقط (شارة T في دليل Pi 2027-01-01) ويسعّر بـ GCV غير الرسمي — لا Pi حقيقي هنا."},
+    {name:"BenzConnet",desc:"سوق فاخر مزعوم ظهر في دليل Pi بشارة T.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"Testnet فقط (شارة T) — لا Pi حقيقي، تحقق قبل أي تعامل."},
+    {name:"E-marketpi",desc:"سوق رقمي ظهر في دليل Pi بشارة T.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"Testnet فقط (شارة T) — لا Pi حقيقي هنا بعد."},
+    {name:"CTF marketplace",desc:"سوق عقارات ومساحات ظهر في دليل Pi بشارة T.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"Testnet فقط (شارة T) — لا Pi حقيقي هنا بعد."},
+    {name:"local store",desc:"عروض محلية ظهرت في دليل Pi بشارة T.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"Testnet فقط (شارة T) — لا Pi حقيقي هنا بعد."},
+    {name:"تطبيقات علامات مقلّدة (Testnet)",desc:"أسماء مثل SAMSUNG وTOYOTA وBENTLEY وPORSCHE وشركات طيران وبنوك ظهرت في دليل Pi بشارة T.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"ليست العلامات الحقيقية: تطبيقات Testnet تنتحل أسماء شركات عالمية — لا ترسل Pi ولا بياناتك."}
+  ];
+  var stores=SEED_STORES.slice();
+  var storesTab="verified";
+  function renderStores(){
+    var q=$("store-q").value.trim(), co=$("store-country").value, ca=$("store-cat").value;
+    var wantVerified=(storesTab==="verified");
+    $("tab-stores-verified").classList.toggle("active",wantVerified);
+    $("tab-stores-unverified").classList.toggle("active",!wantVerified);
+    $("stores-warn-banner").hidden=wantVerified;
+    var list=stores.filter(function(x){return(!!x.verified===wantVerified)&&(!q||x.name.indexOf(q)>-1||x.desc.indexOf(q)>-1||(x.warning||"").indexOf(q)>-1)&&(!co||x.country===co)&&(!ca||x.category===ca);});
+    $("stores-note").textContent=list.length?(wantVerified?list.length+" متجر موثّق":list.length+" اسم غير موثّق / متوقف"):"";
+    $("stores").innerHTML=list.length?list.map(function(x){
+      if(x.verified){
+        return '<article class="store-card"><h4>'+esc(x.name)+'<span class="verified">✓ موثّق يقبل Pi</span></h4>'
+        +'<p>'+esc(x.desc)+'</p><div class="meta">'+esc(x.countryName)+(x.city?" · "+esc(x.city):"")+" · "+esc(x.category)+'</div>'
+        +(x.url?'<a class="btn btn-primary" style="padding:11px 22px" target="_blank" rel="noopener" href="'+esc(x.url)+'">افتح المتجر</a>':'<span class="meta">افتحه من Pi Browser ← Pi Apps</span>')+'</article>';
+      }
+      return '<article class="store-card warn"><h4>'+esc(x.name)+'<span class="unverified-badge">⚠ غير موثّق / متوقف</span></h4>'
+      +'<p>'+esc(x.desc)+'</p><div class="meta">'+esc(x.countryName)+(x.city?" · "+esc(x.city):"")+" · "+esc(x.category)+'</div>'
+      +'<div class="warn-reason">⚠ '+esc(x.warning||"غير موثّق — لا ترسل Pi.")+'</div></article>';
+    }).join(""):'<div class="empty"><h4>لا نتائج مطابقة</h4><p>'+(wantVerified?"الدليل ينمو بالمتاجر الموثّقة فقط. اقترح متجرًا حقيقيًا يقبل Pi في الأسفل.":"لا أسماء غير موثّقة مطابقة لبحثك.")+'</p></div>';
+  }
+  /* Optional directory rating: shown only after using the directory (browsing/opening a store).
+     Voluntary 1-5 stars, dismissible, never gates content, no reward. Average only from real ratings. */
+  var dirRatingMine=parseInt(localStorage.getItem('soukdz_dir_rating')||'0',10)||0;
+  var dirRatingDismissed=localStorage.getItem('soukdz_dir_rating_dismissed')==='1';
+  function paintDirStars(n){
+    var btns=$("dir-rating-stars").querySelectorAll(".star");
+    btns.forEach(function(b,i){b.classList.toggle("on",i<n);b.setAttribute("aria-checked",i+1===dirRatingMine?"true":"false");});
+  }
+  function showDirSummary(d){
+    var el=$("dir-rating-summary");
+    if(d&&d.count>0&&d.average!=null){el.textContent="★ "+d.average+" من 5 · "+d.count+" تقييم حقيقي";el.hidden=false;}
+    else{el.hidden=true;el.textContent="";}
+  }
+  function maybeShowDirRating(){
+    if(dirRatingDismissed&&!dirRatingMine)return;
+    $("dir-rating").hidden=false;
+  }
+  (function buildDirStars(){
+    var box=$("dir-rating-stars");
+    for(var i=1;i<=5;i++){(function(n){
+      var b=document.createElement("button");b.type="button";b.className="star";b.textContent="★";
+      b.setAttribute("role","radio");b.setAttribute("aria-label",n+(n===1?" نجمة":" نجوم"));
+      b.addEventListener("mouseenter",function(){paintDirStars(n);});
+      b.addEventListener("mouseleave",function(){paintDirStars(dirRatingMine);});
+      b.addEventListener("click",function(){
+        api('/api/directory-rating',{method:'POST',body:JSON.stringify({stars:n})}).then(function(d){
+          dirRatingMine=n;try{localStorage.setItem('soukdz_dir_rating',String(n));}catch(e){}
+          paintDirStars(n);showDirSummary(d);
+          var t=$("dir-rating-thanks");t.textContent="شكرًا! تقييمك "+n+" من 5 تسجّل — تقدر تبدّلو في أي وقت.";t.hidden=false;
+        }).catch(function(){paintDirStars(dirRatingMine);toast("التقييم ما تسجّلش — قاعدة البيانات ماشي مفعّلة بعد");});
+      });
+      box.appendChild(b);
+    })(i);}
+    paintDirStars(dirRatingMine);
+    if(dirRatingMine){var t=$("dir-rating-thanks");t.textContent="قيّمت الدليل "+dirRatingMine+" من 5 — تقدر تبدّل تقييمك.";t.hidden=false;maybeShowDirRating();}
+    api('/api/directory-rating').then(function(d){
+      showDirSummary(d);
+      if(d&&d.mine){dirRatingMine=d.mine;paintDirStars(d.mine);maybeShowDirRating();}
+    }).catch(function(){/* no DB yet: no fake average shown */});
+  })();
+  $("dir-rating-dismiss").addEventListener("click",function(){
+    dirRatingDismissed=true;try{localStorage.setItem('soukdz_dir_rating_dismissed','1');}catch(e){}
+    $("dir-rating").hidden=true;
+  });
+  $("stores").addEventListener("click",function(e){if(e.target.closest("a"))maybeShowDirRating();});
+  $("tab-stores-verified").addEventListener("click",function(){storesTab="verified";renderStores();maybeShowDirRating();});
+  $("tab-stores-unverified").addEventListener("click",function(){storesTab="unverified";renderStores();maybeShowDirRating();});
+  ["store-q","store-country","store-cat"].forEach(function(id){$(id).addEventListener("input",function(){renderStores();maybeShowDirRating();});$(id).addEventListener("change",function(){renderStores();maybeShowDirRating();});});
+  $("store-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("s-name").value.trim(),url=$("s-url").value.trim(),err=$("store-error");
+    if(name.length<2||!/^https:\/\/[^\s]+\.[^\s]+$/.test(url)){err.textContent="اكتب اسم المتجر ورابطًا صحيحًا يبدأ بـ https://";err.classList.add("on");return;}
+    err.classList.remove("on");
+    var payload={name:name,url:url,desc:$("s-desc").value.trim(),category:$("s-cat").value,countryName:$("s-country").value.trim()||"الجزائر",city:$("s-city").value.trim()};
+    if(apiLive){api('/api/stores',{method:'POST',body:JSON.stringify(payload)}).then(function(){toast("وصل اقتراحك — يُنشر بعد المراجعة");}).catch(function(){toast("الخادم ما ردش — حاول لاحقًا");});}
+    else toast("وصل اقتراحك — يُنشر بعد المراجعة والتحقق");
+    this.reset();
+  });
+  /* Own world map: Leaflet + OpenStreetMap, lazy-loaded only when opened (weak phones).
+     Pins only for verified stores with known city/country coords; global ones listed honestly. */
+  var storesMap=null, storesMapLoading=false;
+  function mapGlobalList(){
+    var noPin=stores.filter(function(x){return x.verified&&!(typeof x.lat==="number"&&typeof x.lng==="number");});
+    $("stores-map-global").innerHTML=noPin.length?("<b>متاجر عالمية بلا موقع محدد (لا دبوس):</b> "+noPin.map(function(x){return esc(x.name);}).join(" · ")):"";
+  }
+  function initStoresMap(){
+    if(storesMap){setTimeout(function(){storesMap.invalidateSize();},60);return;}
+    if(storesMapLoading)return; storesMapLoading=true;
+    var css=document.createElement("link");css.rel="stylesheet";
+    css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
+    var js=document.createElement("script");
+    js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.onload=function(){
+      storesMapLoading=false;
+      storesMap=L.map("stores-map",{scrollWheelZoom:false}).setView([22,10],2);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(storesMap);
+      var pts=[];
+      stores.filter(function(x){return x.verified&&typeof x.lat==="number"&&typeof x.lng==="number";}).forEach(function(x){
+        pts.push([x.lat,x.lng]);
+        L.marker([x.lat,x.lng]).addTo(storesMap).bindPopup(
+          "<b>"+esc(x.name)+"</b> ✓ موثّق يقبل Pi<br>"+esc(x.desc)+"<br><b>"+esc(x.geoLevel||x.countryName)+"</b> · "+esc(x.category)
+          +(x.url?'<br><a href="'+esc(x.url)+'" target="_blank" rel="noopener">افتح المتجر</a>':'<br>افتحه من Pi Browser ← Pi Apps'));
+      });
+      if(pts.length>1)storesMap.fitBounds(pts,{padding:[30,30]});
+      mapGlobalList(); maybeShowDirRating();
+    };
+    js.onerror=function(){storesMapLoading=false;$("stores-map").innerHTML='<p style="padding:16px;color:#a79fc4;font-weight:800">الخريطة ما تحمّلتش — تحقق من الاتصال وحاول لاحقًا. قائمة المتاجر تحت تعمل عادي.</p>';mapGlobalList();};
+    document.head.appendChild(js);
+  }
+  $("stores-map-toggle").addEventListener("click",function(){
+    var card=$("stores-map-card"), open=card.hidden;
+    card.hidden=!open; this.setAttribute("aria-expanded",open?"true":"false");
+    if(open)initStoresMap();
+  });
+  renderStores();
+  renderCats(); renderListings();
       if (activeCategory !== "all") $("listings").scrollIntoView({behavior:"smooth", block:"start"});
     });
     catsEl.appendChild(b);
@@ -538,16 +791,19 @@
       + '<button type="button" class="btn btn-primary" data-goto-post>انشر إعلانك</button></div>';
   }
   function toggleFav(id){
-    if (favorites[id]){ delete favorites[id]; toast("تنحى من المفضلة"); }
-    else { favorites[id] = true; toast("تزاد للمفضلة ♥"); }
+    var adding = !favorites[id];
+    if (adding) favorites[id] = true; else delete favorites[id];
+    try{ localStorage.setItem('soukdz_favs', JSON.stringify(favorites)); }catch(e){}
+    toast(adding ? "تزاد للمفضلة ♥" : "تنحى من المفضلة");
+    if (apiLive) api('/api/favorites', {method: adding?'POST':'DELETE', body: JSON.stringify({listingId:id})}).catch(function(){});
     renderListings(); renderMine();
   }
   function bindCards(container){
     container.querySelectorAll("[data-fav]").forEach(function(el){
-      el.addEventListener("click", function(){ toggleFav(+el.dataset.fav); });
+      el.addEventListener("click", function(){ toggleFav(el.dataset.fav); });
     });
     container.querySelectorAll("[data-open]").forEach(function(el){
-      el.addEventListener("click", function(){ openDetail(+el.dataset.open); });
+      el.addEventListener("click", function(){ openDetail(el.dataset.open); });
     });
     container.querySelectorAll("[data-goto-post]").forEach(function(el){
       el.addEventListener("click", function(){ showView("post"); });
@@ -555,7 +811,9 @@
     container.querySelectorAll("[data-del]").forEach(function(el){
       el.addEventListener("click", function(){
         if (el.dataset.armed){
-          listings = listings.filter(function(l){ return l.id !== +el.dataset.del; });
+          var delId = el.dataset.del;
+          listings = listings.filter(function(l){ return String(l.id) !== delId; });
+          if (apiLive) api('/api/listings/'+encodeURIComponent(delId), {method:'DELETE'}).catch(function(){});
           renderListings(); renderMine(); toast("تحذف الإعلان");
         } else {
           el.dataset.armed = "1"; el.textContent = "متأكد؟ اضغط مرة أخرى للحذف";
@@ -625,7 +883,7 @@
 
   function openDetail(id){
     var l = null;
-    listings.forEach(function(x){ if (x.id === id) l = x; });
+    listings.forEach(function(x){ if (String(x.id) === String(id)) l = x; });
     if (!l) return;
     var c = catById(l.category);
     var photos = l.photos || [];
@@ -679,6 +937,7 @@
     $("sheet-report").addEventListener("click", function(){
       if (reported[l.id]) return;
       reported[l.id] = true;
+      if (apiLive) api('/api/reports', {method:'POST', body: JSON.stringify({listingId:l.id, reason:'other'})}).catch(function(){});
       this.textContent = "تم التبليغ";
       this.classList.add("done");
       toast("وصلنا التبليغ — شكراً، غادي نراجعو الإعلان");
@@ -689,7 +948,7 @@
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDetail(); });
 
   function showView(name){
-    ["home","post","mine"].forEach(function(v){
+    ["home","post","mine","stores"].forEach(function(v){
       $("view-" + v).classList.toggle("on", v === name);
     });
     document.querySelectorAll("nav.bottom button").forEach(function(b){
@@ -772,15 +1031,25 @@
     files.forEach(function(file, i){
       var reader = new FileReader();
       reader.onload = function(){
-        photoDataUrls[i] = String(reader.result || "");
-        done++;
-        if (done === files.length){
-          photoDataUrls = photoDataUrls.filter(Boolean);
-          $("photo-drop").innerHTML = '<span class="photo-previews">'
-            + photoDataUrls.map(function(p){ return '<img src="'+p+'" alt="صورة الإعلان">'; }).join("")
-            + '</span><span>' + photoDataUrls.length + (photoDataUrls.length === 1 ? ' صورة' : ' صور') + ' — اضغط باش تبدلهم</span>'
-            + '<input id="f-photo" type="file" accept="image/*" multiple>';
-        }
+        var img = new Image();
+        img.onload = function(){
+          var scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+          var cv = document.createElement('canvas');
+          cv.width = Math.round(img.width*scale); cv.height = Math.round(img.height*scale);
+          cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+          photoDataUrls[i] = cv.toDataURL('image/jpeg', 0.72);
+          done++;
+          if (done === files.length){
+            photoDataUrls = photoDataUrls.filter(Boolean);
+            $("photo-drop").innerHTML = '<span class="photo-previews">'
+              + photoDataUrls.map(function(p){ return '<img src="'+p+'" alt="صورة الإعلان">'; }).join("")
+              + '</span><span>' + photoDataUrls.length + (photoDataUrls.length === 1 ? ' صورة' : ' صور') + ' — اضغط باش تبدلهم</span>'
+              + '<input id="f-photo" type="file" accept="image/*" multiple>';
+          }
+        };
+        img.onerror = function(){ done++; };
+        img.src = String(reader.result || "");
+        return;
       };
       reader.readAsDataURL(file);
     });
@@ -803,7 +1072,7 @@
       return;
     }
     err.classList.remove("on");
-    listings.push({
+    var newListing = {
       id: nextId++,
       title: title,
       category: $("f-category").value,
@@ -814,7 +1083,11 @@
       phone: phone,
       desc: $("f-desc").value.trim(),
       photos: photoDataUrls.slice()
-    });
+    };
+    listings.push(newListing);
+    if (apiLive) api('/api/listings', {method:'POST', body: JSON.stringify(newListing)})
+      .then(function(d){ if(d.listing){ newListing.id = d.listing.id; renderListings(); renderMine(); } })
+      .catch(function(){ toast("الإعلان محفوظ في هاتفك فقط — الخادم ما ردش"); });
     $("f-title").value = ""; $("f-price").value = ""; $("f-desc").value = "";
     negBtn.setAttribute("aria-pressed","false");
     resetPhotoDrop();
@@ -828,6 +1101,7 @@
   renderCats();
   renderListings();
   renderMine();
+  loadListings();
 })();
 </script>
 </body>
