@@ -1045,13 +1045,36 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
   var favPrices = {}; /* listing id -> price when favorited (local price-drop note) */
   try { favPrices = JSON.parse(localStorage.getItem('soukdz_fav_prices')||'{}'); } catch(e){ favPrices={}; }
   function saveFavPrices(){ try{ localStorage.setItem('soukdz_fav_prices', JSON.stringify(favPrices)); }catch(e){} }
+  /* Device identity: 256-bit crypto-random token (never Math.random).
+     Legacy weak tokens are rotated server-side, preserving the account. */
+  function newDeviceToken(){
+    var bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    var hex = ""; bytes.forEach(function(b){ hex += b.toString(16).padStart(2, "0"); });
+    return 'dev2-' + hex;
+  }
   var deviceToken = localStorage.getItem('soukdz_device');
-  if (!deviceToken){ deviceToken = 'dev-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('soukdz_device', deviceToken); }
+  var legacyDeviceToken = null;
+  if (!deviceToken){ deviceToken = newDeviceToken(); localStorage.setItem('soukdz_device', deviceToken); }
+  else if (!/^dev2-[0-9a-f]{64}$/.test(deviceToken)){ legacyDeviceToken = deviceToken; }
+  var tokenReady = Promise.resolve();
   var apiLive = false;
   var listingsOffset = 0, listingsHasMore = false, PAGE_SIZE = 24;
   function api(path, opts){
-    opts = opts || {}; opts.headers = Object.assign({'Content-Type':'application/json','x-device-token':deviceToken}, opts.headers||{});
-    return fetch(path, opts).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+    return tokenReady.then(function(){
+      opts = opts || {}; opts.headers = Object.assign({'Content-Type':'application/json','x-device-token':deviceToken}, opts.headers||{});
+      return fetch(path, opts).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+    });
+  }
+  if (legacyDeviceToken){
+    var rotatedToken = newDeviceToken();
+    tokenReady = fetch('/api/device-token', {method:'POST',
+      headers:{'Content-Type':'application/json','x-device-token':legacyDeviceToken},
+      body: JSON.stringify({newToken: rotatedToken})
+    }).then(function(r){
+      if (r.ok || r.status === 404){ deviceToken = rotatedToken; localStorage.setItem('soukdz_device', deviceToken); }
+      /* on other failures keep the legacy token and retry next visit */
+    }).catch(function(){});
   }
   function loadListings(append){
     var off = append ? listingsOffset : 0;
@@ -1074,6 +1097,12 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  /* Only strict raster data URLs may reach an <img src> (stored-XSS guard,
+     mirrored server-side); anything else renders as no photo. */
+  function safePhoto(p){
+    return (typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(p)) ? esc(p) : '';
+  }
+  function safePhotos(l){ return (l.photos || []).map(safePhoto).filter(Boolean); }
   function catById(id){ for (var i=0;i<CATEGORIES.length;i++) if (CATEGORIES[i].id===id) return CATEGORIES[i]; return CATEGORIES[7]; }
   function fmtPrice(n){
     var s = Math.round(n).toString(), out = "";
@@ -1732,8 +1761,9 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
   }
   function cardHtml(l){
     var c = catById(l.category);
-    var photo = (l.photos && l.photos.length)
-      ? '<img src="'+l.photos[0]+'" alt="'+esc(l.title)+'">'
+    var cardPhotos = safePhotos(l);
+    var photo = cardPhotos.length
+      ? '<img src="'+esc(cardPhotos[0])+'" alt="'+esc(l.title)+'">'
       : '<svg><use href="#'+c.icon+'"/></svg>';
     var price = '<span dir="ltr">' + fmtPrice(l.price) + '</span> <small>' + esc(t('currency')) + (l.negotiable ? " · " + esc(t('negotiable')) : "") + '</small>';
     var stockBadge = stockBadgeHtml(l);
@@ -1741,7 +1771,8 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     var approxPi = (!l.pricePi) ? refPiApprox(l) : null;
     var piPrice = l.pricePi ? '<div class="price-pi" dir="ltr">π ' + esc(l.pricePi) + ' Pi</div>'
       : (approxPi ? '<div class="price-pi" dir="ltr">≈ π ' + esc(approxPi) + ' Pi</div><div class="meta">'+esc(t('approxPiFromRef'))+'</div>' : '');
-    var photoCount = (l.photos && l.photos.length > 1) ? '<span class="photo-count">📷 ' + l.photos.length + '</span>' : '';
+    var totalPhotos = l.photoCount || (l.photos ? l.photos.length : 0);
+    var photoCount = (totalPhotos > 1) ? '<span class="photo-count">📷 ' + totalPhotos + '</span>' : '';
     return '<article class="card">'
       + '<div class="badges">'+boostBadge+discountBadgeHtml(l)+stockBadge+(l.isDigital?'<span class="digital-badge">💾 '+esc(t('digital'))+'</span>':'')+(l.sellerPledge?'<span class="pledge-badge">'+esc(t('pledgedSeller'))+'</span>':'')+'</div>' + photoCount
       + '<button type="button" class="fav-btn'+(favorites[l.id] ? ' on' : '')+'" data-fav="'+l.id+'" aria-label="'+esc(t('favAria'))+'" aria-pressed="'+(!!favorites[l.id])+'"><svg><use href="#i-heart"/></svg></button>'
@@ -1892,9 +1923,11 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
 
   function openDetail(id){
     var found=null; listings.forEach(function(x){ if(String(x.id)===String(id)) found=x; });
-    if(found && !found.phone && apiLive){
-      api('/api/listings/'+encodeURIComponent(id)).then(function(d){ if(d.listing){ found.phone=d.listing.phone; } renderDetail(id); })
-      .catch(function(){ renderDetail(id); });
+    if(found && apiLive && (!found.phone || (found.photoCount || 0) > (found.photos ? found.photos.length : 0))){
+      api('/api/listings/'+encodeURIComponent(id)).then(function(d){
+        if(d.listing){ Object.assign(found, d.listing); }
+        renderDetail(id);
+      }).catch(function(){ renderDetail(id); });
       return;
     }
     renderDetail(id);
@@ -1917,7 +1950,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     listings.forEach(function(x){ if (String(x.id) === String(id)) l = x; });
     if (!l) return;
     var c = catById(l.category);
-    var photos = l.photos || [];
+    var photos = safePhotos(l);
     var thumbs = photos.length > 1
       ? '<div class="thumbs">' + photos.map(function(p, i){
           return '<button type="button" data-thumb="'+i+'" class="'+(i === 0 ? 'active' : '')+'" aria-label="'+esc(t('photoAria'))+' '+(i+1)+'"><img src="'+p+'" alt=""></button>';
@@ -1926,7 +1959,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     $("sheet").innerHTML =
       '<button type="button" class="close" id="sheet-close" aria-label="'+esc(t('closeAria'))+'">✕</button>'
       + '<button type="button" class="fav-btn'+(favorites[l.id] ? ' on' : '')+'" id="sheet-fav" style="top:12px;inset-inline-end:64px" aria-label="'+esc(t('favAria'))+'"><svg><use href="#i-heart"/></svg></button>'
-      + '<div class="photo" id="sheet-photo">' + (photos.length ? '<img src="'+photos[0]+'" alt="'+esc(l.title)+'">' : '<svg><use href="#'+c.icon+'"/></svg>') + '</div>'
+      + '<div class="photo" id="sheet-photo">' + (photos.length ? '<img src="'+esc(photos[0])+'" alt="'+esc(l.title)+'">' : '<svg><use href="#'+c.icon+'"/></svg>') + '</div>'
       + thumbs
       + '<div class="body">'
       +   '<div class="price"><span dir="ltr">' + fmtPrice(l.price) + '</span> ' + esc(t('currency')) + oldPriceHtml(l) + (l.negotiable ? ' <small style="font-size:15px;color:var(--muted);font-family:Tajawal">· ' + esc(t('negotiable')) + '</small>' : '') + '</div>'
@@ -1966,7 +1999,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     $("sheet-close").addEventListener("click", closeDetail);
     $("sheet").querySelectorAll("[data-thumb]").forEach(function(btn){
       btn.addEventListener("click", function(){
-        $("sheet-photo").innerHTML = '<img src="'+photos[+btn.dataset.thumb]+'" alt="'+esc(l.title)+'">';
+        $("sheet-photo").innerHTML = '<img src="'+esc(photos[+btn.dataset.thumb])+'" alt="'+esc(l.title)+'">';
         $("sheet").querySelectorAll("[data-thumb]").forEach(function(b){ b.classList.toggle("active", b === btn); });
       });
     });
@@ -2154,7 +2187,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
           if (done === files.length){
             photoDataUrls = photoDataUrls.filter(Boolean);
             $("photo-drop").innerHTML = '<span class="photo-previews">'
-              + photoDataUrls.map(function(p){ return '<img src="'+p+'" alt="'+esc(t('photoAlt'))+'">'; }).join("")
+              + photoDataUrls.map(safePhoto).filter(Boolean).map(function(p){ return '<img src="'+p+'" alt="'+esc(t('photoAlt'))+'">'; }).join("")
               + '</span><span>' + photoDataUrls.length + ' ' + (photoDataUrls.length === 1 ? esc(t('photoOne')) : esc(t('photoMany'))) + ' — ' + esc(t('photoChange')) + '</span>'
               + '<input id="f-photo" type="file" accept="image/*" multiple>';
           }
