@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
       return res.status(404).json({ error: 'not_found' });
     }
     try {
-      const rows = await sql`select l.*, u.username as seller_name, u.phone from listings l join users u on u.id = l.seller_id where l.id = ${req.query.id} and l.status = 'active' limit 1`;
+      const rows = await sql`select l.*, u.pi_username from listings l join users u on u.id = l.seller_id where l.id = ${req.query.id} and l.status = 'active' and l.expires_at > now() limit 1`;
       if (!rows.length) return res.status(404).json({ error: 'not_found' });
       return res.json({ listing: publicListing(rows[0], { detail: true }) });
     } catch (e) {
