@@ -264,6 +264,8 @@ document.documentElement.dataset.theme="light";</script>
 .store-grid{display:grid;grid-template-columns:1fr;gap:12px}
 .store-card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);box-shadow:0 8px 24px rgba(101,73,28,.08);border-radius:var(--radius);padding:18px}
 .store-card h4{margin:0;font-family:"Changa",sans-serif;font-size:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.store-name{unicode-bidi:isolate;overflow-wrap:anywhere}
+.store-card h4 .verified,.store-card h4 .unverified-badge{flex:0 0 auto;white-space:normal}
 .verified{background:#d1fae5;color:#065f46;border:1px solid rgba(52,211,153,.45);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900;font-family:"Tajawal"}
 .unverified-badge{background:#fef3c7;color:#92400e;border:1px solid rgba(245,158,11,.55);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900;font-family:"Tajawal"}
 .store-card.warn{border-color:rgba(245,158,11,.45)}
@@ -297,6 +299,7 @@ document.documentElement.dataset.theme="light";</script>
 .flash{outline:2px solid var(--emerald2);outline-offset:3px;transition:outline-color .3s}
 .reset-btn{flex:0 0 auto;align-self:flex-end;background:rgba(16,185,129,.12);border:1px solid var(--line2);color:var(--emerald3);border-radius:14px;padding:11px 16px;font:inherit;font-weight:900;cursor:pointer}
 .load-more{display:block;margin:18px auto 0;padding:13px 30px}
+.load-more[hidden]{display:none!important}
 .report-box{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}.report-box select{flex:1 1 180px}
 /* Piketplace-inspired original features: product cards, account, i18n, Boost */
 .lang-select{width:auto;min-height:2.75rem;border-radius:999px;padding:7px 12px;font-weight:900;background:#fff}
@@ -487,6 +490,8 @@ html[data-theme="dark"] .seller-shop-btn{background:#0f2c20;color:#6ee7b7}
 .delivery-meta{color:var(--muted);font-weight:800;font-size:13.5px;line-height:1.7}
 .cart-fab{position:fixed;inset-inline-end:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;background:linear-gradient(145deg,#059669,#047857);color:#fff;border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:900;box-shadow:0 14px 34px rgba(4,120,87,.38);cursor:pointer}
 .cart-fab .cart-count{background:#fff;color:#047857;border-radius:999px;padding:1px 9px;margin-inline-start:6px}
+@media(max-width:640px){.cart-fab{inset-inline-end:12px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:10px 14px;max-width:44vw;font-size:14px}}
+body[data-view="cart"] .cart-fab,body.sheet-open .cart-fab,body.typing .cart-fab{display:none}
 .cart-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;display:grid;gap:8px}
 .cart-item h4{margin:0;font-size:17px}.cart-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .qty-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);background:#fff;font:inherit;font-weight:900;cursor:pointer}
@@ -707,13 +712,13 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
       <p data-i18n="converterSub">أدخل أنت سعر Pi بالدينار كما تعرفه من السوق. هذا ليس سعرًا رسميًا ولا حيًا من عندنا — سعر Pi يتبدل في السوق، وسعر GCV غير رسمي فلا تستعمله. يُحفظ سعرك على جهازك فقط.</p>
       <div class="converter-grid">
         <label><span data-i18n="converterRate">سعر 1 Pi بالدينار (يدوي)</span>
-          <input id="conv-rate" type="number" inputmode="decimal" min="0" step="any" data-i18n-placeholder="converterRatePh" placeholder="مثال: اكتب السعر الذي تعرفه">
+          <input id="conv-rate" type="text" inputmode="decimal" dir="ltr" autocomplete="off" data-i18n-placeholder="converterRatePh" placeholder="مثال: اكتب السعر الذي تعرفه">
         </label>
         <label><span data-i18n="converterPiAmount">المبلغ بـ Pi</span>
-          <input id="conv-pi" type="number" inputmode="decimal" min="0" step="any" placeholder="π">
+          <input id="conv-pi" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="π">
         </label>
         <label><span data-i18n="converterDzdAmount">المبلغ بالدينار</span>
-          <input id="conv-dzd" type="number" inputmode="decimal" min="0" step="any" placeholder="دج">
+          <input id="conv-dzd" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="دج">
         </label>
       </div>
       <p class="converter-note" id="conv-note" style="margin:12px 0 0"></p>
@@ -1254,7 +1259,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     $("stores-note").textContent=list.length?(list.length+" "+(wantVerified?t('verifiedStoreCount'):t('unverifiedStoreCount'))):"";
     $("stores").innerHTML=list.length?list.map(function(x){
       if(x.verified){
-        return '<article class="store-card"><h4>'+esc(storeName(x))+'<span class="verified">'+esc(t('verifiedAcceptsPi'))+'</span></h4>'
+        return '<article class="store-card"><h4><span class="store-name" dir="auto">'+esc(storeName(x))+'</span><span class="verified">'+esc(t('verifiedAcceptsPi'))+'</span></h4>'
         +'<p>'+esc(storeDesc(x))+'</p><div class="meta">'+esc(storeCountryName(x))+(x.city?" · "+esc(placeName(x.city)):"")+" · "+esc(storeCatName(x.category))+'</div>'
         +lastVerifiedHtml(x)
         +(x.url
@@ -1265,7 +1270,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
             +'<div class="store-actions" style="margin-top:10px"><button type="button" class="btn btn-copy" data-copy-name="'+esc(x.name)+'">'+esc(t('copyStoreName'))+'</button></div>')
         +storeReportHtml(x)+'</article>';
       }
-      return '<article class="store-card warn"><h4>'+esc(storeName(x))+'<span class="unverified-badge">'+esc(t('unverifiedStopped'))+'</span></h4>'
+      return '<article class="store-card warn"><h4><span class="store-name" dir="auto">'+esc(storeName(x))+'</span><span class="unverified-badge">'+esc(t('unverifiedStopped'))+'</span></h4>'
       +'<p>'+esc(storeDesc(x))+'</p><div class="meta">'+esc(storeCountryName(x))+(x.city?" · "+esc(placeName(x.city)):"")+" · "+esc(storeCatName(x.category))+'</div>'
       +'<div class="warn-reason">⚠ '+esc(storeWarning(x)||t('unverifiedDefaultWarning'))+'</div>'+storeReportHtml(x)+'</article>';
     }).join(""):'<div class="empty"><h4>'+esc(t('emptyStoresTitle'))+'</h4><p>'+esc(wantVerified?t('emptyStoresVerifiedText'):t('emptyStoresUnverifiedText'))+'</p></div>';
@@ -1283,9 +1288,15 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     if(d&&d.count>0&&d.average!=null){el.textContent="★ "+d.average+" "+t('dirOf5')+" · "+d.count+" "+t('dirRealRatings');el.hidden=false;}
     else{el.hidden=true;el.textContent="";}
   }
-  function maybeShowDirRating(){
+  var dirRatingUses=0, dirRatingTimer=null;
+  function maybeShowDirRating(meaningful){
     if(dirRatingDismissed&&!dirRatingMine)return;
-    $("dir-rating").hidden=false;
+    dirRatingUses++;
+    if(!meaningful&&dirRatingUses<2)return;
+    if(dirRatingTimer)clearTimeout(dirRatingTimer);
+    dirRatingTimer=setTimeout(function(){
+      if($("view-stores").classList.contains("on"))$("dir-rating").hidden=false;
+    },1200);
   }
   (function buildDirStars(){
     var box=$("dir-rating-stars");
@@ -1304,17 +1315,17 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
       box.appendChild(b);
     })(i);}
     paintDirStars(dirRatingMine);
-    if(dirRatingMine){var th2=$("dir-rating-thanks");th2.textContent=t('dirRatedBefore')+dirRatingMine+t('dirRatedAfter');th2.hidden=false;maybeShowDirRating();}
+    if(dirRatingMine){var th2=$("dir-rating-thanks");th2.textContent=t('dirRatedBefore')+dirRatingMine+t('dirRatedAfter');th2.hidden=false;}
     api('/api/directory-rating').then(function(d){
       showDirSummary(d);
-      if(d&&d.mine){dirRatingMine=d.mine;paintDirStars(d.mine);maybeShowDirRating();}
+      if(d&&d.mine){dirRatingMine=d.mine;paintDirStars(d.mine);}
     }).catch(function(){/* no DB yet: no fake average shown */});
   })();
   $("dir-rating-dismiss").addEventListener("click",function(){
-    dirRatingDismissed=true;try{localStorage.setItem('soukdz_dir_rating_dismissed','1');}catch(e){}
+    dirRatingDismissed=true; if(dirRatingTimer)clearTimeout(dirRatingTimer);try{localStorage.setItem('soukdz_dir_rating_dismissed','1');}catch(e){}
     $("dir-rating").hidden=true;
   });
-  $("stores").addEventListener("click",function(e){if(e.target.closest("a"))maybeShowDirRating();});
+  $("stores").addEventListener("click",function(e){if(e.target.closest("a"))maybeShowDirRating(true);});
   $("tab-stores-verified").addEventListener("click",function(){storesTab="verified";renderStores();maybeShowDirRating();});
   $("tab-stores-unverified").addEventListener("click",function(){storesTab="unverified";renderStores();maybeShowDirRating();});
   ["store-q","store-country","store-cat"].forEach(function(id){$(id).addEventListener("input",function(){renderStores();maybeShowDirRating();});$(id).addEventListener("change",function(){renderStores();maybeShowDirRating();});});
@@ -1849,7 +1860,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
       box.innerHTML = '<div class="grid">' + items.map(cardHtml).join("") + '</div>';
     }
     bindCards(box);
-    $("load-more").hidden = !listingsHasMore;
+    $("load-more").hidden = !(listingsHasMore && items.length);
   }
   function renderMine(){
     var box = $("my-listings");
@@ -1951,7 +1962,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
       +   similarHtml(l)
       +   '<div class="safety">'+t('safetyTips')+'</div>'
       + '</div>';
-    $("sheet-back").classList.add("on");
+    $("sheet-back").classList.add("on"); document.body.classList.add("sheet-open");
     $("sheet-close").addEventListener("click", closeDetail);
     $("sheet").querySelectorAll("[data-thumb]").forEach(function(btn){
       btn.addEventListener("click", function(){
@@ -2003,11 +2014,11 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
       else done();
     });
   }
-  function closeDetail(){ $("sheet-back").classList.remove("on"); }
+  function closeDetail(){ $("sheet-back").classList.remove("on"); document.body.classList.remove("sheet-open"); }
   $("sheet-back").addEventListener("click", function(e){ if (e.target === this) closeDetail(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDetail(); });
 
-  function showView(name){
+  function showView(name){ document.body.dataset.view=name;
     ["home","post","mine","stores","seller","cart","trust"].forEach(function(v){
       $("view-" + v).classList.toggle("on", v === name);
     });
@@ -2021,6 +2032,8 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     if (name === "cart") renderCart();
   }
   $("cart-fab").addEventListener("click", function(){ showView("cart"); });
+  document.addEventListener("focusin",function(e){ if(e.target.matches("input,textarea,select"))document.body.classList.add("typing"); });
+  document.addEventListener("focusout",function(){ setTimeout(function(){ if(!document.activeElement||!document.activeElement.matches("input,textarea,select"))document.body.classList.remove("typing"); },0); });
   document.addEventListener("click", function(e){
     if (e.target.closest("[data-open-trust]")) showView("trust");
     if (e.target.closest("[data-open-trust-back]")) showView("home");
@@ -2165,7 +2178,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
       : t('approxPiFromRef') + ' (1 Pi = ' + fmtPrice(r.rate) + ' ' + t('currency') + ')';
   }
   $("f-manual-rate").addEventListener("input", function(){
-    var v = parseFloat(this.value);
+    var v = parseDecimal(this.value);
     try{
       if (v > 0) localStorage.setItem('soukdz_pi_rate', JSON.stringify({rate:v, savedAt:todayKey()}));
       else localStorage.removeItem('soukdz_pi_rate');
@@ -2261,7 +2274,7 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     box.innerHTML = '<div class="coupon-grid">' + list.map(function(c){
       var expired = c.expiry && c.expiry < todayKey();
       return '<div class="coupon-ticket">'
-        + '<div class="coupon-off">-' + esc(c.discount) + '% <small>' + esc(t('couponOff')) + '</small></div>'
+        + '<div class="coupon-off"><span dir="ltr">-' + esc(c.discount) + '%</span> <small>' + esc(t('couponOff')) + '</small></div>'
         + '<div class="coupon-code" dir="ltr">' + esc(c.code) + '</div>'
         + (c.note ? '<p>' + esc(c.note) + '</p>' : '')
         + '<p>' + (expired ? '⚠ ' + esc(t('couponExpired')) + ' · ' : '')
@@ -2307,11 +2320,19 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
   });
 
   /* ---- Store trust: last-verified date + report store ---- */
+  function fmtVerifiedDate(v){
+    var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m)return "";
+    var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+    if(isNaN(d.getTime()))return "";
+    try{return new Intl.DateTimeFormat(lang==='fr'?'fr-FR':lang==='en'?'en-GB':'ar-DZ',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(d);}
+    catch(e){return m[3]+'/'+m[2]+'/'+m[1];}
+  }
   function lastVerifiedHtml(x){
-    if (!x.lastVerified) return '<p class="last-verified stale">🗓 '+esc(t('lastVerifiedNone'))+'</p>';
-    var days = Math.floor((Date.now() - new Date(x.lastVerified + 'T00:00:00Z').getTime()) / 86400000);
+    var shown=fmtVerifiedDate(x.lastVerified);
+    if (!shown) return '<p class="last-verified stale">🗓 '+esc(t('lastVerifiedNone'))+'</p>';
+    var days = Math.floor((Date.now() - new Date(String(x.lastVerified).slice(0,10) + 'T00:00:00Z').getTime()) / 86400000);
     var stale = days > 90;
-    return '<p class="last-verified'+(stale ? ' stale' : '')+'">🗓 '+esc(t('lastVerified'))+': <span dir="ltr">'+esc(x.lastVerified)+'</span>'
+    return '<p class="last-verified'+(stale ? ' stale' : '')+'">🗓 '+esc(t('lastVerified'))+': <span dir="ltr">'+esc(shown)+'</span>'
       + (stale ? ' — '+esc(t('lastVerifiedStale')) : '') + '</p>';
   }
   function storeReportHtml(x){
@@ -2472,6 +2493,14 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
       return (r && Number(r.rate) > 0) ? { rate:Number(r.rate), savedAt:r.savedAt || null } : null;
     } catch(e){ return null; }
   }
+  function parseDecimal(v){
+    var txt=String(v==null?"":v).trim()
+      .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
+      .replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);})
+      .replace(/[\s\u00a0]/g,"").replace(",",".");
+    if(!/^\d*(\.\d*)?$/.test(txt)||txt===""||txt===".") return NaN;
+    return parseFloat(txt);
+  }
   function fmtNum(n){
     if (!isFinite(n)) return "";
     var v = Math.round(n * 100) / 100;
@@ -2487,12 +2516,12 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
   }
   function convertFrom(source){
     var r = manualRate();
-    if (!r){ renderConverter(); return; }
+    if (!r){ renderConverter(); if(source==='pi') $('conv-dzd').value=''; else $('conv-pi').value=''; return; }
     if (source === 'pi'){
-      var pi = parseFloat($("conv-pi").value);
+      var pi = parseDecimal($("conv-pi").value);
       $("conv-dzd").value = isNaN(pi) ? "" : fmtNum(pi * r.rate);
     } else {
-      var dzd = parseFloat($("conv-dzd").value);
+      var dzd = parseDecimal($("conv-dzd").value);
       $("conv-pi").value = isNaN(dzd) ? "" : fmtNum(dzd / r.rate);
     }
   }
