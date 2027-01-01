@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
         from listings l join users u on u.id=l.seller_id
         where l.status='active' and l.expires_at>now()
           and (${q}='' or l.title ilike ${'%'+q+'%'} or l.description ilike ${'%'+q+'%'})
-        order by l.created_at desc limit ${limit + 1} offset ${offset}`;
+        order by (l.featured_until is not null and l.featured_until>now()) desc, l.created_at desc limit ${limit + 1} offset ${offset}`;
       const hasMore = rows.length > limit;
       return res.status(200).json({ listings: rows.slice(0, limit).map(r => publicListing(r)), limit, offset, hasMore, nextOffset: hasMore ? offset + limit : null });
     }
@@ -25,11 +25,11 @@ module.exports = async (req, res) => {
       const user = await ensureUser(sql, req);
       if (!user) return res.status(401).json({ error: 'device_token_required' });
       const b = req.body || {};
-      const { errs, photos, price } = validateListing(b);
+      const { errs, photos, price, pricePi, stock } = validateListing(b);
       if (errs.length) return res.status(400).json({ error: 'invalid', fields: errs });
       const rows = await sql`insert into listings
-        (seller_id,title,description,category,price_dzd,negotiable,condition,country_code,wilaya,city,phone,photos)
-        values (${user.id},${b.title.trim()},${String(b.desc||'').slice(0,2000)},${b.category},${price},
+        (seller_id,title,description,category,price_dzd,price_pi,stock_quantity,negotiable,condition,country_code,wilaya,city,phone,photos)
+        values (${user.id},${b.title.trim()},${String(b.desc||'').slice(0,2000)},${b.category},${price},${pricePi},${stock},
         ${!!b.negotiable},${b.condition||'مستعمل'},${b.country||'DZ'},${b.wilaya},${b.city||null},${b.phone},${photos})
         returning *`;
       return res.status(201).json({ listing: publicListing({ ...rows[0], mine: true }, { detail: true }) });

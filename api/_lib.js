@@ -35,11 +35,15 @@ function validateListing(b) {
   if (!b || String(b.phone||'').replace(/\D/g,'').length < 9) errs.push('phone');
   const price = Number(b && b.price);
   if (!(price > 0)) errs.push('price');
+  const pricePi = (b && b.pricePi != null && b.pricePi !== '') ? Number(b.pricePi) : null;
+  if (pricePi != null && !(pricePi > 0)) errs.push('pricePi');
+  let stock = (b && b.stock != null) ? parseInt(b.stock, 10) : 1;
+  if (!Number.isInteger(stock) || stock < 0 || stock > 100000) errs.push('stock');
   const photos = Array.isArray(b && b.photos) ? b.photos.slice(0,5) : [];
   for (const p of photos) {
     if (typeof p !== 'string' || !p.startsWith('data:image/') || p.length > 480000) { errs.push('photo_too_large'); break; }
   }
-  return { errs, photos, price };
+  return { errs, photos, price, pricePi, stock };
 }
 // Phone is private in list responses: masked there, full only in detail (publicListingDetail).
 function maskPhone(phone){
@@ -54,8 +58,9 @@ function publicListing(r, opts){
     negotiable:!!r.negotiable, condition:r.condition, country:r.country_code,
     wilaya:r.wilaya, city:r.city,
     phone: detail ? r.phone : null, phoneMasked: maskPhone(r.phone),
-    mine: !!r.mine, photos:r.photos||[],
-    seller:r.pi_username||null, createdAt:r.created_at, expiresAt:r.expires_at };
+    mine: !!r.mine, photos:r.photos||[], stock:(r.stock_quantity==null?1:Number(r.stock_quantity)),
+    featured: !!(r.featured_until && new Date(r.featured_until) > new Date()), featuredUntil:r.featured_until||null,
+    seller:r.pi_username||null, sellerVerified:!!r.pi_username, sellerRating:null, sellerRatingCount:0, createdAt:r.created_at, expiresAt:r.expires_at };
 }
 function clampPagination(query){
   const q = query || {};
