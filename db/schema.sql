@@ -22,6 +22,7 @@ create table if not exists listings (
   category text not null,
   price_pi numeric(18,6) check (price_pi is null or price_pi > 0),
   price_dzd numeric(14,2) check (price_dzd is null or price_dzd > 0),
+  old_price_dzd numeric(14,2) check (old_price_dzd is null or (price_dzd is not null and old_price_dzd > price_dzd)), -- offer: real previous price only
   negotiable boolean not null default false,
   condition text not null default 'مستعمل',
   country_code text not null default 'DZ',
@@ -30,7 +31,8 @@ create table if not exists listings (
   phone text not null,
   photos text[] not null default '{}',     -- compressed JPEG data URLs (max 5, capped server-side); move to object storage later
   status text not null default 'active' check (status in ('active','sold','removed','expired')),
-  featured_until timestamptz,
+  featured_until timestamptz,               -- Boost: set after Pi payment (placeholder until Pi login/payment)
+  stock_quantity int not null default 1 check (stock_quantity >= 0),
   created_at timestamptz not null default now(),
   expires_at timestamptz not null default now() + interval '30 days'
 );
@@ -96,6 +98,7 @@ create table if not exists stores (
   lng numeric(9,6) check (lng is null or lng between -180 and 180),
   geo_level text,                           -- e.g. 'مدينة: وهران' or 'دولة: غانا'; null = global, no pin
   submitted_by uuid references users(id) on delete set null,
+  last_verified_at timestamptz,              -- when Pi acceptance was last checked (trust data)
   created_at timestamptz not null default now(),
   unique (url)
 );
@@ -228,3 +231,51 @@ update stores set country_code='RO', country_name='رومانيا' where name='T
 update stores set country_code='PH', country_name='الفلبين' where name='KaPioneeR';
 update stores set country_code='IN', country_name='الهند' where name='BSMonPi';
 update stores set country_code='ID', country_name='إندونيسيا' where name='Indo Digitalpi Indonesia';
+
+-- Product cards: stock + Boost featured flag (idempotent migration):
+alter table listings add column if not exists stock_quantity int not null default 1;
+
+-- Offers (idempotent migration; run on soukdz_testnet before/with deploy):
+alter table listings add column if not exists old_price_dzd numeric(14,2);
+
+-- «أبحث عن…» reverse-demand posts (buyers post what they want; 30-day expiry):
+create table if not exists wanted_posts (
+  id uuid primary key default gen_random_uuid(),
+  buyer_id uuid not null references users(id) on delete cascade,
+  title text not null check (char_length(title) between 3 and 120),
+  description text not null default '',
+  category text not null check (category in ('cars','phones','realestate','clothes','furniture','electronics','services','other')),
+  budget_dzd numeric(14,2) check (budget_dzd is null or budget_dzd > 0),
+  budget_pi numeric(18,6) check (budget_pi is null or budget_pi > 0),
+  country_code text not null default 'DZ',
+  wilaya text not null,
+  city text,
+  phone text not null,                      -- masked in list API, full only in detail
+  status text not null default 'active' check (status in ('active','fulfilled','removed','expired')),
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null default now() + interval '30 days'
+);
+create index if not exists wanted_active_idx on wanted_posts(status, created_at desc);
+create index if not exists wanted_buyer_idx on wanted_posts(buyer_id, status);
+
+-- Directory trust data: last-verified date per store + user store reports.
+-- The 17 verified stores below were checked on 2027-01-01 (live sites / Pi Directory
+-- Mainnet badges); date only those names, never future stores by blanket update.
+alter table stores add column if not exists last_verified_at timestamptz;
+update stores set last_verified_at = '2027-01-01T00:00:00Z'
+where last_verified_at is null and verified = true and status = 'approved'
+  and name in ('خدماتي Khadamati','Map of Pi','PyNook','GPM GlobalPiMarket','Piketplace (Pi Marketplace)',
+    'Daabia Mall','Watugot','Starmax','Topup Pi','Servers Pi Hosting','Zynmart','KaPioneeR','boostr.',
+    'BSMonPi','1pi Mall','MyFestMap','Indo Digitalpi Indonesia');
+create table if not exists store_reports (
+  id uuid primary key default gen_random_uuid(),
+  reporter_id uuid references users(id) on delete set null,
+  store_id uuid references stores(id) on delete set null,
+  store_name text not null check (char_length(store_name) between 2 and 80),
+  reason text not null check (reason in ('not_accepting_pi','scam','closed','wrong_link','other')),
+  details text not null default '',
+  status text not null default 'open' check (status in ('open','reviewed','dismissed')),
+  created_at timestamptz not null default now(),
+  unique (reporter_id, store_name)
+);
+create index if not exists store_reports_open_idx on store_reports(status, created_at desc);
