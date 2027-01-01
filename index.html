@@ -574,7 +574,12 @@
     b.innerHTML = '<span class="ic"><svg><use href="#'+c.icon+'"/></svg></span>' + esc(c.name);
     b.addEventListener("click", function(){
       activeCategory = (activeCategory === c.id) ? "all" : c.id;
-    
+      renderCats(); renderListings();
+      if (activeCategory !== "all") $("listings").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    catsEl.appendChild(b);
+  });
+
   var SEED_STORES=[
     {name:"خدماتي Khadamati",desc:"خدمات منزلية في وهران: كهرباء، سباكة، دهان، نجارة وغيرها — الدفع بـ Pi على مرحلتين.",category:"خدمات",country:"DZ",countryName:"الجزائر",city:"وهران",url:"https://khadamati9428.pinet.com",verified:true,lat:35.6969,lng:-0.6331,geoLevel:"مدينة: وهران"},
     {name:"Map of Pi",desc:"خريطة عالمية للمتاجر المحلية التي تقبل Pi — فائز هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://mapofpi.pinet.com",verified:true},
@@ -709,12 +714,26 @@
   function initStoresMap(){
     if(storesMap){setTimeout(function(){storesMap.invalidateSize();},60);return;}
     if(storesMapLoading)return; storesMapLoading=true;
-    var css=document.createElement("link");css.rel="stylesheet";
-    css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(css);
-    var js=document.createElement("script");
-    js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-    js.onload=function(){
+    $("stores-map").innerHTML='<p style="padding:16px;color:#aac9b8;font-weight:800">جارٍ تحميل الخريطة…</p>';
+    /* Two CDNs: if unpkg is slow/blocked (weak connection, Pi Browser), fall back to jsDelivr. */
+    var cdns=["https://unpkg.com/leaflet@1.9.4/dist/","https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/"];
+    (function loadLeaflet(i){
+      if(i>=cdns.length){storesMapLoading=false;$("stores-map").innerHTML='<p style="padding:16px;color:#aac9b8;font-weight:800">الخريطة ما تحمّلتش — تحقق من الاتصال واضغط الزر مرة أخرى. قائمة المتاجر تحت تعمل عادي.</p>';mapGlobalList();return;}
+      var css=document.createElement("link");css.rel="stylesheet";css.href=cdns[i]+"leaflet.css";document.head.appendChild(css);
+      var js=document.createElement("script");js.src=cdns[i]+"leaflet.js";
+      js.onload=function(){
+        if(typeof L==="undefined"){loadLeaflet(i+1);return;}
+        try{ buildStoresMap(); }
+        catch(e){ storesMap=null; storesMapLoading=false;
+          $("stores-map").innerHTML='<p style="padding:16px;color:#aac9b8;font-weight:800">الخريطة ما تحمّلتش — اضغط الزر مرة أخرى. قائمة المتاجر تحت تعمل عادي.</p>';mapGlobalList(); }
+      };
+      js.onerror=function(){loadLeaflet(i+1);};
+      document.head.appendChild(js);
+    })(0);
+  }
+  function buildStoresMap(){
       storesMapLoading=false;
+      $("stores-map").innerHTML="";
       storesMap=L.map("stores-map",{scrollWheelZoom:false}).setView([22,10],2);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(storesMap);
       var pts=[];
@@ -725,10 +744,8 @@
           +(x.url?'<br><a href="'+esc(x.url)+'" target="_blank" rel="noopener">افتح المتجر</a>':'<br>افتحه من Pi Browser ← Pi Apps'));
       });
       if(pts.length>1)storesMap.fitBounds(pts,{padding:[30,30]});
+      setTimeout(function(){if(storesMap)storesMap.invalidateSize();},80);
       mapGlobalList(); maybeShowDirRating();
-    };
-    js.onerror=function(){storesMapLoading=false;$("stores-map").innerHTML='<p style="padding:16px;color:#aac9b8;font-weight:800">الخريطة ما تحمّلتش — تحقق من الاتصال وحاول لاحقًا. قائمة المتاجر تحت تعمل عادي.</p>';mapGlobalList();};
-    document.head.appendChild(js);
   }
   $("stores-map-toggle").addEventListener("click",function(){
     var card=$("stores-map-card"), open=card.hidden;
@@ -736,11 +753,6 @@
     if(open)initStoresMap();
   });
   renderStores();
-  renderCats(); renderListings();
-      if (activeCategory !== "all") $("listings").scrollIntoView({behavior:"smooth", block:"start"});
-    });
-    catsEl.appendChild(b);
-  });
   function renderCats(){
     var tiles = catsEl.querySelectorAll(".cat");
     for (var i=0;i<tiles.length;i++)
