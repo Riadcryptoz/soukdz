@@ -63,7 +63,10 @@ function publicListing(r, opts){
     phone: detail ? r.phone : null, phoneMasked: maskPhone(r.phone),
     mine: !!r.mine, photos:r.photos||[], stock:(r.stock_quantity==null?1:Number(r.stock_quantity)),
     featured: !!(r.featured_until && new Date(r.featured_until) > new Date()), featuredUntil:r.featured_until||null,
-    seller:r.pi_username||null, sellerVerified:!!r.pi_username, sellerRating:null, sellerRatingCount:0, createdAt:r.created_at, expiresAt:r.expires_at };
+    seller:r.pi_username||null, sellerVerified:!!r.pi_username, sellerRating:null, sellerRatingCount:0,
+    // Opaque stable shop key: groups a seller's listings without exposing seller_id.
+    sellerKey: r.seller_id ? 's-' + hashToken('soukdz-seller:' + r.seller_id).slice(0, 16) : null,
+    createdAt:r.created_at, expiresAt:r.expires_at };
 }
 function clampPagination(query){
   const q = query || {};
