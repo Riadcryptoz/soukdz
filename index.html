@@ -4,26 +4,28 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#030a07" />
+<meta name="description" content="SoukDZ International — سوق الثقة: بيع واشري في الجزائر، ودليل متاجر Pi الموثّقة مع تحذير من غير الموثّقة." />
 <link rel="icon" href="data:," />
-<title>SoukDZ - سوق DZ</title>
+<title>SoukDZ International — سوق الثقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
   :root{
-    --bg:#07050f; --bg2:#0d0a1d; --card:#151126; --card2:#1c1733;
-    --line:rgba(167,139,250,.18); --line2:rgba(167,139,250,.34);
-    --violet:#8b5cf6; --violet2:#a78bfa; --violet3:#c4b5fd;
-    --gold:#f5c451; --text:#f4f1ff; --muted:#a79fc4; --faint:#7c739f;
+    --bg:#030a07; --bg2:#06120d; --card:#0a1a12; --card2:#0f2418;
+    --line:rgba(110,231,183,.18); --line2:rgba(110,231,183,.34);
+    --emerald:#047857; --emerald2:#34d399; --emerald3:#6ee7b7;
+    --gold:#f5c451; --text:#f0fdf4; --muted:#aac9b8; --faint:#82a693;
     --danger:#fb7185; --radius:20px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0; background:
-      radial-gradient(900px 480px at 85% -10%, rgba(139,92,246,.28), transparent 60%),
-      radial-gradient(700px 420px at -10% 30%, rgba(109,40,217,.16), transparent 60%),
+      radial-gradient(900px 480px at 85% -10%, rgba(16,185,129,.28), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(4,120,87,.16), transparent 60%),
       linear-gradient(180deg,var(--bg2),var(--bg) 340px);
     color:var(--text);
     font-family:"Tajawal",system-ui,sans-serif;
@@ -31,37 +33,37 @@
     overflow-x:hidden;
   }
   .wallpaper{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-  .wallpaper svg{position:absolute;width:64px;height:64px;color:var(--violet2);opacity:.055}
+  .wallpaper svg{position:absolute;width:64px;height:64px;color:var(--emerald2);opacity:.055}
   .wallpaper svg.big{width:110px;height:110px;opacity:.04}
   .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 16px}
 
   header.top{display:flex;align-items:center;gap:12px;padding:18px 0 6px}
   .logo{width:52px;height:52px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;
-    background:linear-gradient(145deg,#7c3aed,#4c1d95);border:1px solid var(--line2);
-    box-shadow:0 10px 28px rgba(124,58,237,.45);font-family:"Changa",sans-serif;font-size:30px;font-weight:800;color:#fff;line-height:1}
+    background:linear-gradient(145deg,#047857,#064e3b);border:1px solid var(--line2);
+    box-shadow:0 10px 28px rgba(5,150,105,.45);font-family:"Changa",sans-serif;font-size:30px;font-weight:800;color:#fff;line-height:1}
   .brand h1{font-family:"Changa",sans-serif;font-size:28px;line-height:1.05;margin:0;font-weight:800;white-space:nowrap}
-  .brand h1 .dz{color:var(--violet2)}
+  .brand h1 .dz{color:var(--emerald2)}
   .brand p{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:500}
-  .pi-chip{margin-inline-start:auto;display:flex;align-items:center;gap:7px;background:rgba(139,92,246,.14);
-    border:1px solid var(--line2);color:var(--violet3);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13.5px;white-space:nowrap}
-  .pi-chip .pi{font-family:"Changa",sans-serif;font-size:17px;color:#fff;background:linear-gradient(145deg,#7c3aed,#4c1d95);
+  .pi-chip{margin-inline-start:auto;display:flex;align-items:center;gap:7px;background:rgba(16,185,129,.14);
+    border:1px solid var(--line2);color:var(--emerald3);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13.5px;white-space:nowrap}
+  .pi-chip .pi{font-family:"Changa",sans-serif;font-size:17px;color:#fff;background:linear-gradient(145deg,#047857,#064e3b);
     width:24px;height:24px;border-radius:8px;display:grid;place-items:center;line-height:1}
 
   .hero{padding:22px 0 4px;text-align:center}
   .hero h2{font-family:"Changa",sans-serif;font-size:clamp(30px,7vw,46px);font-weight:800;line-height:1.25;margin:0}
-  .hero h2 em{font-style:normal;color:var(--violet2)}
+  .hero h2 em{font-style:normal;color:var(--emerald2)}
   .hero p{color:var(--muted);font-size:16.5px;margin:8px auto 0;max-width:520px;line-height:1.7}
-  .searchbar{margin:22px auto 0;max-width:680px;display:flex;gap:8px;background:rgba(21,17,38,.92);
+  .searchbar{margin:22px auto 0;max-width:680px;display:flex;gap:8px;background:rgba(10,26,18,.92);
     border:1px solid var(--line2);border-radius:18px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
   .searchbar .field{flex:1;display:flex;align-items:center;gap:8px;padding-inline-start:10px;min-width:0}
-  .searchbar svg{width:21px;height:21px;color:var(--violet2);flex:0 0 auto}
+  .searchbar svg{width:21px;height:21px;color:var(--emerald2);flex:0 0 auto}
   .searchbar input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);
     font:inherit;font-size:16.5px;font-weight:500}
   .searchbar input::placeholder{color:var(--faint)}
   .btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:14px;padding:0 20px;
     display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .12s ease,filter .12s ease}
   .btn:active{transform:scale(.97)}
-  .btn-primary{background:linear-gradient(145deg,#8b5cf6,#6d28d9);color:#fff;box-shadow:0 8px 22px rgba(124,58,237,.4)}
+  .btn-primary{background:linear-gradient(145deg,#047857,#065f46);color:#fff;box-shadow:0 8px 22px rgba(5,150,105,.4)}
   .btn-primary:hover{filter:brightness(1.12)}
   .btn svg{width:19px;height:19px}
 
@@ -73,25 +75,25 @@
     border-radius:18px;padding:16px 4px 13px;display:flex;flex-direction:column;align-items:center;gap:9px;
     color:var(--text);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
   .cat:active{transform:scale(.96)}
-  .cat .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(139,92,246,.16);color:var(--violet2)}
+  .cat .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(16,185,129,.16);color:var(--emerald2)}
   .cat .ic svg{width:26px;height:26px}
-  .cat.active{border-color:var(--violet);background:linear-gradient(165deg,rgba(139,92,246,.34),rgba(76,29,149,.34))}
-  .cat.active .ic{background:var(--violet);color:#fff}
+  .cat.active{border-color:var(--emerald);background:linear-gradient(165deg,rgba(16,185,129,.34),rgba(6,78,59,.34))}
+  .cat.active .ic{background:var(--emerald);color:#fff}
 
   .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .filters label{flex:1 1 160px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:var(--muted)}
   select,input[type="text"],input[type="tel"],input[type="number"],textarea{
-    background:rgba(21,17,38,.94);border:1px solid var(--line);border-radius:14px;color:var(--text);
+    background:rgba(10,26,18,.94);border:1px solid var(--line);border-radius:14px;color:var(--text);
     font:inherit;font-size:16px;font-weight:500;padding:11px 14px;width:100%;outline:0}
-  select:focus,input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+  select:focus,input:focus,textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(16,185,129,.25)}
   textarea{resize:vertical;min-height:96px;line-height:1.7}
 
   .pi-banner{margin-top:26px;border-radius:var(--radius);padding:20px;display:flex;gap:16px;align-items:center;
-    background:linear-gradient(120deg,rgba(124,58,237,.34),rgba(76,29,149,.18) 55%,rgba(245,196,81,.12));
+    background:linear-gradient(120deg,rgba(5,150,105,.34),rgba(6,78,59,.18) 55%,rgba(245,196,81,.12));
     border:1px solid var(--line2)}
   .pi-banner .mark{width:58px;height:58px;flex:0 0 auto;border-radius:18px;display:grid;place-items:center;
-    background:linear-gradient(145deg,#8b5cf6,#4c1d95);color:#fff;font-family:"Changa",sans-serif;
-    font-size:34px;font-weight:800;box-shadow:0 10px 26px rgba(124,58,237,.5)}
+    background:linear-gradient(145deg,#047857,#064e3b);color:#fff;font-family:"Changa",sans-serif;
+    font-size:34px;font-weight:800;box-shadow:0 10px 26px rgba(5,150,105,.5)}
   .pi-banner h4{margin:0;font-family:"Changa",sans-serif;font-size:19px;font-weight:700}
   .pi-banner h4 .soon{color:var(--gold);font-size:13px;font-family:"Tajawal",sans-serif;font-weight:900;
     border:1px solid rgba(245,196,81,.5);border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:2px;white-space:nowrap}
@@ -100,11 +102,11 @@
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   .card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);
     border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-  .card .photo{aspect-ratio:4/3;background:rgba(139,92,246,.1);display:grid;place-items:center;color:var(--violet2);cursor:pointer;border:0;padding:0;width:100%}
+  .card .photo{aspect-ratio:4/3;background:rgba(16,185,129,.1);display:grid;place-items:center;color:var(--emerald2);cursor:pointer;border:0;padding:0;width:100%}
   .card .photo img{width:100%;height:100%;object-fit:cover;display:block}
   .card .photo svg{width:52px;height:52px;opacity:.65}
   .card .body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
-  .card .price{font-family:"Changa",sans-serif;font-size:20px;font-weight:800;color:var(--violet3);line-height:1.2}
+  .card .price{font-family:"Changa",sans-serif;font-size:20px;font-weight:800;color:var(--emerald3);line-height:1.2}
   .card .price small{font-size:13px;color:var(--muted);font-family:"Tajawal",sans-serif;font-weight:700}
   .card .title{font-weight:800;font-size:16px;line-height:1.5;cursor:pointer;background:none;border:0;color:var(--text);
     font:inherit;text-align:start;padding:0;min-height:0}
@@ -113,16 +115,16 @@
   .card .actions{display:flex;gap:8px;margin-top:auto;padding-top:10px}
   .card .actions .btn{flex:1;padding:10px 2px;font-size:13.5px;border-radius:12px;gap:5px;white-space:nowrap}
   .card .actions .btn svg{width:16px;height:16px;flex:0 0 auto}
-  .btn-call{background:rgba(139,92,246,.16);color:var(--violet3);border:1px solid var(--line2)}
+  .btn-call{background:rgba(16,185,129,.16);color:var(--emerald3);border:1px solid var(--line2)}
   .btn-wa{background:rgba(37,211,102,.14);color:#5eead4;border:1px solid rgba(37,211,102,.4)}
   .btn-del{background:none;border:0;color:var(--faint);font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;
     padding:8px 4px 0;align-self:flex-start;min-height:2rem}
   .btn-del.confirm{color:var(--danger)}
 
   .empty{border:1.5px dashed var(--line2);border-radius:var(--radius);padding:44px 22px;text-align:center;
-    background:rgba(21,17,38,.55)}
+    background:rgba(10,26,18,.55)}
   .empty .ic{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;
-    background:rgba(139,92,246,.14);color:var(--violet2)}
+    background:rgba(16,185,129,.14);color:var(--emerald2)}
   .empty .ic svg{width:38px;height:38px}
   .empty h4{font-family:"Changa",sans-serif;font-size:21px;margin:0 0 6px;font-weight:700}
   .empty p{color:var(--muted);margin:0 auto 18px;max-width:420px;line-height:1.8}
@@ -138,54 +140,54 @@
   .form-grid label,.form-grid .field-label{display:flex;flex-direction:column;gap:7px;font-weight:800;font-size:14.5px;color:var(--muted)}
   .form-grid .hint{font-weight:500;color:var(--faint);font-size:13px}
   .photo-drop{border:1.5px dashed var(--line2);border-radius:16px;padding:20px;text-align:center;cursor:pointer;
-    background:rgba(139,92,246,.06);color:var(--muted);font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px}
-  .photo-drop svg{width:34px;height:34px;color:var(--violet2)}
+    background:rgba(16,185,129,.06);color:var(--muted);font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .photo-drop svg{width:34px;height:34px;color:var(--emerald2)}
   .photo-drop img{max-width:100%;max-height:240px;border-radius:12px;object-fit:cover}
   .photo-drop input{display:none}
-  .chip-toggle{align-self:flex-start;background:rgba(139,92,246,.1);border:1px solid var(--line);color:var(--muted);
+  .chip-toggle{align-self:flex-start;background:rgba(16,185,129,.1);border:1px solid var(--line);color:var(--muted);
     border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-  .chip-toggle[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+  .chip-toggle[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff}
   .form-error{display:none;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.45);color:#fda4af;
     border-radius:14px;padding:12px 16px;font-weight:800;line-height:1.7}
   .form-error.on{display:block}
   .submit{width:100%;padding:15px;font-size:17.5px;border-radius:16px}
 
-  .sheet-back{position:fixed;inset:0;background:rgba(4,2,12,.72);backdrop-filter:blur(4px);z-index:40;
+  .sheet-back{position:fixed;inset:0;background:rgba(1,8,5,.72);backdrop-filter:blur(4px);z-index:40;
     display:none;align-items:flex-end;justify-content:center}
   .sheet-back.on{display:flex}
   .sheet{background:var(--bg2);border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;
     width:100%;max-width:640px;max-height:92dvh;overflow:auto;position:relative;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  .sheet .photo{aspect-ratio:16/10;background:rgba(139,92,246,.1);display:grid;place-items:center;color:var(--violet2)}
+  .sheet .photo{aspect-ratio:16/10;background:rgba(16,185,129,.1);display:grid;place-items:center;color:var(--emerald2)}
   .sheet .photo img{width:100%;height:100%;object-fit:cover}
   .sheet .photo svg{width:64px;height:64px;opacity:.65}
   .sheet .body{padding:20px 22px 26px}
-  .sheet .price{font-family:"Changa",sans-serif;font-size:28px;font-weight:800;color:var(--violet3)}
+  .sheet .price{font-family:"Changa",sans-serif;font-size:28px;font-weight:800;color:var(--emerald3)}
   .sheet h4{font-size:21px;font-weight:900;margin:6px 0;line-height:1.5}
   .sheet .meta{color:var(--muted);font-weight:700;display:flex;gap:8px;flex-wrap:wrap}
-  .sheet .desc{color:#d8d2f2;line-height:1.95;margin:16px 0 20px;white-space:pre-wrap}
+  .sheet .desc{color:#d1fae5;line-height:1.95;margin:16px 0 20px;white-space:pre-wrap}
   .sheet .actions{display:flex;gap:10px}
   .sheet .actions .btn{flex:1;padding:14px;font-size:16px;border-radius:15px}
-  .sheet .close{position:absolute;top:12px;inset-inline-end:12px;background:rgba(7,5,15,.75);color:#fff;
+  .sheet .close{position:absolute;top:12px;inset-inline-end:12px;background:rgba(3,10,7,.75);color:#fff;
     border:1px solid var(--line2);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;z-index:2}
 
   .toast{position:fixed;inset-inline:0;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     display:flex;justify-content:center;z-index:50;pointer-events:none;opacity:0;transform:translateY(8px);transition:.25s}
   .toast.on{opacity:1;transform:none}
-  .toast span{background:#241b47;border:1px solid var(--line2);color:var(--text);font-weight:800;
+  .toast span{background:#0f2a1c;border:1px solid var(--line2);color:var(--text);font-weight:800;
     border-radius:999px;padding:11px 22px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 
   nav.bottom{position:fixed;inset-inline:0;bottom:0;z-index:30;
-    background:rgba(11,8,24,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    background:rgba(4,16,11,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   nav.bottom .row{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 8px}
   nav.bottom button{background:none;border:0;color:var(--faint);font:inherit;font-weight:800;font-size:13px;
     display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 4px;cursor:pointer;border-radius:14px}
   nav.bottom button svg{width:24px;height:24px}
-  nav.bottom button.active{color:var(--violet2)}
+  nav.bottom button.active{color:var(--emerald2)}
   nav.bottom button.post{color:#fff}
   nav.bottom button.post .plus{width:46px;height:46px;margin-top:-22px;border-radius:16px;display:grid;place-items:center;
-    background:linear-gradient(145deg,#8b5cf6,#6d28d9);box-shadow:0 10px 24px rgba(124,58,237,.55);border:2px solid var(--bg)}
+    background:linear-gradient(145deg,#047857,#065f46);box-shadow:0 10px 24px rgba(5,150,105,.55);border:2px solid var(--bg)}
   nav.bottom button.post .plus svg{width:26px;height:26px;color:#fff}
 
   footer{margin-top:44px;text-align:center;color:var(--faint);font-size:13.5px;font-weight:700;line-height:1.9}
@@ -193,32 +195,32 @@
   .search-wrap{position:relative;max-width:680px;margin:22px auto 0}
   .search-wrap .searchbar{margin:0}
   .suggest{display:none;position:absolute;inset-inline:0;top:calc(100% + 8px);z-index:20;text-align:start;
-    background:#1a1433;border:1px solid var(--line2);border-radius:16px;padding:10px;box-shadow:0 20px 44px rgba(0,0,0,.55)}
+    background:#0c2016;border:1px solid var(--line2);border-radius:16px;padding:10px;box-shadow:0 20px 44px rgba(0,0,0,.55)}
   .suggest.on{display:block}
   .suggest p{margin:2px 6px 8px;color:var(--faint);font-size:12.5px;font-weight:800}
   .suggest .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .suggest button{background:rgba(139,92,246,.14);border:1px solid var(--line2);color:var(--violet3);
+  .suggest button{background:rgba(16,185,129,.14);border:1px solid var(--line2);color:var(--emerald3);
     border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
   .card{position:relative}
   .fav-btn{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:40px;height:40px;border-radius:50%;
-    background:rgba(7,5,15,.66);border:1px solid var(--line2);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+    background:rgba(3,10,7,.66);border:1px solid var(--line2);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
   .fav-btn svg{width:20px;height:20px}
   .fav-btn.on{color:#fb7185;border-color:rgba(251,113,133,.6)}
   .fav-btn.on svg path{fill:#fb7185}
   .cond-badge{background:rgba(245,196,81,.14);color:var(--gold);border:1px solid rgba(245,196,81,.4);
     border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900}
-  .cond-badge.used{background:rgba(167,139,250,.12);color:var(--violet3);border-color:var(--line2)}
+  .cond-badge.used{background:rgba(110,231,183,.12);color:var(--emerald3);border-color:var(--line2)}
   .segmented{display:flex;gap:8px;margin:0 0 16px}
-  .segmented button{flex:1;background:rgba(21,17,38,.9);border:1px solid var(--line);color:var(--muted);
+  .segmented button{flex:1;background:rgba(10,26,18,.9);border:1px solid var(--line);color:var(--muted);
     border-radius:14px;padding:12px;font:inherit;font-weight:900;font-size:15.5px;cursor:pointer}
-  .segmented button.active{background:linear-gradient(145deg,#8b5cf6,#6d28d9);color:#fff;border-color:transparent}
+  .segmented button.active{background:linear-gradient(145deg,#047857,#065f46);color:#fff;border-color:transparent}
   .thumbs{display:flex;gap:8px;padding:12px 22px 0;flex-wrap:wrap}
-  .thumbs button{width:62px;height:62px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:rgba(139,92,246,.1)}
-  .thumbs button.active{border-color:var(--violet)}
+  .thumbs button{width:62px;height:62px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:rgba(16,185,129,.1)}
+  .thumbs button.active{border-color:var(--emerald)}
   .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
   .sheet .sub-actions{display:flex;gap:10px;margin-top:12px}
   .sheet .sub-actions .btn{flex:1;padding:12px;font-size:14.5px;border-radius:14px}
-  .btn-share{background:rgba(139,92,246,.14);color:var(--violet3);border:1px solid var(--line2)}
+  .btn-share{background:rgba(16,185,129,.14);color:var(--emerald3);border:1px solid var(--line2)}
   .btn-report{background:none;color:var(--faint);border:1px solid var(--line)}
   .btn-report.done{color:var(--danger);border-color:rgba(251,113,133,.5)}
   .safety{margin-top:18px;background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.35);
@@ -267,15 +269,15 @@
 .dir-rating .dismiss{position:absolute;top:10px;inset-inline-end:12px;background:none;border:0;color:var(--faint);font-size:20px;cursor:pointer;padding:6px}
 .dir-rating .summary{color:#fcd34d;font-weight:900;margin-top:10px}
 .dir-rating .thanks{color:#6ee7b7;font-weight:900;margin-top:10px}
-.mapofpi-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 12px;padding:16px;border-radius:var(--radius);background:linear-gradient(145deg,#7c3aed,#4c1d95);border:1px solid var(--line2);color:#fff;font-family:"Changa",sans-serif;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 12px 30px rgba(124,58,237,.4)}
-.map-toggle{width:100%;margin:0 0 16px;padding:13px;border-radius:var(--radius);background:rgba(139,92,246,.14);border:1px solid var(--line2);color:var(--violet3);font-family:"Changa",sans-serif;font-size:17px;font-weight:800;cursor:pointer}
+.mapofpi-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 12px;padding:16px;border-radius:var(--radius);background:linear-gradient(145deg,#047857,#064e3b);border:1px solid var(--line2);color:#fff;font-family:"Changa",sans-serif;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 12px 30px rgba(5,150,105,.4)}
+.map-toggle{width:100%;margin:0 0 16px;padding:13px;border-radius:var(--radius);background:rgba(16,185,129,.14);border:1px solid var(--line2);color:var(--emerald3);font-family:"Changa",sans-serif;font-size:17px;font-weight:800;cursor:pointer}
 .stores-map-card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 16px}
 .stores-map-card h4{margin:0 0 6px;font-family:"Changa",sans-serif;font-size:19px}
 .stores-map-card p{color:var(--muted);line-height:1.8;margin:0 0 10px;font-weight:700;font-size:14px}
-#stores-map{height:340px;border-radius:14px;overflow:hidden;background:#0d0a1d;direction:ltr;z-index:0}
+#stores-map{height:340px;border-radius:14px;overflow:hidden;background:#06120d;direction:ltr;z-index:0}
 #stores-map .leaflet-popup-content{font-family:"Tajawal",sans-serif;direction:rtl;text-align:right;line-height:1.7}
 .map-global-list{color:var(--muted);line-height:1.9;font-weight:700;font-size:14px;margin-top:10px}
-.map-global-list b{color:var(--violet3)}
+.map-global-list b{color:var(--emerald3)}
 </style>
 </head>
 <body>
@@ -325,8 +327,8 @@
   <header class="top">
     <div class="logo" aria-hidden="true">π</div>
     <div class="brand">
-      <h1><span dir="ltr">Souk<span class="dz">DZ</span></span> · سوق DZ</h1>
-      <p>بيع واشري في الجزائر، من ولايتك لولايتك</p>
+      <h1><span dir="ltr">Souk<span class="dz">DZ</span> International</span></h1>
+      <p>سوق الثقة — بيع واشري في الجزائر، من ولايتك لولايتك</p>
     </div>
     <div class="pi-chip"><span class="pi">π</span> Pi قريباً</div>
   </header>
@@ -439,7 +441,7 @@
     <div class="pi-banner" style="margin-top:0"><div class="mark" aria-hidden="true">π</div><div>
       <h4>أين تنفق Pi؟</h4><p>قسم «موثّقة» متاجر تحققنا منها بمصدر. قسم «غير موثّقة / متوقفة» أسماء مشهورة لم تثبت أو توقفت — معروضة للتحذير فقط، بلا روابط مباشرة. لا قوائم وهمية.</p></div></div>
     <a class="mapofpi-btn" href="https://mapofpi.pinet.com" target="_blank" rel="noopener">📍 ابحث عن متجر قريب منك على Map of Pi</a>
-    <button type="button" class="map-toggle" id="stores-map-toggle" aria-expanded="false">🗺️ خريطة متاجر SoukDZ حول العالم</button>
+    <button type="button" class="map-toggle" id="stores-map-toggle" aria-expanded="false">🗺️ خريطة متاجر SoukDZ International حول العالم</button>
     <div class="stores-map-card" id="stores-map-card" hidden>
       <h4>خريطة متاجر Pi الموثّقة</h4>
       <p>الدبابيس للمتاجر الموثّقة ذات الموقع المعروف فقط (مدينة أو دولة) — لا مواقع مخترعة. اضغط الدبوس لمعلومات المتجر.</p>
@@ -481,7 +483,7 @@
     </form>
   </main>
 
-  <footer>SoukDZ · سوق DZ — سوق الجزائريين، من 58 ولاية<br>الدفع بـ Pi للإعلانات المميزة يجي مع ربط Pi.</footer>
+  <footer>SoukDZ International · سوق الثقة — سوق الجزائريين، من 58 ولاية<br>الدفع بـ Pi للإعلانات المميزة يجي مع ربط Pi.</footer>
 </div>
 
 <div class="sheet-back" id="sheet-back" role="dialog" aria-modal="true" aria-label="تفاصيل الإعلان">
@@ -725,7 +727,7 @@
       if(pts.length>1)storesMap.fitBounds(pts,{padding:[30,30]});
       mapGlobalList(); maybeShowDirRating();
     };
-    js.onerror=function(){storesMapLoading=false;$("stores-map").innerHTML='<p style="padding:16px;color:#a79fc4;font-weight:800">الخريطة ما تحمّلتش — تحقق من الاتصال وحاول لاحقًا. قائمة المتاجر تحت تعمل عادي.</p>';mapGlobalList();};
+    js.onerror=function(){storesMapLoading=false;$("stores-map").innerHTML='<p style="padding:16px;color:#aac9b8;font-weight:800">الخريطة ما تحمّلتش — تحقق من الاتصال وحاول لاحقًا. قائمة المتاجر تحت تعمل عادي.</p>';mapGlobalList();};
     document.head.appendChild(js);
   }
   $("stores-map-toggle").addEventListener("click",function(){
@@ -780,7 +782,7 @@
       +   '<div class="meta"><span class="cond-badge'+(l.condition === "مستعمل" ? ' used' : '')+'">'+esc(l.condition)+'</span><span>'+esc(c.name)+'</span><span class="dot"></span><span>'+esc(l.wilaya)+'</span></div>'
       +   '<div class="actions">'
       +     '<a class="btn btn-call" href="tel:'+esc(l.phone.replace(/\s/g,""))+'"><svg><use href="#i-call"/></svg>اتصال</a>'
-      +     '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+waNumber(l.phone)+'?text='+encodeURIComponent("سلام، شفت إعلانك في SoukDZ: " + l.title)+'"><svg><use href="#i-wa"/></svg>واتساب</a>'
+      +     '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+waNumber(l.phone)+'?text='+encodeURIComponent("سلام، شفت إعلانك في SoukDZ International: " + l.title)+'"><svg><use href="#i-wa"/></svg>واتساب</a>'
       +   '</div>'
       +   '<button type="button" class="btn-del" data-del="'+l.id+'">حذف الإعلان</button>'
       + '</div></article>';
@@ -904,13 +906,13 @@
       +   (l.desc ? '<p class="desc">' + esc(l.desc) + '</p>' : '<div style="height:18px"></div>')
       +   '<div class="actions">'
       +     '<a class="btn btn-call" href="tel:'+esc(l.phone.replace(/\s/g,""))+'"><svg><use href="#i-call"/></svg>اتصال بالبائع</a>'
-      +     '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+waNumber(l.phone)+'?text='+encodeURIComponent("سلام، شفت إعلانك في SoukDZ: " + l.title)+'"><svg><use href="#i-wa"/></svg>واتساب</a>'
+      +     '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+waNumber(l.phone)+'?text='+encodeURIComponent("سلام، شفت إعلانك في SoukDZ International: " + l.title)+'"><svg><use href="#i-wa"/></svg>واتساب</a>'
       +   '</div>'
       +   '<div class="sub-actions">'
       +     '<button type="button" class="btn btn-share" id="sheet-share"><svg><use href="#i-share"/></svg>شارك الإعلان</button>'
       +     '<button type="button" class="btn btn-report'+(reported[l.id] ? ' done' : '')+'" id="sheet-report"><svg><use href="#i-flag"/></svg>'+(reported[l.id] ? 'تم التبليغ' : 'بلّغ على الإعلان')+'</button>'
       +   '</div>'
-      +   '<div class="safety"><b>نصائح الأمان:</b> قابل البائع في مكان عام، شوف السلعة بعينيك قبل ما تخلص، وما تبعثش دراهم قبل ما تشوف السلعة. SoukDZ ما يطلبش منك تخلص برا التطبيق.</div>'
+      +   '<div class="safety"><b>نصائح الأمان:</b> قابل البائع في مكان عام، شوف السلعة بعينيك قبل ما تخلص، وما تبعثش دراهم قبل ما تشوف السلعة. SoukDZ International ما يطلبش منك تخلص برا التطبيق.</div>'
       + '</div>';
     $("sheet-back").classList.add("on");
     $("sheet-close").addEventListener("click", closeDetail);
@@ -925,7 +927,7 @@
       this.classList.toggle("on", !!favorites[l.id]);
     });
     $("sheet-share").addEventListener("click", function(){
-      var text = l.title + " — " + fmtPrice(l.price) + " دج — " + l.wilaya + " (SoukDZ · سوق DZ)";
+      var text = l.title + " — " + fmtPrice(l.price) + " دج — " + l.wilaya + " (SoukDZ International · سوق الثقة)";
       if (navigator.share){
         navigator.share({title: l.title, text: text}).catch(function(){});
       } else if (navigator.clipboard && navigator.clipboard.writeText){
