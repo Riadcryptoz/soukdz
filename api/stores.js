@@ -3,6 +3,7 @@ const CATS=['خدمات','دليل متاجر','تسوق','مطاعم ومقاه
 // Unverified entries never expose a direct link, even if one was stored by mistake.
 function pub(r){const v=!!r.verified&&r.status==='approved';return{id:r.id,name:r.name,desc:r.description,category:r.category,country:r.country_code,countryName:r.country_name,city:r.city,url:v?r.url:'',source:v?r.source_url:null,verified:v,warning:r.warning_reason||'',lat:r.lat==null?null:Number(r.lat),lng:r.lng==null?null:Number(r.lng),geoLevel:r.geo_level||''};}
 module.exports = async (req,res)=>{
+ try{
   const sql=getSql(); if(!sql) return res.status(503).json({error:'database_not_configured'});
   if(req.method==='GET'){
     const q=String((req.query||{}).q||'').slice(0,60), country=String((req.query||{}).country||''), cat=String((req.query||{}).category||'');
@@ -26,4 +27,5 @@ module.exports = async (req,res)=>{
     return res.status(201).json({ok:true,status:'pending'});
   }
   return res.status(405).json({error:'method_not_allowed'});
+ }catch(e){ return res.status(500).json({error:'server_error'}); }
 };

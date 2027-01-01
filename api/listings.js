@@ -1,10 +1,10 @@
 const { getSql, ensureUser, validateListing, publicListing } = require('./_lib');
 module.exports = async (req, res) => {
-  const sql = getSql();
-  if (!sql) return res.status(503).json({ error: 'database_not_configured' });
   try {
+    const sql = getSql();
+    if (!sql) return res.status(503).json({ error: 'database_not_configured' });
     if (req.method === 'GET') {
-      const q = String(req.query.q||'').trim();
+      const q = String((req.query||{}).q||'').trim();
       const rows = q
         ? await sql`select l.*, u.pi_username from listings l join users u on u.id=l.seller_id
             where l.status='active' and l.expires_at>now() and (l.title ilike ${'%'+q+'%'} or l.description ilike ${'%'+q+'%'})

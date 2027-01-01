@@ -1,8 +1,20 @@
 const crypto = require('crypto');
 let sqlFn = null;
+// Vercel's Neon integration may point DATABASE_URL at the default `neondb`
+// database. SoukDZ data lives in `soukdz_testnet`, so force that pathname
+// (keeping host, credentials and query params such as sslmode intact).
+function resolveDatabaseUrl(raw) {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    u.pathname = '/soukdz_testnet';
+    return u.toString();
+  } catch (e) { return null; }
+}
 function getSql() {
-  if (!process.env.DATABASE_URL) return null;
-  if (!sqlFn) { const { neon } = require('@neondatabase/serverless'); sqlFn = neon(process.env.DATABASE_URL); }
+  const url = resolveDatabaseUrl(process.env.DATABASE_URL);
+  if (!url) return null;
+  if (!sqlFn) { const { neon } = require('@neondatabase/serverless'); sqlFn = neon(url); }
   return sqlFn;
 }
 function hashToken(t){ return crypto.createHash('sha256').update(String(t)).digest('hex'); }
@@ -47,4 +59,4 @@ function directoryRatingSummary(count, avg){
   if (c <= 0) return { count: 0, average: null };
   return { count: c, average: Math.round(Number(avg) * 10) / 10 };
 }
-module.exports = { getSql, ensureUser, validateListing, publicListing, hashToken, validateDirectoryStars, directoryRatingSummary };
+module.exports = { getSql, resolveDatabaseUrl, ensureUser, validateListing, publicListing, hashToken, validateDirectoryStars, directoryRatingSummary };
