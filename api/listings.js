@@ -1,17 +1,25 @@
-const { getSql, ensureUser, validateListing, publicListing } = require('./_lib');
+const { getSql, ensureUser, validateListing, publicListing, clampPagination, hashToken } = require('./_lib');
 module.exports = async (req, res) => {
   try {
     const sql = getSql();
     if (!sql) return res.status(503).json({ error: 'database_not_configured' });
     if (req.method === 'GET') {
-      const q = String((req.query||{}).q||'').trim();
-      const rows = q
-        ? await sql`select l.*, u.pi_username from listings l join users u on u.id=l.seller_id
-            where l.status='active' and l.expires_at>now() and (l.title ilike ${'%'+q+'%'} or l.description ilike ${'%'+q+'%'})
-            order by l.created_at desc limit 100`
-        : await sql`select l.*, u.pi_username from listings l join users u on u.id=l.seller_id
-            where l.status='active' and l.expires_at>now() order by l.created_at desc limit 100`;
-      return res.status(200).json({ listings: rows.map(publicListing) });
+      const q = String((req.query||{}).q||'').trim().slice(0,80);
+      const { limit, offset } = clampPagination(req.query);
+      // Optional identity: mark own listings without creating a user on read.
+      const token = req.headers && req.headers['x-device-token'];
+      let myId = null;
+      if (token && String(token).length >= 16) {
+        const u = await sql`select id from users where device_token_hash=${hashToken(token)}`;
+        if (u.length) myId = u[0].id;
+      }
+      const rows = await sql`select l.*, u.pi_username, (l.seller_id = ${myId}) as mine
+        from listings l join users u on u.id=l.seller_id
+        where l.status='active' and l.expires_at>now()
+          and (${q}='' or l.title ilike ${'%'+q+'%'} or l.description ilike ${'%'+q+'%'})
+        order by l.created_at desc limit ${limit + 1} offset ${offset}`;
+      const hasMore = rows.length > limit;
+      return res.status(200).json({ listings: rows.slice(0, limit).map(r => publicListing(r)), limit, offset, hasMore, nextOffset: hasMore ? offset + limit : null });
     }
     if (req.method === 'POST') {
       const user = await ensureUser(sql, req);
@@ -24,7 +32,7 @@ module.exports = async (req, res) => {
         values (${user.id},${b.title.trim()},${String(b.desc||'').slice(0,2000)},${b.category},${price},
         ${!!b.negotiable},${b.condition||'مستعمل'},${b.country||'DZ'},${b.wilaya},${b.city||null},${b.phone},${photos})
         returning *`;
-      return res.status(201).json({ listing: publicListing(rows[0]) });
+      return res.status(201).json({ listing: publicListing({ ...rows[0], mine: true }, { detail: true }) });
     }
     return res.status(405).json({ error: 'method_not_allowed' });
   } catch (e) { return res.status(500).json({ error: 'server_error' }); }

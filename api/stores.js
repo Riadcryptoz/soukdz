@@ -1,4 +1,4 @@
-const { getSql, ensureUser } = require('./_lib');
+const { getSql, ensureUser, validateStoreSuggestion } = require('./_lib');
 const CATS=['خدمات','دليل متاجر','تسوق','مطاعم ومقاهي','إلكترونيك','ملابس','أخرى'];
 // Unverified entries never expose a direct link, even if one was stored by mistake.
 function pub(r){const v=!!r.verified&&r.status==='approved';return{id:r.id,name:r.name,desc:r.description,category:r.category,country:r.country_code,countryName:r.country_name,city:r.city,url:v?r.url:'',source:v?r.source_url:null,verified:v,warning:r.warning_reason||'',lat:r.lat==null?null:Number(r.lat),lng:r.lng==null?null:Number(r.lng),geoLevel:r.geo_level||''};}
@@ -17,13 +17,16 @@ module.exports = async (req,res)=>{
   }
   if(req.method==='POST'){
     const user=await ensureUser(sql,req); if(!user) return res.status(401).json({error:'device_token_required'});
-    const b=req.body||{}; const name=String(b.name||'').trim(), url=String(b.url||'').trim();
-    if(name.length<2||name.length>80) return res.status(400).json({error:'name'});
-    if(!/^https:\/\/[^\s]+\.[^\s]+$/.test(url)||url.length>300) return res.status(400).json({error:'url'});
+    const b=req.body||{};
+    const {errs,name,url,desc}=validateStoreSuggestion(b);
+    if(errs.length) return res.status(400).json({error:'invalid',fields:errs});
+    const dup=await sql`select id from stores where lower(name)=lower(${name}) or lower(url)=lower(${url}) limit 1`;
+    if(dup.length) return res.status(409).json({error:'duplicate_store'});
     const cat=CATS.includes(b.category)?b.category:'أخرى';
-    await sql`insert into stores(name,description,category,country_code,country_name,city,url,status,submitted_by)
-      values(${name},${String(b.desc||'').slice(0,400)},${cat},${String(b.country||'DZ').slice(0,6).toUpperCase()},${String(b.countryName||'الجزائر').slice(0,40)},${String(b.city||'').slice(0,40)||null},${url},'pending',${user.id})
-      on conflict (url) do nothing`;
+    const inserted=await sql`insert into stores(name,description,category,country_code,country_name,city,url,status,submitted_by)
+      values(${name},${desc},${cat},${String(b.country||'DZ').slice(0,6).toUpperCase()},${String(b.countryName||'الجزائر').slice(0,40)},${String(b.city||'').slice(0,40)||null},${url},'pending',${user.id})
+      on conflict (url) do nothing returning id`;
+    if(!inserted.length) return res.status(409).json({error:'duplicate_store'});
     return res.status(201).json({ok:true,status:'pending'});
   }
   return res.status(405).json({error:'method_not_allowed'});

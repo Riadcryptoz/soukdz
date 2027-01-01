@@ -41,12 +41,39 @@ function validateListing(b) {
   }
   return { errs, photos, price };
 }
-function publicListing(r){
+// Phone is private in list responses: masked there, full only in detail (publicListingDetail).
+function maskPhone(phone){
+  const d = String(phone||'').replace(/\D/g,'');
+  if (d.length < 5) return '•••';
+  return d.slice(0,2) + '••••••' + d.slice(-2);
+}
+function publicListing(r, opts){
+  const detail = !!(opts && opts.detail);
   return { id:r.id, title:r.title, desc:r.description, category:r.category,
     price:Number(r.price_dzd ?? r.price_pi ?? 0), pricePi:r.price_pi?Number(r.price_pi):null,
     negotiable:!!r.negotiable, condition:r.condition, country:r.country_code,
-    wilaya:r.wilaya, city:r.city, phone:r.phone, photos:r.photos||[],
+    wilaya:r.wilaya, city:r.city,
+    phone: detail ? r.phone : null, phoneMasked: maskPhone(r.phone),
+    mine: !!r.mine, photos:r.photos||[],
     seller:r.pi_username||null, createdAt:r.created_at, expiresAt:r.expires_at };
+}
+function clampPagination(query){
+  const q = query || {};
+  let limit = parseInt(q.limit, 10); if (!Number.isFinite(limit)) limit = 24;
+  limit = Math.min(50, Math.max(1, limit));
+  let offset = parseInt(q.offset, 10); if (!Number.isFinite(offset) || offset < 0) offset = 0;
+  return { limit, offset };
+}
+// Store suggestion: must affirm Pi acceptance (checkbox or explicit Pi mention), real desc.
+function validateStoreSuggestion(b){
+  const errs = [];
+  const name = String((b&&b.name)||'').trim(), url = String((b&&b.url)||'').trim(), desc = String((b&&b.desc)||'').trim();
+  if (name.length < 2 || name.length > 80) errs.push('name');
+  if (!/^https:\/\/[^\s]+\.[^\s]+$/.test(url) || url.length > 300) errs.push('url');
+  if (desc.length < 10 || desc.length > 400) errs.push('desc');
+  const mentionsPi = /(^|[^a-z])pi([^a-z]|$)/i.test(name + ' ' + desc + ' ' + url);
+  if (!(b && b.acceptsPi === true) && !mentionsPi) errs.push('acceptsPi');
+  return { errs, name, url, desc };
 }
 // Directory rating: optional, honest 1-5 stars, never gated, no reward.
 function validateDirectoryStars(v){
@@ -59,4 +86,4 @@ function directoryRatingSummary(count, avg){
   if (c <= 0) return { count: 0, average: null };
   return { count: c, average: Math.round(Number(avg) * 10) / 10 };
 }
-module.exports = { getSql, resolveDatabaseUrl, ensureUser, validateListing, publicListing, hashToken, validateDirectoryStars, directoryRatingSummary };
+module.exports = { getSql, resolveDatabaseUrl, ensureUser, validateListing, publicListing, maskPhone, clampPagination, validateStoreSuggestion, hashToken, validateDirectoryStars, directoryRatingSummary };
