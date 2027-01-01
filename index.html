@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#fff8ec" />
 <meta name="description" content="SoukDZ International — سوق الثقة: بيع واشري في الجزائر، ودليل متاجر Pi الموثّقة مع تحذير من غير الموثّقة." />
-<link rel="icon" href="data:," />
+<link rel="icon" href="/icon-192.png" type="image/png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="SoukDZ" />
+<script>try{if(localStorage.getItem("soukdz_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
 <title>SoukDZ International — سوق الثقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -313,8 +319,70 @@
 .similar-card b{display:block;line-height:1.5}.similar-card span{color:var(--emerald3);font-weight:900}
 .suggest .suggest-list{display:grid;gap:6px;margin-bottom:10px}
 .suggest .suggest-item{text-align:start;border-radius:12px;background:#fffbeb;border-color:rgba(217,119,6,.35);color:var(--text);width:100%}
+/* Now+later roadmap: illustrated categories, offers, Pi chips, points, ambassador, later */
+.cat .emoji{font-size:30px;line-height:1;filter:drop-shadow(0 4px 8px rgba(101,73,28,.22))}
+.cat .ic{position:relative}
+.pi-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.pi-chips .pi-chips-label{font-weight:900;color:var(--muted);font-size:13.5px}
+.pi-chip-btn{border:1px solid var(--line2);background:#fff;color:var(--emerald3);border-radius:999px;padding:8px 15px;font:inherit;font-weight:900;cursor:pointer}
+.pi-chip-btn.active{background:linear-gradient(145deg,#059669,#047857);color:#fff;border-color:#047857}
+.discount-badge{background:linear-gradient(145deg,#e11d48,#be123c);color:#fff;border:1px solid #9f1239;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:900;box-shadow:0 4px 14px rgba(190,18,60,.28)}
+.old-price{color:var(--faint);text-decoration:line-through;font-weight:800;font-size:14px;margin-inline-start:6px}
+.points-box,.ambassador-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.points-box h4,.ambassador-box h4{margin:0 0 6px;font-family:"Changa",sans-serif;font-size:19px}
+.points-box p,.ambassador-box p{margin:0 0 12px}
+.ambassador-row{display:flex;gap:8px;flex-wrap:wrap}.ambassador-row select{flex:1 1 180px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.later-section{margin-top:30px}
+.later-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.later-grid{grid-template-columns:repeat(3,1fr)}.account-stats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:759px){.account-stats{grid-template-columns:repeat(2,1fr)}}
+.later-card{background:linear-gradient(165deg,#fffbeb,#fff);border:1px dashed rgba(217,119,6,.55);border-radius:var(--radius);padding:18px}
+.later-card .later-ic{font-size:32px;line-height:1}
+.later-card h4{margin:8px 0 6px;font-family:"Changa",sans-serif;font-size:19px}
+.later-card p{color:var(--muted);font-weight:700;line-height:1.8;margin:0 0 12px;font-size:14.5px}
 html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
 @media(max-width:520px){.lang-select{padding:5px 7px;font-size:13px}.pi-chip{display:none}}
+
+/* Optional dark mode (default stays light; only when user toggles) */
+.theme-btn{width:44px;height:44px;flex:0 0 auto;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--emerald3);font-size:20px;cursor:pointer;display:grid;place-items:center}
+html[data-theme="dark"]{--bg:#0c1a14;--bg2:#10241b;--card:#142e22;--card2:#173628;--line:rgba(52,211,153,.22);--line2:rgba(52,211,153,.45);--emerald:#10b981;--emerald2:#34d399;--emerald3:#6ee7b7;--gold:#fbbf24;--text:#e7f5ee;--muted:#a7c4b5;--faint:#84a894;color-scheme:dark}
+html[data-theme="dark"] body{background:radial-gradient(900px 480px at 85% -10%,rgba(16,185,129,.22),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,196,81,.10),transparent 60%),linear-gradient(180deg,#0a1711,var(--bg) 340px)}
+html[data-theme="dark"] .searchbar,html[data-theme="dark"] select,html[data-theme="dark"] input[type="text"],html[data-theme="dark"] input[type="tel"],html[data-theme="dark"] input[type="number"],html[data-theme="dark"] textarea,html[data-theme="dark"] .suggest,html[data-theme="dark"] .segmented button,html[data-theme="dark"] .stat,html[data-theme="dark"] .points-box,html[data-theme="dark"] .ambassador-box,html[data-theme="dark"] .similar-card,html[data-theme="dark"] .lang-select,html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .pi-chip-btn,html[data-theme="dark"] .wanted-card,html[data-theme="dark"] .converter-box,html[data-theme="dark"] .install-box{background:#142e22;color:var(--text)}
+html[data-theme="dark"] .searchbar input{background:none}
+html[data-theme="dark"] nav.bottom{background:rgba(12,26,20,.96)}
+html[data-theme="dark"] .empty{background:rgba(20,46,34,.72)}
+html[data-theme="dark"] .sheet .desc{color:#c9e4d6}
+html[data-theme="dark"] .account-card{background:linear-gradient(150deg,#123528,#1a2f1c)}
+html[data-theme="dark"] .later-card{background:linear-gradient(165deg,#2a2410,#142e22)}
+html[data-theme="dark"] .pi-banner{background:linear-gradient(120deg,rgba(6,95,70,.55),rgba(16,36,27,.9) 55%,rgba(69,53,10,.55))}
+html[data-theme="dark"] .cat.active{background:linear-gradient(165deg,#065f46,#064e3b)}
+html[data-theme="dark"] .fav-btn{background:rgba(16,36,27,.94)}
+html[data-theme="dark"] .safety,html[data-theme="dark"] .warn-reason,html[data-theme="dark"] .stores-warn-banner{background:#2a2110;color:#fcd34d}
+html[data-theme="dark"] .form-error{background:#3a1220;color:#fda4af}
+html[data-theme="dark"] .suggest .suggest-item{background:#1c3a2b;color:var(--text)}
+html[data-theme="dark"] .seller-badge.unverified{background:#1f2937;color:#d1d5db;border-color:#374151}
+html[data-theme="dark"] #stores-map{background:#10241b}
+/* «أبحث عن…» reverse demand + converter + install + store trust */
+.wanted-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.wanted-grid{grid-template-columns:repeat(3,1fr)}}
+.wanted-card{background:#fff;border:1.5px dashed var(--line2);border-radius:var(--radius);padding:16px;box-shadow:0 8px 24px rgba(101,73,28,.06)}
+.wanted-card h4{margin:0 0 6px;font-size:17px;line-height:1.5}
+.wanted-card p{color:var(--muted);line-height:1.75;margin:0 0 8px;font-weight:600}
+.wanted-budget{font-family:"Changa",sans-serif;font-weight:800;color:var(--emerald3);font-size:18px}
+.wanted-meta{color:var(--faint);font-weight:800;font-size:13px;margin:6px 0 10px}
+.wanted-actions{display:flex;gap:8px;flex-wrap:wrap}.wanted-actions .btn{flex:1;padding:10px 8px;font-size:14px}
+.converter-box,.install-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px}
+.converter-box h4,.install-box h4{margin:0 0 6px;font-family:"Changa",sans-serif;font-size:20px}
+.converter-box p,.install-box p{color:var(--muted);font-weight:700;line-height:1.8;margin:0 0 12px}
+.converter-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.converter-grid{grid-template-columns:repeat(3,1fr)}}
+.converter-grid label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:14px;color:var(--muted)}
+.converter-note{font-weight:900;color:var(--gold)}
+.last-verified{color:var(--emerald3);font-weight:900;font-size:13.5px;margin:0 0 10px}
+.last-verified.stale{color:#b45309}
+.store-report{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.store-report select{flex:1 1 170px}
 </style>
 </head>
 <body>
@@ -367,6 +435,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
       <h1><span dir="ltr">Souk<span class="dz">DZ</span> International</span></h1>
       <p data-i18n="tagline">سوق الثقة — بيع واشري في الجزائر، من ولايتك لولايتك</p>
     </div>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="الوضع الليلي">🌙</button>
     <label class="sr-only" for="lang-select">Language</label>
     <select id="lang-select" class="lang-select" aria-label="Language / اللغة">
       <option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option>
@@ -412,6 +481,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
       </label>
       <button type="button" class="reset-btn" id="reset-filters">↺ <span data-i18n="resetFilters">إعادة تعيين الفلاتر</span></button>
     </div>
+    <div class="pi-chips" id="pi-chips" role="group" aria-label="Pi price filter"></div>
 
     <div class="pi-banner">
       <div class="mark" aria-hidden="true">π</div>
@@ -423,6 +493,60 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
 
     <div class="section-head"><h3 data-i18n="latest">آخر الإعلانات</h3><span id="results-note"></span></div>
     <div id="listings"></div><button type="button" class="btn btn-primary load-more" id="load-more" hidden data-i18n="loadMore">عرض المزيد من الإعلانات</button>
+
+
+    <section class="converter-box" aria-label="Pi DZD converter">
+      <h4>⇄ <span data-i18n="converterTitle">محوّل Pi ⇄ دينار (سعر يدوي)</span></h4>
+      <p data-i18n="converterSub">أدخل أنت سعر Pi بالدينار كما تعرفه من السوق. هذا ليس سعرًا رسميًا ولا حيًا من عندنا — سعر Pi يتبدل في السوق، وسعر GCV غير رسمي فلا تستعمله. يُحفظ سعرك على جهازك فقط.</p>
+      <div class="converter-grid">
+        <label><span data-i18n="converterRate">سعر 1 Pi بالدينار (يدوي)</span>
+          <input id="conv-rate" type="number" inputmode="decimal" min="0" step="any" data-i18n-placeholder="converterRatePh" placeholder="مثال: اكتب السعر الذي تعرفه">
+        </label>
+        <label><span data-i18n="converterPiAmount">المبلغ بـ Pi</span>
+          <input id="conv-pi" type="number" inputmode="decimal" min="0" step="any" placeholder="π">
+        </label>
+        <label><span data-i18n="converterDzdAmount">المبلغ بالدينار</span>
+          <input id="conv-dzd" type="number" inputmode="decimal" min="0" step="any" placeholder="دج">
+        </label>
+      </div>
+      <p class="converter-note" id="conv-note" style="margin:12px 0 0"></p>
+    </section>
+
+    <section aria-label="Wanted">
+      <div class="section-head"><h3>🔎 <span data-i18n="wantedTitle">أبحث عن…</span></h3><span data-i18n="wantedSub">طلبات شراء: قل واش تحوس، والبائع يتواصل معاك</span></div>
+      <div id="wanted-list"></div>
+      <form class="form-card" id="wanted-form" novalidate style="margin-top:16px">
+        <h3 data-i18n="wantedPost">انشر طلبك — أبحث عن</h3>
+        <p class="sub" data-i18n="wantedPhoneHint">رقمك لا يظهر في القائمة — يظهر فقط لمن يضغط «تواصل» على طلبك. الطلب يبقى 30 يومًا.</p>
+        <div class="form-grid">
+          <label class="full"><span data-i18n="wantedTitle">أبحث عن…</span>
+            <input id="w-title" type="text" maxlength="120" data-i18n-placeholder="wantedTitlePh" placeholder="مثال: أبحث عن هاتف Samsung بحالة مليحة">
+          </label>
+          <label><span data-i18n="category">التصنيف</span><select id="w-category"></select></label>
+          <label><span data-i18n="wilaya">الولاية</span><select id="w-wilaya"></select></label>
+          <label><span data-i18n="wantedBudgetDzd">الميزانية بالدينار (اختياري)</span>
+            <input id="w-budget-dzd" type="number" inputmode="numeric" min="0" step="any" placeholder="مثال: 30000"></label>
+          <label><span data-i18n="wantedBudgetPi">الميزانية بـ Pi (اختياري)</span>
+            <input id="w-budget-pi" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 5"></label>
+          <label><span data-i18n="wantedPhone">رقم الهاتف / واتساب</span>
+            <input id="w-phone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="05 50 00 00 00"></label>
+          <label class="full"><span data-i18n="wantedDesc">تفاصيل الطلب</span>
+            <textarea id="w-desc" maxlength="1000" placeholder="الحالة المطلوبة، المدينة، وقت الاستلام…"></textarea></label>
+          <div class="form-error full" id="wanted-error" role="alert"></div>
+          <button class="btn btn-primary submit full" type="submit" data-i18n="wantedSubmit">انشر الطلب</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="later-section" aria-label="Coming later">
+      <div class="section-head"><h3 data-i18n="laterTitle">قادم لاحقًا — بعد ربط Pi</h3><span data-i18n="laterNote">غير مفعّل الآن</span></div>
+      <p style="color:var(--muted);font-weight:700;line-height:1.8" data-i18n="laterIntro">هذه الخدمات تحتاج دخول Pi ودفع Pi داخل التطبيق والتحقق من الهوية وقواعد نزاع واضحة. لا مزايدات ولا ودائع ولا حماية مشتري مفعّلة اليوم — لا ترسل Pi اعتمادًا عليها.</p>
+      <div class="later-grid">
+        <div class="later-card"><div class="later-ic" aria-hidden="true">🔨</div><h4 data-i18n="laterAuctions">مزادات حية</h4><p data-i18n="laterAuctionsSub">مزايدة بعدّاد تنازلي بعد دخول Pi والدفع داخل التطبيق — غير متاحة الآن.</p><button type="button" class="btn" disabled aria-disabled="true" data-i18n="laterDisabled">غير مفعّل بعد</button></div>
+        <div class="later-card"><div class="later-ic" aria-hidden="true">🛡️</div><h4 data-i18n="laterProtection">حماية المشتري</h4><p data-i18n="laterProtectionSub">ضمان استرداد لفترة محددة بعد دفع Pi داخل التطبيق وقواعد نزاع منشورة — غير متاحة الآن.</p><button type="button" class="btn" disabled aria-disabled="true" data-i18n="laterDisabled">غير مفعّل بعد</button></div>
+        <div class="later-card"><div class="later-ic" aria-hidden="true">🤝</div><h4 data-i18n="laterEscrow">Escrow — وسيط ضمان</h4><p data-i18n="laterEscrowSub">حجز Pi عند وسيط حتى تأكيد الاستلام، بعد ربط Pi والدفع — غير متاح الآن، ولا وسيط حاليًا.</p><button type="button" class="btn" disabled aria-disabled="true" data-i18n="laterDisabled">غير مفعّل بعد</button></div>
+      </div>
+    </section>
   </main>
 
   <main id="view-post" class="view">
@@ -448,6 +572,10 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
         <label>السعر (دج)
           <input id="f-price" type="number" inputmode="numeric" min="0" step="any" placeholder="مثال: 45000">
           <button type="button" class="chip-toggle" id="f-negotiable" aria-pressed="false">قابل للتفاوض</button>
+        </label>
+        <label><span data-i18n="oldPrice">السعر قبل الخصم (دج، اختياري)</span>
+          <input id="f-old-price" type="number" inputmode="numeric" min="0" step="any" placeholder="مثال: 60000">
+          <span class="hint" data-i18n="oldPriceHint">فقط إن كان سعرًا حقيقيًا سابقًا أعلى من السعر الحالي — تظهر شارة خصم.</span>
         </label>
         <label><span data-i18n="pricePi">السعر بـ Pi (اختياري)</span>
           <input id="f-price-pi" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 12.5">
@@ -486,8 +614,30 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
         <div class="stat"><b id="stat-mine">0</b><span data-i18n="myListings">إعلاناتي</span></div>
         <div class="stat"><b id="stat-favs">0</b><span data-i18n="favorites">المفضلة</span></div>
         <div class="stat"><b id="stat-rating">—</b><span data-i18n="myRating">تقييمي للدليل</span></div>
+        <div class="stat"><b id="stat-points">0</b><span data-i18n="dailyPoints">نقاطي اليومية</span></div>
       </div>
-      <button type="button" class="btn btn-boost" id="account-boost">🚀 <span data-i18n="boostCta">Boost إعلانك — قريباً بـ Pi</span></button>
+      <div class="points-box">
+        <h4>⭐ <span data-i18n="dailyPointsTitle">نقاط الحضور اليومي</span></h4>
+        <p data-i18n="dailyPointsSub">+10 نقاط مرة في اليوم على هذا الجهاز فقط. النقاط بلا قيمة مالية ولا تُستبدل بـ Pi ولا بسلع.</p>
+        <button type="button" class="btn btn-primary" id="claim-points" data-i18n="claimPoints">اجمع نقاط اليوم (+10)</button>
+      </div>
+      <div class="ambassador-box">
+        <h4>📍 <span data-i18n="ambassadorTitle">سفير الولاية — قريبًا</span></h4>
+        <p data-i18n="ambassadorSub">لا سفراء معيّنين بعد ولا طلبات مفتوحة. يمكنك حفظ اهتمامك على هذا الجهاز فقط — هذا ليس طلبًا مرسلًا.</p>
+        <div class="ambassador-row">
+          <select id="ambassador-wilaya" aria-label="Wilaya"></select>
+          <button type="button" class="btn btn-boost" id="ambassador-interest" data-i18n="ambassadorInterest">احفظ اهتمامي محليًا</button>
+        </div>
+        <p id="ambassador-status" style="margin:10px 0 0"></p>
+      </div>
+
+      <div class="install-box">
+        <h4>📲 <span data-i18n="installTitle">ثبّت SoukDZ على شاشتك</span></h4>
+        <p data-i18n="installSub">تثبيت اختياري كتطبيق (PWA) من المتصفح، بلا متجر تطبيقات. قد لا يدعمه Pi Browser — جرّب من Chrome.</p>
+        <button type="button" class="btn btn-primary" id="install-btn" hidden data-i18n="installBtn">ثبّت التطبيق</button>
+        <p id="install-manual" data-i18n="installManual" style="margin:10px 0 0">إن لم يظهر زر التثبيت: من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+      </div>
+      <button type="button" class="btn btn-boost" id="account-boost" style="margin-top:14px">🚀 <span data-i18n="boostCta">Boost إعلانك — قريباً بـ Pi</span></button>
     </section>
     <div class="section-head"><h3 data-i18n="myListings">إعلاناتي</h3><span id="mine-note"></span></div>
     <div class="segmented" role="tablist" aria-label="إعلاناتي والمفضلة">
@@ -566,14 +716,14 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
 (function(){
   "use strict";
   var CATEGORIES = [
-    {id:"cars",       name:"سيارات",     names:{ar:"سيارات",fr:"Voitures",en:"Cars"}, icon:"i-car"},
-    {id:"phones",     name:"هواتف",      names:{ar:"هواتف",fr:"Téléphones",en:"Phones"}, icon:"i-phone"},
-    {id:"realestate", name:"عقارات",     names:{ar:"عقارات",fr:"Immobilier",en:"Property"}, icon:"i-house"},
-    {id:"clothes",    name:"ملابس",      names:{ar:"ملابس",fr:"Vêtements",en:"Clothes"}, icon:"i-shirt"},
-    {id:"furniture",  name:"أثاث",       names:{ar:"أثاث",fr:"Meubles",en:"Furniture"}, icon:"i-sofa"},
-    {id:"electronics",name:"إلكترونيك",  names:{ar:"إلكترونيك",fr:"Électronique",en:"Electronics"}, icon:"i-tv"},
-    {id:"services",   name:"خدمات",      names:{ar:"خدمات",fr:"Services",en:"Services"}, icon:"i-tools"},
-    {id:"other",      name:"أخرى",       names:{ar:"أخرى",fr:"Autre",en:"Other"}, icon:"i-grid"}
+    {id:"cars",       name:"سيارات",     names:{ar:"سيارات",fr:"Voitures",en:"Cars"}, icon:"i-car", emoji:"🚗"},
+    {id:"phones",     name:"هواتف",      names:{ar:"هواتف",fr:"Téléphones",en:"Phones"}, icon:"i-phone", emoji:"📱"},
+    {id:"realestate", name:"عقارات",     names:{ar:"عقارات",fr:"Immobilier",en:"Property"}, icon:"i-house", emoji:"🏠"},
+    {id:"clothes",    name:"ملابس",      names:{ar:"ملابس",fr:"Vêtements",en:"Clothes"}, icon:"i-shirt", emoji:"👕"},
+    {id:"furniture",  name:"أثاث",       names:{ar:"أثاث",fr:"Meubles",en:"Furniture"}, icon:"i-sofa", emoji:"🛋️"},
+    {id:"electronics",name:"إلكترونيك",  names:{ar:"إلكترونيك",fr:"Électronique",en:"Electronics"}, icon:"i-tv", emoji:"📺"},
+    {id:"services",   name:"خدمات",      names:{ar:"خدمات",fr:"Services",en:"Services"}, icon:"i-tools", emoji:"🛠️"},
+    {id:"other",      name:"أخرى",       names:{ar:"أخرى",fr:"Autre",en:"Other"}, icon:"i-grid", emoji:"🧺"}
   ];
   var WILAYAS = ["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة",
     "تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة",
@@ -617,6 +767,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
   var reported = {};
   var mineTab = "mine";
   var activeCategory = "all";
+  var activePiMax = null; /* under-X-Pi chip: null = all, else pricePi <= value */
   var photoDataUrls = [];
   var nextId = 1;
 
@@ -645,9 +796,9 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
 
   /* Basic UI i18n AR/FR/EN (original strings); listing/store content stays as authored. */
   var I18N = {
-    ar:{tagline:"سوق الثقة — بيع واشري في الجزائر، من ولايتك لولايتك",piSoon:"Pi قريباً",heroTitle:"واش راك تحوس؟<br>تلقاه في <em>السوق</em>",heroSub:"سيارات، هواتف، عقارات، ملابس وأثاث — إعلانات من 58 ولاية، والتواصل مباشرة مع البائع بالهاتف ولا واتساب.",search:"ابحث",categories:"التصنيفات",tapFilter:"اضغط باش تصفّي",boostTitle:"إعلان مميز بـ Pi — Boost",soon:"قريباً",boostSub:"إعلانك يظهر في الأول قدام الناس كامل — الخدمة تجي مع ربط Pi، والدفع يكون بـ Pi من داخل التطبيق.",latest:"آخر الإعلانات",pricePi:"السعر بـ Pi (اختياري)",pricePiHint:"يظهر في بطاقة المنتج بجانب سعر الدينار.",stock:"المخزون (الكمية المتوفرة)",stockHint:"0 = نفدت الكمية.",account:"حسابي",accountSub:"إعلاناتك ومفضلتك وتقييمك في مكان واحد. الدخول بـ Pi يجي مع ربط Pi — حسابك الحالي محفوظ على هذا الجهاز.",myListings:"إعلاناتي",favorites:"المفضلة",myRating:"تقييمي للدليل",boostCta:"Boost إعلانك — قريباً بـ Pi",home:"الرئيسية",post:"نشر",piStores:"متاجر Pi",inStock:"متوفر",lastOne:"آخر قطعة",outStock:"نفدت الكمية",details:"عرض التفاصيل والرقم",boostSoon:"Boost قريباً مع ربط Pi — لم يُخصم شيء",searchPh:"ابحث: هاتف، سيارة، شقة…",leftOnly:"بقي",only:"فقط",verifiedSeller:"✓ بائع موثّق بـ Pi",unverifiedSeller:"بائع غير موثّق بعد",noRatingYet:"☆ لا تقييم بعد",similar:"منتجات مشابهة",shareListing:"شارك الإعلان",copyLink:"انسخ الرابط",linkCopied:"نُسخ رابط الإعلان",priceDrop:"انخفض السعر",was:"كان",now:"صار",suggestions:"اقتراحات فورية",wilaya:"الولاية",category:"التصنيف",condition:"حالة السلعة",used:"مستعمل",newCond:"جديد",filterByWilaya:"صفّي حسب الولاية",sort:"الترتيب",sortListings:"ترتيب الإعلانات",sortNew:"الأحدث أولاً",sortCheap:"الأرخص أولاً",sortExpensive:"الأغلى أولاً",priceFrom:"السعر من (دج)",priceTo:"السعر إلى (دج)",noLimit:"بلا حد",resetFilters:"إعادة تعيين الفلاتر",allWilayas:"كل الولايات (58)",loadMore:"عرض المزيد من الإعلانات",listingOne:"إعلان",listingMany:"إعلانات",currency:"دج",negotiable:"قابل للتفاوض",phoneInDetails:"الرقم يظهر في التفاصيل",deleteListing:"حذف الإعلان",confirmDelete:"متأكد؟ اضغط مرة أخرى للحذف",postYourListing:"انشر إعلانك",emptyNoMatchTitle:"ما لقينا حتى إعلان",emptyNoMatchText:"بدّل كلمة البحث ولا نحّي التصنيف والولاية، ولا انشر أنت الإعلان اللي راك تحوس عليه.",emptyNoListingsTitle:"لا إعلانات بعد — كن أول من ينشر إعلانك",emptyNoListingsText:"السوق جديد وفارغ. انشر أول إعلان، وخلي الناس تلقاك.",emptyFavsTitle:"المفضلة فارغة",emptyFavsText:"اضغط على القلب في أي إعلان يعجبك، وتلقاه هنا.",emptyMineTitle:"ما عندك حتى إعلان بعد",emptyMineText:"انشر أول إعلان ليك: صورة، سعر، ورقم الهاتف — والمشترين يتواصلو معاك مباشرة.",emptyStoresTitle:"لا نتائج مطابقة",emptyStoresVerifiedText:"الدليل ينمو بالمتاجر الموثّقة فقط. اقترح متجرًا حقيقيًا يقبل Pi في الأسفل.",emptyStoresUnverifiedText:"لا أسماء غير موثّقة مطابقة لبحثك.",noSimilar:"لا منتجات مشابهة بعد في هذا التصنيف.",toastCopyUrlPi:"نُسخ الرابط — الصقه في Pi Browser",toastCopyStoreName:"نُسخ اسم المتجر — ابحث عنه في Pi Apps",toastRatingFail:"تعذّر تسجيل التقييم — حاول مرة أخرى",toastResetStoreFilters:"أُعيد تعيين فلاتر المتاجر",toastStoreSuggested:"وصل اقتراحك — يُنشر بعد المراجعة والتحقق",toastFavAdded:"أُضيف إلى المفضلة ♥",toastFavRemoved:"حُذف من المفضلة",toastDeleted:"حُذف الإعلان: ",toastDeleteFail:"تعذّر حذف الإعلان — حاول مرة أخرى",toastChooseReportReason:"اختر سبب التبليغ أولًا",toastReportSent:"وصلنا التبليغ — شكرًا، سنراجع الإعلان",toastReportFail:"تعذّر إرسال التبليغ — حاول مرة أخرى",toastResetFilters:"أُعيد تعيين الفلاتر",toastPostedSaved:"نُشر إعلانك وحُفظ في قاعدة البيانات — بالتوفيق!",toastPostFail:"تعذّر حفظ الإعلان في الخادم — تحقق من الاتصال وحاول مرة أخرى",toastPosted:"نُشر إعلانك — بالتوفيق!"},
-    fr:{tagline:"Le marché de confiance — achetez et vendez en Algérie",piSoon:"Pi bientôt",heroTitle:"Que cherchez-vous ?<br>Au <em>marché</em>",heroSub:"Voitures, téléphones, immobilier, vêtements et meubles — annonces des 58 wilayas, contact direct avec le vendeur.",search:"Chercher",categories:"Catégories",tapFilter:"Touchez pour filtrer",boostTitle:"Annonce Boost en Pi",soon:"Bientôt",boostSub:"Votre annonce en premier — avec la connexion Pi, paiement en Pi dans l’app.",latest:"Dernières annonces",pricePi:"Prix en Pi (optionnel)",pricePiHint:"Affiché sur la carte produit à côté du prix en dinars.",stock:"Stock (quantité disponible)",stockHint:"0 = rupture de stock.",account:"Mon compte",accountSub:"Vos annonces, favoris et note au même endroit. Connexion Pi bientôt — compte actuel sur cet appareil.",myListings:"Mes annonces",favorites:"Favoris",myRating:"Ma note du guide",boostCta:"Boostez votre annonce — bientôt en Pi",home:"Accueil",post:"Publier",piStores:"Magasins Pi",inStock:"En stock",lastOne:"Dernier article",outStock:"Rupture de stock",details:"Voir détails et numéro",boostSoon:"Boost bientôt avec Pi — aucun débit",searchPh:"Chercher : téléphone, voiture, appartement…",leftOnly:"Plus que",only:"seulement",verifiedSeller:"✓ Vendeur vérifié Pi",unverifiedSeller:"Vendeur non vérifié",noRatingYet:"☆ Pas encore de note",similar:"Produits similaires",shareListing:"Partager",copyLink:"Copier le lien",linkCopied:"Lien copié",priceDrop:"Prix baissé",was:"était",now:"maintenant",suggestions:"Suggestions",wilaya:"Wilaya",category:"Catégorie",condition:"État",used:"Occasion",newCond:"Neuf",filterByWilaya:"Filtrer par wilaya",sort:"Tri",sortListings:"Trier les annonces",sortNew:"Plus récentes d’abord",sortCheap:"Moins chères d’abord",sortExpensive:"Plus chères d’abord",priceFrom:"Prix min (DA)",priceTo:"Prix max (DA)",noLimit:"Sans limite",resetFilters:"Réinitialiser les filtres",allWilayas:"Toutes les wilayas (58)",loadMore:"Afficher plus d’annonces",listingOne:"annonce",listingMany:"annonces",currency:"DA",negotiable:"Négociable",phoneInDetails:"Numéro dans les détails",deleteListing:"Supprimer l’annonce",confirmDelete:"Sûr ? Touchez encore pour supprimer",postYourListing:"Publier votre annonce",emptyNoMatchTitle:"Aucune annonce trouvée",emptyNoMatchText:"Changez le mot de recherche ou retirez la catégorie et la wilaya, ou publiez l’annonce que vous cherchez.",emptyNoListingsTitle:"Pas encore d’annonces — publiez la première",emptyNoListingsText:"Le marché est nouveau et vide. Publiez la première annonce et laissez les gens vous trouver.",emptyFavsTitle:"Favoris vides",emptyFavsText:"Touchez le cœur sur une annonce qui vous plaît, vous la retrouverez ici.",emptyMineTitle:"Vous n’avez pas encore d’annonce",emptyMineText:"Publiez votre première annonce : photo, prix et téléphone — les acheteurs vous contacteront directement.",emptyStoresTitle:"Aucun résultat",emptyStoresVerifiedText:"Le guide ne grandit qu’avec des magasins vérifiés. Proposez un vrai magasin acceptant Pi ci-dessous.",emptyStoresUnverifiedText:"Aucun nom non vérifié ne correspond à votre recherche.",noSimilar:"Pas encore de produits similaires dans cette catégorie.",toastCopyUrlPi:"Lien copié — collez-le dans Pi Browser",toastCopyStoreName:"Nom du magasin copié — cherchez-le dans Pi Apps",toastRatingFail:"Note non enregistrée — réessayez",toastResetStoreFilters:"Filtres des magasins réinitialisés",toastStoreSuggested:"Suggestion reçue — publiée après vérification",toastFavAdded:"Ajouté aux favoris ♥",toastFavRemoved:"Retiré des favoris",toastDeleted:"Annonce supprimée : ",toastDeleteFail:"Suppression impossible — réessayez",toastChooseReportReason:"Choisissez d’abord le motif du signalement",toastReportSent:"Signalement reçu — merci, nous vérifierons l’annonce",toastReportFail:"Signalement non envoyé — réessayez",toastResetFilters:"Filtres réinitialisés",toastPostedSaved:"Votre annonce est publiée et enregistrée — bonne chance !",toastPostFail:"Enregistrement impossible — vérifiez la connexion et réessayez",toastPosted:"Votre annonce est publiée — bonne chance !"},
-    en:{tagline:"The trust market — buy and sell across Algeria",piSoon:"Pi soon",heroTitle:"What are you looking for?<br>Find it in the <em>market</em>",heroSub:"Cars, phones, property, clothes and furniture — listings from 58 wilayas, contact the seller directly.",search:"Search",categories:"Categories",tapFilter:"Tap to filter",boostTitle:"Boosted listing with Pi",soon:"Soon",boostSub:"Your listing first for everyone — coming with Pi login, paid in Pi inside the app.",latest:"Latest listings",pricePi:"Price in Pi (optional)",pricePiHint:"Shown on the product card next to the dinar price.",stock:"Stock (quantity available)",stockHint:"0 = out of stock.",account:"My account",accountSub:"Your listings, favorites and rating in one place. Pi login coming — current account saved on this device.",myListings:"My listings",favorites:"Favorites",myRating:"My directory rating",boostCta:"Boost your listing — soon with Pi",home:"Home",post:"Post",piStores:"Pi stores",inStock:"In stock",lastOne:"Last one",outStock:"Out of stock",details:"View details & number",boostSoon:"Boost coming with Pi — nothing charged",searchPh:"Search: phone, car, flat…",leftOnly:"Only",only:"left",verifiedSeller:"✓ Pi-verified seller",unverifiedSeller:"Seller not verified yet",noRatingYet:"☆ No rating yet",similar:"Similar products",shareListing:"Share listing",copyLink:"Copy link",linkCopied:"Listing link copied",priceDrop:"Price dropped",was:"was",now:"now",suggestions:"Instant suggestions",wilaya:"Wilaya",category:"Category",condition:"Condition",used:"Used",newCond:"New",filterByWilaya:"Filter by wilaya",sort:"Sort",sortListings:"Sort listings",sortNew:"Newest first",sortCheap:"Cheapest first",sortExpensive:"Most expensive first",priceFrom:"Price from (DZD)",priceTo:"Price to (DZD)",noLimit:"No limit",resetFilters:"Reset filters",allWilayas:"All wilayas (58)",loadMore:"Show more listings",listingOne:"listing",listingMany:"listings",currency:"DZD",negotiable:"Negotiable",phoneInDetails:"Number shown in details",deleteListing:"Delete listing",confirmDelete:"Sure? Tap again to delete",postYourListing:"Post your listing",emptyNoMatchTitle:"No listings found",emptyNoMatchText:"Change the search word or clear the category and wilaya, or post the listing you are looking for.",emptyNoListingsTitle:"No listings yet — post the first one",emptyNoListingsText:"The market is new and empty. Post the first listing and let people find you.",emptyFavsTitle:"Favorites are empty",emptyFavsText:"Tap the heart on any listing you like and you will find it here.",emptyMineTitle:"You have no listings yet",emptyMineText:"Post your first listing: photo, price and phone number — buyers will contact you directly.",emptyStoresTitle:"No matching results",emptyStoresVerifiedText:"The directory only grows with verified stores. Suggest a real store that accepts Pi below.",emptyStoresUnverifiedText:"No unverified names match your search.",noSimilar:"No similar products in this category yet.",toastCopyUrlPi:"Link copied — paste it in Pi Browser",toastCopyStoreName:"Store name copied — search for it in Pi Apps",toastRatingFail:"Rating not saved — try again",toastResetStoreFilters:"Store filters reset",toastStoreSuggested:"Suggestion received — published after review",toastFavAdded:"Added to favorites ♥",toastFavRemoved:"Removed from favorites",toastDeleted:"Listing deleted: ",toastDeleteFail:"Could not delete the listing — try again",toastChooseReportReason:"Choose a report reason first",toastReportSent:"Report received — thank you, we will review the listing",toastReportFail:"Could not send the report — try again",toastResetFilters:"Filters reset",toastPostedSaved:"Your listing is published and saved — good luck!",toastPostFail:"Could not save the listing — check your connection and try again",toastPosted:"Your listing is published — good luck!"}
+    ar:{tagline:"سوق الثقة — بيع واشري في الجزائر، من ولايتك لولايتك",piSoon:"Pi قريباً",heroTitle:"واش راك تحوس؟<br>تلقاه في <em>السوق</em>",heroSub:"سيارات، هواتف، عقارات، ملابس وأثاث — إعلانات من 58 ولاية، والتواصل مباشرة مع البائع بالهاتف ولا واتساب.",search:"ابحث",categories:"التصنيفات",tapFilter:"اضغط باش تصفّي",boostTitle:"إعلان مميز بـ Pi — Boost",soon:"قريباً",boostSub:"إعلانك يظهر في الأول قدام الناس كامل — الخدمة تجي مع ربط Pi، والدفع يكون بـ Pi من داخل التطبيق.",latest:"آخر الإعلانات",pricePi:"السعر بـ Pi (اختياري)",pricePiHint:"يظهر في بطاقة المنتج بجانب سعر الدينار.",stock:"المخزون (الكمية المتوفرة)",stockHint:"0 = نفدت الكمية.",account:"حسابي",accountSub:"إعلاناتك ومفضلتك وتقييمك في مكان واحد. الدخول بـ Pi يجي مع ربط Pi — حسابك الحالي محفوظ على هذا الجهاز.",myListings:"إعلاناتي",favorites:"المفضلة",myRating:"تقييمي للدليل",boostCta:"Boost إعلانك — قريباً بـ Pi",home:"الرئيسية",post:"نشر",piStores:"متاجر Pi",inStock:"متوفر",lastOne:"آخر قطعة",outStock:"نفدت الكمية",details:"عرض التفاصيل والرقم",boostSoon:"Boost قريباً مع ربط Pi — لم يُخصم شيء",searchPh:"ابحث: هاتف، سيارة، شقة…",leftOnly:"بقي",only:"فقط",verifiedSeller:"✓ بائع موثّق بـ Pi",unverifiedSeller:"بائع غير موثّق بعد",noRatingYet:"☆ لا تقييم بعد",similar:"منتجات مشابهة",shareListing:"شارك الإعلان",copyLink:"انسخ الرابط",linkCopied:"نُسخ رابط الإعلان",priceDrop:"انخفض السعر",was:"كان",now:"صار",suggestions:"اقتراحات فورية",wilaya:"الولاية",category:"التصنيف",condition:"حالة السلعة",used:"مستعمل",newCond:"جديد",filterByWilaya:"صفّي حسب الولاية",sort:"الترتيب",sortListings:"ترتيب الإعلانات",sortNew:"الأحدث أولاً",sortCheap:"الأرخص أولاً",sortExpensive:"الأغلى أولاً",priceFrom:"السعر من (دج)",priceTo:"السعر إلى (دج)",noLimit:"بلا حد",resetFilters:"إعادة تعيين الفلاتر",allWilayas:"كل الولايات (58)",loadMore:"عرض المزيد من الإعلانات",listingOne:"إعلان",listingMany:"إعلانات",currency:"دج",negotiable:"قابل للتفاوض",phoneInDetails:"الرقم يظهر في التفاصيل",deleteListing:"حذف الإعلان",confirmDelete:"متأكد؟ اضغط مرة أخرى للحذف",postYourListing:"انشر إعلانك",emptyNoMatchTitle:"ما لقينا حتى إعلان",emptyNoMatchText:"بدّل كلمة البحث ولا نحّي التصنيف والولاية، ولا انشر أنت الإعلان اللي راك تحوس عليه.",emptyNoListingsTitle:"لا إعلانات بعد — كن أول من ينشر إعلانك",emptyNoListingsText:"السوق جديد وفارغ. انشر أول إعلان، وخلي الناس تلقاك.",emptyFavsTitle:"المفضلة فارغة",emptyFavsText:"اضغط على القلب في أي إعلان يعجبك، وتلقاه هنا.",emptyMineTitle:"ما عندك حتى إعلان بعد",emptyMineText:"انشر أول إعلان ليك: صورة، سعر، ورقم الهاتف — والمشترين يتواصلو معاك مباشرة.",emptyStoresTitle:"لا نتائج مطابقة",emptyStoresVerifiedText:"الدليل ينمو بالمتاجر الموثّقة فقط. اقترح متجرًا حقيقيًا يقبل Pi في الأسفل.",emptyStoresUnverifiedText:"لا أسماء غير موثّقة مطابقة لبحثك.",noSimilar:"لا منتجات مشابهة بعد في هذا التصنيف.",toastCopyUrlPi:"نُسخ الرابط — الصقه في Pi Browser",toastCopyStoreName:"نُسخ اسم المتجر — ابحث عنه في Pi Apps",toastRatingFail:"تعذّر تسجيل التقييم — حاول مرة أخرى",toastResetStoreFilters:"أُعيد تعيين فلاتر المتاجر",toastStoreSuggested:"وصل اقتراحك — يُنشر بعد المراجعة والتحقق",toastFavAdded:"أُضيف إلى المفضلة ♥",toastFavRemoved:"حُذف من المفضلة",toastDeleted:"حُذف الإعلان: ",toastDeleteFail:"تعذّر حذف الإعلان — حاول مرة أخرى",toastChooseReportReason:"اختر سبب التبليغ أولًا",toastReportSent:"وصلنا التبليغ — شكرًا، سنراجع الإعلان",toastReportFail:"تعذّر إرسال التبليغ — حاول مرة أخرى",toastResetFilters:"أُعيد تعيين الفلاتر",toastPostedSaved:"نُشر إعلانك وحُفظ في قاعدة البيانات — بالتوفيق!",toastPostFail:"تعذّر حفظ الإعلان في الخادم — تحقق من الاتصال وحاول مرة أخرى",toastPosted:"نُشر إعلانك — بالتوفيق!",oldPrice:"السعر قبل الخصم (دج، اختياري)",oldPriceHint:"فقط إن كان سعرًا حقيقيًا سابقًا أعلى من السعر الحالي — تظهر شارة خصم.",oldPriceError:"السعر قبل الخصم يجب أن يكون أعلى من السعر الحالي.",offer:"عرض",piChipsLabel:"حتى سعر Pi:",piAll:"الكل",dailyPoints:"نقاطي اليومية",dailyPointsTitle:"نقاط الحضور اليومي",dailyPointsSub:"+10 نقاط مرة في اليوم على هذا الجهاز فقط. النقاط بلا قيمة مالية ولا تُستبدل بـ Pi ولا بسلع.",claimPoints:"اجمع نقاط اليوم (+10)",pointsClaimed:"جمعت نقاط اليوم ✓ عد غدًا",toastPoints:"+10 نقاط حضور — بلا قيمة مالية",ambassadorTitle:"سفير الولاية — قريبًا",ambassadorSub:"لا سفراء معيّنين بعد ولا طلبات مفتوحة. يمكنك حفظ اهتمامك على هذا الجهاز فقط — هذا ليس طلبًا مرسلًا.",ambassadorInterest:"احفظ اهتمامي محليًا",ambassadorSaved:"اهتمام محفوظ على هذا الجهاز لولاية",ambassadorNotSent:"— لم يُرسل أي طلب بعد.",laterTitle:"قادم لاحقًا — بعد ربط Pi",laterNote:"غير مفعّل الآن",laterIntro:"هذه الخدمات تحتاج دخول Pi ودفع Pi داخل التطبيق والتحقق من الهوية وقواعد نزاع واضحة. لا مزايدات ولا ودائع ولا حماية مشتري مفعّلة اليوم — لا ترسل Pi اعتمادًا عليها.",laterAuctions:"مزادات حية",laterAuctionsSub:"مزايدة بعدّاد تنازلي بعد دخول Pi والدفع داخل التطبيق — غير متاحة الآن.",laterProtection:"حماية المشتري",laterProtectionSub:"ضمان استرداد لفترة محددة بعد دفع Pi داخل التطبيق وقواعد نزاع منشورة — غير متاحة الآن.",laterEscrow:"Escrow — وسيط ضمان",laterEscrowSub:"حجز Pi عند وسيط حتى تأكيد الاستلام، بعد ربط Pi والدفع — غير متاح الآن، ولا وسيط حاليًا.",laterDisabled:"غير مفعّل بعد",wantedTitle:"أبحث عن…",wantedSub:"طلبات شراء: قل واش تحوس، والبائع يتواصل معاك",wantedPost:"انشر طلبك — أبحث عن",wantedTitlePh:"مثال: أبحث عن هاتف Samsung بحالة مليحة",wantedBudgetDzd:"الميزانية بالدينار (اختياري)",wantedBudgetPi:"الميزانية بـ Pi (اختياري)",wantedPhone:"رقم الهاتف / واتساب",wantedDesc:"تفاصيل الطلب",wantedSubmit:"انشر الطلب",wantedEmptyTitle:"لا طلبات بعد — كن أول من يطلب",wantedEmptyText:"اكتب واش راك تحوس عليه تحت، والبائعون يشوفو طلبك ويتواصلو معاك.",wantedBudget:"الميزانية",wantedNoBudget:"الميزانية: حسب العرض",wantedContact:"تواصل مع الطالب",wantedMine:"طلبك أنت",wantedLocal:"محفوظ على جهازك فقط — لم يُنشر بعد",wantedDelete:"حذف الطلب",wantedConfirmDelete:"متأكد؟ اضغط مرة أخرى لحذف الطلب",toastWantedPosted:"نُشر طلبك — بالتوفيق!",toastWantedLocal:"تعذّر النشر في الخادم — حُفظ طلبك على جهازك فقط",toastWantedDeleted:"حُذف الطلب",toastWantedFail:"تعذّر حذف الطلب — حاول مرة أخرى",wantedTooMany:"عندك 5 طلبات نشطة — احذف طلبًا قبل نشر جديد",wantedPhoneHint:"رقمك لا يظهر في القائمة — يظهر فقط لمن يضغط «تواصل» على طلبك. الطلب يبقى 30 يومًا.",converterTitle:"محوّل Pi ⇄ دينار (سعر يدوي)",converterSub:"أدخل أنت سعر Pi بالدينار كما تعرفه من السوق. هذا ليس سعرًا رسميًا ولا حيًا من عندنا — سعر Pi يتبدل في السوق، وسعر GCV غير رسمي فلا تستعمله. يُحفظ سعرك على جهازك فقط.",converterRate:"سعر 1 Pi بالدينار (يدوي)",converterRatePh:"اكتب السعر الذي تعرفه",converterPiAmount:"المبلغ بـ Pi",converterDzdAmount:"المبلغ بالدينار",converterNoRate:"أدخل سعرًا يدويًا أولًا — لا سعر افتراضي عندنا.",converterSaved:"سعرك اليدوي المحفوظ على جهازك بتاريخ",converterApprox:"تقريبًا بسعرك اليدوي",darkMode:"الوضع الليلي",lightMode:"الوضع الفاتح",installTitle:"ثبّت SoukDZ على شاشتك",installSub:"تثبيت اختياري كتطبيق (PWA) من المتصفح، بلا متجر تطبيقات. قد لا يدعمه Pi Browser — جرّب من Chrome.",installBtn:"ثبّت التطبيق",installManual:"إن لم يظهر زر التثبيت: من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",toastInstalled:"ثُبّت SoukDZ على شاشتك ✓",lastVerified:"آخر تحقق",lastVerifiedNone:"تاريخ آخر تحقق غير مسجل بعد — تحقق بنفسك قبل الدفع",lastVerifiedStale:"تحقق قديم — تأكد من جديد قبل الدفع",reportStore:"بلّغ على المتجر",reportStoreReason:"سبب البلاغ عن المتجر…",reportStoreConfirm:"تأكيد البلاغ؟ اضغط مرة أخرى",reportStoreDone:"تم البلاغ ✓",toastStoreReported:"وصل بلاغك عن المتجر — سنراجعه، شكرًا",toastStoreReportFail:"تعذّر إرسال البلاغ — حاول مرة أخرى",toastStoreReportAlready:"بلّغت على هذا المتجر من قبل",rsNotAccepting:"لا يقبل Pi فعلًا",rsScam:"احتيال أو نصب",rsClosed:"متوقف أو مغلق",rsWrongLink:"رابط خاطئ أو مقلّد",rsOther:"سبب آخر"},
+    fr:{tagline:"Le marché de confiance — achetez et vendez en Algérie",piSoon:"Pi bientôt",heroTitle:"Que cherchez-vous ?<br>Au <em>marché</em>",heroSub:"Voitures, téléphones, immobilier, vêtements et meubles — annonces des 58 wilayas, contact direct avec le vendeur.",search:"Chercher",categories:"Catégories",tapFilter:"Touchez pour filtrer",boostTitle:"Annonce Boost en Pi",soon:"Bientôt",boostSub:"Votre annonce en premier — avec la connexion Pi, paiement en Pi dans l’app.",latest:"Dernières annonces",pricePi:"Prix en Pi (optionnel)",pricePiHint:"Affiché sur la carte produit à côté du prix en dinars.",stock:"Stock (quantité disponible)",stockHint:"0 = rupture de stock.",account:"Mon compte",accountSub:"Vos annonces, favoris et note au même endroit. Connexion Pi bientôt — compte actuel sur cet appareil.",myListings:"Mes annonces",favorites:"Favoris",myRating:"Ma note du guide",boostCta:"Boostez votre annonce — bientôt en Pi",home:"Accueil",post:"Publier",piStores:"Magasins Pi",inStock:"En stock",lastOne:"Dernier article",outStock:"Rupture de stock",details:"Voir détails et numéro",boostSoon:"Boost bientôt avec Pi — aucun débit",searchPh:"Chercher : téléphone, voiture, appartement…",leftOnly:"Plus que",only:"seulement",verifiedSeller:"✓ Vendeur vérifié Pi",unverifiedSeller:"Vendeur non vérifié",noRatingYet:"☆ Pas encore de note",similar:"Produits similaires",shareListing:"Partager",copyLink:"Copier le lien",linkCopied:"Lien copié",priceDrop:"Prix baissé",was:"était",now:"maintenant",suggestions:"Suggestions",wilaya:"Wilaya",category:"Catégorie",condition:"État",used:"Occasion",newCond:"Neuf",filterByWilaya:"Filtrer par wilaya",sort:"Tri",sortListings:"Trier les annonces",sortNew:"Plus récentes d’abord",sortCheap:"Moins chères d’abord",sortExpensive:"Plus chères d’abord",priceFrom:"Prix min (DA)",priceTo:"Prix max (DA)",noLimit:"Sans limite",resetFilters:"Réinitialiser les filtres",allWilayas:"Toutes les wilayas (58)",loadMore:"Afficher plus d’annonces",listingOne:"annonce",listingMany:"annonces",currency:"DA",negotiable:"Négociable",phoneInDetails:"Numéro dans les détails",deleteListing:"Supprimer l’annonce",confirmDelete:"Sûr ? Touchez encore pour supprimer",postYourListing:"Publier votre annonce",emptyNoMatchTitle:"Aucune annonce trouvée",emptyNoMatchText:"Changez le mot de recherche ou retirez la catégorie et la wilaya, ou publiez l’annonce que vous cherchez.",emptyNoListingsTitle:"Pas encore d’annonces — publiez la première",emptyNoListingsText:"Le marché est nouveau et vide. Publiez la première annonce et laissez les gens vous trouver.",emptyFavsTitle:"Favoris vides",emptyFavsText:"Touchez le cœur sur une annonce qui vous plaît, vous la retrouverez ici.",emptyMineTitle:"Vous n’avez pas encore d’annonce",emptyMineText:"Publiez votre première annonce : photo, prix et téléphone — les acheteurs vous contacteront directement.",emptyStoresTitle:"Aucun résultat",emptyStoresVerifiedText:"Le guide ne grandit qu’avec des magasins vérifiés. Proposez un vrai magasin acceptant Pi ci-dessous.",emptyStoresUnverifiedText:"Aucun nom non vérifié ne correspond à votre recherche.",noSimilar:"Pas encore de produits similaires dans cette catégorie.",toastCopyUrlPi:"Lien copié — collez-le dans Pi Browser",toastCopyStoreName:"Nom du magasin copié — cherchez-le dans Pi Apps",toastRatingFail:"Note non enregistrée — réessayez",toastResetStoreFilters:"Filtres des magasins réinitialisés",toastStoreSuggested:"Suggestion reçue — publiée après vérification",toastFavAdded:"Ajouté aux favoris ♥",toastFavRemoved:"Retiré des favoris",toastDeleted:"Annonce supprimée : ",toastDeleteFail:"Suppression impossible — réessayez",toastChooseReportReason:"Choisissez d’abord le motif du signalement",toastReportSent:"Signalement reçu — merci, nous vérifierons l’annonce",toastReportFail:"Signalement non envoyé — réessayez",toastResetFilters:"Filtres réinitialisés",toastPostedSaved:"Votre annonce est publiée et enregistrée — bonne chance !",toastPostFail:"Enregistrement impossible — vérifiez la connexion et réessayez",toastPosted:"Votre annonce est publiée — bonne chance !",oldPrice:"Prix avant remise (DA, optionnel)",oldPriceHint:"Seulement si c’était un vrai prix précédent, plus élevé que le prix actuel — un badge de remise s’affiche.",oldPriceError:"Le prix avant remise doit être supérieur au prix actuel.",offer:"Offre",piChipsLabel:"Jusqu’à (Pi) :",piAll:"Tout",dailyPoints:"Mes points",dailyPointsTitle:"Points de présence quotidiens",dailyPointsSub:"+10 points une fois par jour, sur cet appareil seulement. Sans valeur monétaire, non échangeables contre Pi ou des biens.",claimPoints:"Collecter les points du jour (+10)",pointsClaimed:"Points du jour collectés ✓ revenez demain",toastPoints:"+10 points de présence — sans valeur monétaire",ambassadorTitle:"Ambassadeur de wilaya — bientôt",ambassadorSub:"Aucun ambassadeur nommé, aucune candidature ouverte. Enregistrez votre intérêt sur cet appareil seulement — ce n’est pas une candidature envoyée.",ambassadorInterest:"Enregistrer mon intérêt localement",ambassadorSaved:"Intérêt enregistré sur cet appareil pour",ambassadorNotSent:"— aucune candidature envoyée.",laterTitle:"Plus tard — après la connexion Pi",laterNote:"Non actif pour l’instant",laterIntro:"Ces services exigent la connexion Pi, le paiement Pi dans l’app, la vérification d’identité et des règles de litige claires. Aucune enchère, aucun dépôt, aucune protection acheteur active aujourd’hui — n’envoyez pas de Pi en comptant dessus.",laterAuctions:"Enchères en direct",laterAuctionsSub:"Enchères avec compte à rebours après connexion et paiement Pi dans l’app — indisponible pour l’instant.",laterProtection:"Protection de l’acheteur",laterProtectionSub:"Remboursement garanti pendant une période définie, après paiement Pi dans l’app et règles de litige publiées — indisponible pour l’instant.",laterEscrow:"Escrow — tiers de confiance",laterEscrowSub:"Pi bloqués chez un tiers jusqu’à confirmation de réception, après connexion et paiement Pi — indisponible, aucun tiers actuellement.",laterDisabled:"Pas encore actif",wantedTitle:"Je cherche…",wantedSub:"Demandes d’achat : dites ce que vous cherchez, le vendeur vous contacte",wantedPost:"Publiez votre demande — je cherche",wantedTitlePh:"Ex. : je cherche un téléphone Samsung en bon état",wantedBudgetDzd:"Budget en dinars (optionnel)",wantedBudgetPi:"Budget en Pi (optionnel)",wantedPhone:"Téléphone / WhatsApp",wantedDesc:"Détails de la demande",wantedSubmit:"Publier la demande",wantedEmptyTitle:"Pas encore de demandes — publiez la première",wantedEmptyText:"Écrivez ci-dessous ce que vous cherchez, les vendeurs verront votre demande et vous contacteront.",wantedBudget:"Budget",wantedNoBudget:"Budget : selon l’offre",wantedContact:"Contacter le demandeur",wantedMine:"Votre demande",wantedLocal:"Enregistré sur votre appareil seulement — pas encore publié",wantedDelete:"Supprimer la demande",wantedConfirmDelete:"Sûr ? Touchez encore pour supprimer",toastWantedPosted:"Demande publiée — bonne chance !",toastWantedLocal:"Publication impossible — demande enregistrée sur votre appareil seulement",toastWantedDeleted:"Demande supprimée",toastWantedFail:"Suppression impossible — réessayez",wantedTooMany:"Vous avez 5 demandes actives — supprimez-en une d’abord",wantedPhoneHint:"Votre numéro n’apparaît pas dans la liste — seulement pour qui touche « Contacter ». La demande reste 30 jours.",converterTitle:"Convertisseur Pi ⇄ dinar (taux manuel)",converterSub:"Entrez vous-même le prix de Pi en dinars, tel que vous le connaissez du marché. Ce n’est ni un prix officiel ni en direct — le prix de Pi bouge sur le marché, et le GCV n’est pas officiel, ne l’utilisez pas. Votre taux reste sur votre appareil.",converterRate:"Prix de 1 Pi en dinars (manuel)",converterRatePh:"Écrivez le taux que vous connaissez",converterPiAmount:"Montant en Pi",converterDzdAmount:"Montant en dinars",converterNoRate:"Entrez d’abord un taux manuel — aucun taux par défaut chez nous.",converterSaved:"Votre taux manuel enregistré sur votre appareil le",converterApprox:"environ, à votre taux manuel",darkMode:"Mode sombre",lightMode:"Mode clair",installTitle:"Installez SoukDZ sur votre écran",installSub:"Installation optionnelle en application (PWA) depuis le navigateur, sans magasin d’applications. Pi Browser peut ne pas la supporter — essayez Chrome.",installBtn:"Installer l’application",installManual:"Si le bouton n’apparaît pas : dans le menu du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».",toastInstalled:"SoukDZ installé sur votre écran ✓",lastVerified:"Dernière vérification",lastVerifiedNone:"Date de dernière vérification non enregistrée — vérifiez avant de payer",lastVerifiedStale:"Vérification ancienne — revérifiez avant de payer",reportStore:"Signaler le magasin",reportStoreReason:"Motif du signalement…",reportStoreConfirm:"Confirmer ? Touchez encore",reportStoreDone:"Signalé ✓",toastStoreReported:"Signalement reçu — nous vérifierons, merci",toastStoreReportFail:"Signalement non envoyé — réessayez",toastStoreReportAlready:"Vous avez déjà signalé ce magasin",rsNotAccepting:"N’accepte pas vraiment Pi",rsScam:"Arnaque",rsClosed:"Fermé ou arrêté",rsWrongLink:"Lien faux ou imitation",rsOther:"Autre motif"},
+    en:{tagline:"The trust market — buy and sell across Algeria",piSoon:"Pi soon",heroTitle:"What are you looking for?<br>Find it in the <em>market</em>",heroSub:"Cars, phones, property, clothes and furniture — listings from 58 wilayas, contact the seller directly.",search:"Search",categories:"Categories",tapFilter:"Tap to filter",boostTitle:"Boosted listing with Pi",soon:"Soon",boostSub:"Your listing first for everyone — coming with Pi login, paid in Pi inside the app.",latest:"Latest listings",pricePi:"Price in Pi (optional)",pricePiHint:"Shown on the product card next to the dinar price.",stock:"Stock (quantity available)",stockHint:"0 = out of stock.",account:"My account",accountSub:"Your listings, favorites and rating in one place. Pi login coming — current account saved on this device.",myListings:"My listings",favorites:"Favorites",myRating:"My directory rating",boostCta:"Boost your listing — soon with Pi",home:"Home",post:"Post",piStores:"Pi stores",inStock:"In stock",lastOne:"Last one",outStock:"Out of stock",details:"View details & number",boostSoon:"Boost coming with Pi — nothing charged",searchPh:"Search: phone, car, flat…",leftOnly:"Only",only:"left",verifiedSeller:"✓ Pi-verified seller",unverifiedSeller:"Seller not verified yet",noRatingYet:"☆ No rating yet",similar:"Similar products",shareListing:"Share listing",copyLink:"Copy link",linkCopied:"Listing link copied",priceDrop:"Price dropped",was:"was",now:"now",suggestions:"Instant suggestions",wilaya:"Wilaya",category:"Category",condition:"Condition",used:"Used",newCond:"New",filterByWilaya:"Filter by wilaya",sort:"Sort",sortListings:"Sort listings",sortNew:"Newest first",sortCheap:"Cheapest first",sortExpensive:"Most expensive first",priceFrom:"Price from (DZD)",priceTo:"Price to (DZD)",noLimit:"No limit",resetFilters:"Reset filters",allWilayas:"All wilayas (58)",loadMore:"Show more listings",listingOne:"listing",listingMany:"listings",currency:"DZD",negotiable:"Negotiable",phoneInDetails:"Number shown in details",deleteListing:"Delete listing",confirmDelete:"Sure? Tap again to delete",postYourListing:"Post your listing",emptyNoMatchTitle:"No listings found",emptyNoMatchText:"Change the search word or clear the category and wilaya, or post the listing you are looking for.",emptyNoListingsTitle:"No listings yet — post the first one",emptyNoListingsText:"The market is new and empty. Post the first listing and let people find you.",emptyFavsTitle:"Favorites are empty",emptyFavsText:"Tap the heart on any listing you like and you will find it here.",emptyMineTitle:"You have no listings yet",emptyMineText:"Post your first listing: photo, price and phone number — buyers will contact you directly.",emptyStoresTitle:"No matching results",emptyStoresVerifiedText:"The directory only grows with verified stores. Suggest a real store that accepts Pi below.",emptyStoresUnverifiedText:"No unverified names match your search.",noSimilar:"No similar products in this category yet.",toastCopyUrlPi:"Link copied — paste it in Pi Browser",toastCopyStoreName:"Store name copied — search for it in Pi Apps",toastRatingFail:"Rating not saved — try again",toastResetStoreFilters:"Store filters reset",toastStoreSuggested:"Suggestion received — published after review",toastFavAdded:"Added to favorites ♥",toastFavRemoved:"Removed from favorites",toastDeleted:"Listing deleted: ",toastDeleteFail:"Could not delete the listing — try again",toastChooseReportReason:"Choose a report reason first",toastReportSent:"Report received — thank you, we will review the listing",toastReportFail:"Could not send the report — try again",toastResetFilters:"Filters reset",toastPostedSaved:"Your listing is published and saved — good luck!",toastPostFail:"Could not save the listing — check your connection and try again",toastPosted:"Your listing is published — good luck!",oldPrice:"Price before discount (DZD, optional)",oldPriceHint:"Only if it was a real previous price above the current price — a discount badge is shown.",oldPriceError:"The before-discount price must be higher than the current price.",offer:"Offer",piChipsLabel:"Up to (Pi):",piAll:"All",dailyPoints:"My points",dailyPointsTitle:"Daily check-in points",dailyPointsSub:"+10 points once a day, on this device only. No monetary value, not exchangeable for Pi or goods.",claimPoints:"Collect today’s points (+10)",pointsClaimed:"Today’s points collected ✓ come back tomorrow",toastPoints:"+10 check-in points — no monetary value",ambassadorTitle:"Wilaya ambassador — soon",ambassadorSub:"No ambassadors appointed yet and no applications open. Save your interest on this device only — this is not a submitted application.",ambassadorInterest:"Save my interest locally",ambassadorSaved:"Interest saved on this device for",ambassadorNotSent:"— no application sent yet.",laterTitle:"Coming later — after Pi login",laterNote:"Not active now",laterIntro:"These services need Pi login, in-app Pi payment, identity checks and clear dispute rules. No auctions, deposits or buyer protection are active today — do not send Pi relying on them.",laterAuctions:"Live auctions",laterAuctionsSub:"Countdown bidding after Pi login and in-app payment — not available now.",laterProtection:"Buyer protection",laterProtectionSub:"Refund cover for a set period after in-app Pi payment and published dispute rules — not available now.",laterEscrow:"Escrow",laterEscrowSub:"Pi held by a third party until delivery is confirmed, after Pi login and payment — not available now, no escrow agent yet.",laterDisabled:"Not active yet",wantedTitle:"Looking for…",wantedSub:"Buy requests: say what you want, sellers contact you",wantedPost:"Post your request — looking for",wantedTitlePh:"e.g. Looking for a Samsung phone in good condition",wantedBudgetDzd:"Budget in dinars (optional)",wantedBudgetPi:"Budget in Pi (optional)",wantedPhone:"Phone / WhatsApp",wantedDesc:"Request details",wantedSubmit:"Post request",wantedEmptyTitle:"No requests yet — post the first",wantedEmptyText:"Write below what you are looking for; sellers will see your request and contact you.",wantedBudget:"Budget",wantedNoBudget:"Budget: make an offer",wantedContact:"Contact requester",wantedMine:"Your request",wantedLocal:"Saved on your device only — not published yet",wantedDelete:"Delete request",wantedConfirmDelete:"Sure? Tap again to delete",toastWantedPosted:"Your request is posted — good luck!",toastWantedLocal:"Could not publish — request saved on your device only",toastWantedDeleted:"Request deleted",toastWantedFail:"Could not delete the request — try again",wantedTooMany:"You have 5 active requests — delete one first",wantedPhoneHint:"Your number is not shown in the list — only to whoever taps Contact on your request. Requests stay 30 days.",converterTitle:"Pi ⇄ dinar converter (manual rate)",converterSub:"Enter the Pi price in dinars yourself, as you know it from the market. This is not an official or live price from us — Pi’s price moves on the market, and GCV is unofficial, do not use it. Your rate is saved on your device only.",converterRate:"Price of 1 Pi in dinars (manual)",converterRatePh:"Write the rate you know",converterPiAmount:"Amount in Pi",converterDzdAmount:"Amount in dinars",converterNoRate:"Enter a manual rate first — we have no default rate.",converterSaved:"Your manual rate saved on your device on",converterApprox:"approx. at your manual rate",darkMode:"Dark mode",lightMode:"Light mode",installTitle:"Install SoukDZ on your screen",installSub:"Optional install as an app (PWA) from the browser, no app store. Pi Browser may not support it — try Chrome.",installBtn:"Install the app",installManual:"If no install button appears: from the browser menu choose “Install app” or “Add to Home screen”.",toastInstalled:"SoukDZ installed on your screen ✓",lastVerified:"Last verified",lastVerifiedNone:"Last-verified date not recorded yet — check yourself before paying",lastVerifiedStale:"Old verification — re-check before paying",reportStore:"Report store",reportStoreReason:"Report reason…",reportStoreConfirm:"Confirm report? Tap again",reportStoreDone:"Reported ✓",toastStoreReported:"Store report received — we will review it, thank you",toastStoreReportFail:"Could not send the report — try again",toastStoreReportAlready:"You already reported this store",rsNotAccepting:"Does not really accept Pi",rsScam:"Scam or fraud",rsClosed:"Closed or stopped",rsWrongLink:"Wrong or impersonating link",rsOther:"Other reason"}
   };
   var lang = localStorage.getItem('soukdz_lang') || 'ar';
   if (!I18N[lang]) lang = 'ar';
@@ -669,14 +820,14 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     try{ localStorage.setItem('soukdz_lang', lang); }catch(e){}
   }
   $("lang-select").addEventListener('change', function(){
-    lang = this.value; applyLang(); renderListings(); renderMine(); renderStores();
+    lang = this.value; applyLang(); renderPiChips(); renderPoints(); renderAmbassador(); renderListings(); renderMine(); renderStores(); renderWanted(); renderConverter(); renderThemeBtn(); renderInstall();
   });
 
   var catsEl = $("cats");
   CATEGORIES.forEach(function(c){
     var b = document.createElement("button");
     b.type = "button"; b.className = "cat"; b.dataset.cat = c.id;
-    b.innerHTML = '<span class="ic"><svg><use href="#'+c.icon+'"/></svg></span><span class="cat-name">' + esc(catName(c)) + '</span>';
+    b.innerHTML = '<span class="ic"><span class="emoji" aria-hidden="true">'+c.emoji+'</span></span><span class="cat-name">' + esc(catName(c)) + '</span>';
     b.addEventListener("click", function(){
       activeCategory = (activeCategory === c.id) ? "all" : c.id;
       renderCats(); renderListings();
@@ -686,24 +837,24 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
   });
 
   var SEED_STORES=[
-    {name:"خدماتي Khadamati",desc:"خدمات منزلية في وهران: كهرباء، سباكة، دهان، نجارة وغيرها — الدفع بـ Pi على مرحلتين.",category:"خدمات",country:"DZ",countryName:"الجزائر",city:"وهران",url:"https://khadamati9428.pinet.com",verified:true,lat:35.6969,lng:-0.6331,geoLevel:"مدينة: وهران"},
-    {name:"Map of Pi",desc:"خريطة عالمية للمتاجر المحلية التي تقبل Pi — فائز هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://mapofpi.pinet.com",verified:true},
-    {name:"PyNook",desc:"سوق عالمي يساعد الروّاد على إيجاد تجار يقبلون Pi — فائز هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://pynook7269.pinet.com",verified:true},
-    {name:"GPM GlobalPiMarket",desc:"سوق عالمي للبيع والشراء بـ Pi مع حماية مشتري وضمان — تحقق من البائع قبل الدفع.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://globalpimarket.com/pgm",verified:true},
-    {name:"Piketplace (Pi Marketplace)",desc:"سوق عالمي للبيع والشراء والتوصيل بـ Pi فقط — وصيف هاكاثون Pi Q1 2023.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://piketplace.com/",verified:true},
-    {name:"Daabia Mall",desc:"سوق إلكتروني متعدد البائعين للسلع والخدمات بـ Pi — تطبيق Mainnet في نظام Pi البيئي، مقره غانا.",category:"تسوق",country:"GH",countryName:"غانا",city:"",url:"https://daabiamall.com/",verified:true,lat:7.9465,lng:-1.0232,geoLevel:"دولة: غانا"},
-    {name:"Watugot",desc:"سوق محلي بين الأفراد لبيع وشراء السلع والخدمات القريبة بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://watugot.org/",verified:true},
-    {name:"Starmax",desc:"شبكة متاجر مشاركة تقبل Pi مع مكافآت ولاء — وصيف هاكاثون Pi 2025، اكتشف المتاجر وادفع بـ Pi.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://starmax6101.pinet.com/",verified:true},
-    {name:"Topup Pi",desc:"شحن هواتف وبطاقات هدايا وeSIM بـ Pi — متجر رقمي Mainnet، تسليم فوري.",category:"خدمات",country:"RO",countryName:"رومانيا",city:"",url:"https://www.topuppi.com/",verified:true,lat:45.9432,lng:24.9668,geoLevel:"دولة: رومانيا"},
-    {name:"Servers Pi Hosting",desc:"استضافة VPS واستضافة مشتركة تُدفع بـ Pi عبر Pi SDK.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://www.serverspi.com/",verified:true},
-    {name:"Zynmart",desc:"سوق إلكتروني متعدد البائعين على Pi Mainnet مع ضمان تسليم — جديد، تحقق من البائع والسعر قبل الدفع.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://zynmart3401.pinet.com",verified:true},
+    {name:"خدماتي Khadamati",desc:"خدمات منزلية في وهران: كهرباء، سباكة، دهان، نجارة وغيرها — الدفع بـ Pi على مرحلتين.",category:"خدمات",country:"DZ",countryName:"الجزائر",city:"وهران",url:"https://khadamati9428.pinet.com",verified:true,lastVerified:"2027-01-01",lat:35.6969,lng:-0.6331,geoLevel:"مدينة: وهران"},
+    {name:"Map of Pi",desc:"خريطة عالمية للمتاجر المحلية التي تقبل Pi — فائز هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://mapofpi.pinet.com",verified:true,lastVerified:"2027-01-01"},
+    {name:"PyNook",desc:"سوق عالمي يساعد الروّاد على إيجاد تجار يقبلون Pi — فائز هاكاثون Pi Commerce 2024.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://pynook7269.pinet.com",verified:true,lastVerified:"2027-01-01"},
+    {name:"GPM GlobalPiMarket",desc:"سوق عالمي للبيع والشراء بـ Pi مع حماية مشتري وضمان — تحقق من البائع قبل الدفع.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://globalpimarket.com/pgm",verified:true,lastVerified:"2027-01-01"},
+    {name:"Piketplace (Pi Marketplace)",desc:"سوق عالمي للبيع والشراء والتوصيل بـ Pi فقط — وصيف هاكاثون Pi Q1 2023.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://piketplace.com/",verified:true,lastVerified:"2027-01-01"},
+    {name:"Daabia Mall",desc:"سوق إلكتروني متعدد البائعين للسلع والخدمات بـ Pi — تطبيق Mainnet في نظام Pi البيئي، مقره غانا.",category:"تسوق",country:"GH",countryName:"غانا",city:"",url:"https://daabiamall.com/",verified:true,lastVerified:"2027-01-01",lat:7.9465,lng:-1.0232,geoLevel:"دولة: غانا"},
+    {name:"Watugot",desc:"سوق محلي بين الأفراد لبيع وشراء السلع والخدمات القريبة بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://watugot.org/",verified:true,lastVerified:"2027-01-01"},
+    {name:"Starmax",desc:"شبكة متاجر مشاركة تقبل Pi مع مكافآت ولاء — وصيف هاكاثون Pi 2025، اكتشف المتاجر وادفع بـ Pi.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://starmax6101.pinet.com/",verified:true,lastVerified:"2027-01-01"},
+    {name:"Topup Pi",desc:"شحن هواتف وبطاقات هدايا وeSIM بـ Pi — متجر رقمي Mainnet، تسليم فوري.",category:"خدمات",country:"RO",countryName:"رومانيا",city:"",url:"https://www.topuppi.com/",verified:true,lastVerified:"2027-01-01",lat:45.9432,lng:24.9668,geoLevel:"دولة: رومانيا"},
+    {name:"Servers Pi Hosting",desc:"استضافة VPS واستضافة مشتركة تُدفع بـ Pi عبر Pi SDK.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://www.serverspi.com/",verified:true,lastVerified:"2027-01-01"},
+    {name:"Zynmart",desc:"سوق إلكتروني متعدد البائعين على Pi Mainnet مع ضمان تسليم — جديد، تحقق من البائع والسعر قبل الدفع.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://zynmart3401.pinet.com",verified:true,lastVerified:"2027-01-01"},
     // Pi Directory screenshots 2027-01-01 (M=Mainnet) + live checks:
-    {name:"KaPioneeR",desc:"سوق متعدد البائعين وخدمات بـ Pi من الفلبين — Mainnet في دليل Pi، والموقع حيّ عند الفحص.",category:"تسوق",country:"PH",countryName:"الفلبين",city:"",url:"https://kapioneer.com",verified:true,lat:12.8797,lng:121.7740,geoLevel:"دولة: الفلبين"},
-    {name:"boostr.",desc:"شحن هواتف وبطاقات هدايا وeSIM وفواتير بـ Pi — Mainnet في دليل Pi، والموقع حيّ عند الفحص.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://boostr.space",verified:true},
-    {name:"BSMonPi",desc:"سوق سلع وخدمات هندي بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"تسوق",country:"IN",countryName:"الهند",city:"",url:"",verified:true,lat:20.5937,lng:78.9629,geoLevel:"دولة: الهند"},
-    {name:"1pi Mall",desc:"مول سلع تُشترى بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser (لا رابط مباشر موثّق عندنا).",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:true},
-    {name:"MyFestMap",desc:"خريطة أعمال محلية تتعامل بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:true},
-    {name:"Indo Digitalpi Indonesia",desc:"سوق إندونيسي للسلع والخدمات بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"تسوق",country:"ID",countryName:"إندونيسيا",city:"",url:"",verified:true,lat:-0.7893,lng:113.9213,geoLevel:"دولة: إندونيسيا"},
+    {name:"KaPioneeR",desc:"سوق متعدد البائعين وخدمات بـ Pi من الفلبين — Mainnet في دليل Pi، والموقع حيّ عند الفحص.",category:"تسوق",country:"PH",countryName:"الفلبين",city:"",url:"https://kapioneer.com",verified:true,lastVerified:"2027-01-01",lat:12.8797,lng:121.7740,geoLevel:"دولة: الفلبين"},
+    {name:"boostr.",desc:"شحن هواتف وبطاقات هدايا وeSIM وفواتير بـ Pi — Mainnet في دليل Pi، والموقع حيّ عند الفحص.",category:"خدمات",country:"GLOBAL",countryName:"عالمي",city:"",url:"https://boostr.space",verified:true,lastVerified:"2027-01-01"},
+    {name:"BSMonPi",desc:"سوق سلع وخدمات هندي بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"تسوق",country:"IN",countryName:"الهند",city:"",url:"",verified:true,lastVerified:"2027-01-01",lat:20.5937,lng:78.9629,geoLevel:"دولة: الهند"},
+    {name:"1pi Mall",desc:"مول سلع تُشترى بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser (لا رابط مباشر موثّق عندنا).",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:true,lastVerified:"2027-01-01"},
+    {name:"MyFestMap",desc:"خريطة أعمال محلية تتعامل بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"دليل متاجر",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:true,lastVerified:"2027-01-01"},
+    {name:"Indo Digitalpi Indonesia",desc:"سوق إندونيسي للسلع والخدمات بـ Pi — Mainnet في دليل Pi 2027-01-01، افتحه من Pi Browser.",category:"تسوق",country:"ID",countryName:"إندونيسيا",city:"",url:"",verified:true,lastVerified:"2027-01-01",lat:-0.7893,lng:113.9213,geoLevel:"دولة: إندونيسيا"},
     // Unverified / stopped (checked 2027-01-01): warning only, NO direct links.
     {name:"PiChain Mall",desc:"كان سوقًا للبيع والشراء بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"متوقف: أوقف التطوير سنة 2025 بسبب تكاليف الخوادم — لا تعتمد عليه ولا ترسل Pi."},
     {name:"PiBarter Mall",desc:"كان سوق مقايضة بـ Pi.",category:"تسوق",country:"GLOBAL",countryName:"عالمي",city:"",url:"",verified:false,warning:"متوقف وخطير: أوقف التطوير سنة 2025 وموقعه مصنّف عالي الخطورة — لا رابط مباشر هنا حمايةً لك."},
@@ -754,15 +905,19 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     sel.value=seen[cur]?cur:"";
   }
   /* Load both sections from API (section=verified + section=unverified); seed is offline fallback only. */
+  var storesApiLive = false;
   function loadStores(){
     return Promise.all([
       api('/api/stores?section=verified'),
       api('/api/stores?section=unverified')
     ]).then(function(r){
+      storesApiLive = true;
       var all=(r[0].stores||[]).concat(r[1].stores||[]);
       if(all.length){ stores=all; buildStoreCountries(); renderStores(); mapGlobalList(); }
     }).catch(function(){/* keep seed fallback, no fake claim */});
   }
+  var reportedStores = {};
+  try { reportedStores = JSON.parse(localStorage.getItem('soukdz_store_reports')||'{}'); } catch(e){ reportedStores = {}; }
   function renderStores(){
     var q=$("store-q").value.trim(), co=$("store-country").value, ca=$("store-cat").value;
     var wantVerified=(storesTab==="verified");
@@ -775,17 +930,18 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
       if(x.verified){
         return '<article class="store-card"><h4>'+esc(x.name)+'<span class="verified">✓ موثّق يقبل Pi</span></h4>'
         +'<p>'+esc(x.desc)+'</p><div class="meta">'+esc(x.countryName)+(x.city?" · "+esc(x.city):"")+" · "+esc(x.category)+'</div>'
+        +lastVerifiedHtml(x)
         +(x.url
           ? '<div class="store-actions"><a class="btn btn-primary" style="padding:11px 22px" target="_blank" rel="noopener" href="'+esc(x.url)+'">افتح المتجر</a>'
             +'<button type="button" class="btn btn-copy" data-copy-url="'+esc(x.url)+'">انسخ الرابط</button></div>'
             +(isPinet(x.url)?'<p class="pinet-note">⚠ رابط PiNet: يُفتح داخل Pi Browser — في كروم قد لا يعمل. انسخ الرابط والصقه في Pi Browser.</p>':'')
           : '<div class="warn-reason" style="background:rgba(16,185,129,.1);border-color:var(--line2);color:var(--emerald3)">لا رابط مباشر موثّق عندنا. لفتحه: افتح Pi Browser ← Pi Apps ← ابحث عن «'+esc(x.name)+'» ← افتحه من هناك.</div>'
             +'<div class="store-actions" style="margin-top:10px"><button type="button" class="btn btn-copy" data-copy-name="'+esc(x.name)+'">انسخ اسم المتجر</button></div>')
-        +'</article>';
+        +storeReportHtml(x)+'</article>';
       }
       return '<article class="store-card warn"><h4>'+esc(x.name)+'<span class="unverified-badge">⚠ غير موثّق / متوقف</span></h4>'
       +'<p>'+esc(x.desc)+'</p><div class="meta">'+esc(x.countryName)+(x.city?" · "+esc(x.city):"")+" · "+esc(x.category)+'</div>'
-      +'<div class="warn-reason">⚠ '+esc(x.warning||"غير موثّق — لا ترسل Pi.")+'</div></article>';
+      +'<div class="warn-reason">⚠ '+esc(x.warning||"غير موثّق — لا ترسل Pi.")+'</div>'+storeReportHtml(x)+'</article>';
     }).join(""):'<div class="empty"><h4>'+esc(t('emptyStoresTitle'))+'</h4><p>'+esc(wantVerified?t('emptyStoresVerifiedText'):t('emptyStoresUnverifiedText'))+'</p></div>';
   }
   /* Optional directory rating: shown only after using the directory (browsing/opening a store).
@@ -921,8 +1077,10 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     });
     var fc = $("f-category");
     if (fc) Array.prototype.forEach.call(fc.options, function(o){ o.textContent = catName(catById(o.value)); });
+    var wc = $("w-category");
+    if (wc) Array.prototype.forEach.call(wc.options, function(o){ o.textContent = catName(catById(o.value)); });
     /* wilaya selects: keep canonical Arabic values, translate display names */
-    [["filter-wilaya", true], ["f-wilaya", false]].forEach(function(pair){
+    [["filter-wilaya", true], ["f-wilaya", false], ["ambassador-wilaya", false], ["w-wilaya", false]].forEach(function(pair){
       var sel = $(pair[0]); if (!sel) return;
       Array.prototype.forEach.call(sel.options, function(o){
         if (o.value === "all") o.textContent = t('allWilayas');
@@ -951,12 +1109,22 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
   fillWilayas($("filter-wilaya"), t('allWilayas'));
   fillWilayas($("f-wilaya"), null);
   $("f-wilaya").value = "وهران";
+  fillWilayas($("ambassador-wilaya"), null);
+  $("ambassador-wilaya").value = "وهران";
   CATEGORIES.forEach(function(c){
     var opt = document.createElement("option");
     opt.value = c.id; opt.textContent = catName(c);
     $("f-category").appendChild(opt);
   });
   $("f-category").value = "other"; /* default category: أخرى */
+  fillWilayas($("w-wilaya"), null);
+  $("w-wilaya").value = "وهران";
+  CATEGORIES.forEach(function(c){
+    var opt = document.createElement("option");
+    opt.value = c.id; opt.textContent = catName(c);
+    $("w-category").appendChild(opt);
+  });
+  $("w-category").value = "other";
 
   function normAr(x){ return String(x||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/ة/g,'ه').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').trim(); }
   function stockBadgeHtml(l){
@@ -992,6 +1160,63 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
       }
     });
   }
+  /* Offers: discount only when a real old price above current price was declared. */
+  function discountPct(l){
+    var oldP = Number(l.oldPrice), cur = Number(l.price);
+    if (!(oldP > cur) || !(cur > 0)) return 0;
+    return Math.round((1 - cur / oldP) * 100);
+  }
+  function discountBadgeHtml(l){
+    var pct = discountPct(l);
+    return pct > 0 ? '<span class="discount-badge">🏷️ '+esc(t('offer'))+' -'+pct+'%</span>' : '';
+  }
+  function oldPriceHtml(l){
+    return discountPct(l) > 0 ? '<span class="old-price" dir="ltr">'+fmtPrice(l.oldPrice)+'</span>' : '';
+  }
+  /* Under-X-Pi filter chips (pricePi must exist and be <= chip value). */
+  var PI_CHIPS = [1, 5, 10, 50, 100];
+  function renderPiChips(){
+    var box = $("pi-chips"); if (!box) return;
+    box.innerHTML = '<span class="pi-chips-label">π '+esc(t('piChipsLabel'))+'</span>'
+      + '<button type="button" class="pi-chip-btn'+(activePiMax === null ? ' active' : '')+'" data-pi-max="">'+esc(t('piAll'))+'</button>'
+      + PI_CHIPS.map(function(v){
+          return '<button type="button" class="pi-chip-btn'+(activePiMax === v ? ' active' : '')+'" data-pi-max="'+v+'" aria-pressed="'+(activePiMax === v)+'">≤ '+v+' Pi</button>';
+        }).join('');
+    box.querySelectorAll("[data-pi-max]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var v = btn.dataset.piMax === "" ? null : Number(btn.dataset.piMax);
+        activePiMax = (activePiMax === v) ? null : v;
+        renderPiChips(); renderListings();
+      });
+    });
+  }
+  /* Daily points: local only, no monetary/Pi value, once per calendar day. */
+  function todayKey(){ var d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function loadPoints(){
+    try { var p = JSON.parse(localStorage.getItem('soukdz_points')||'{}');
+      return { total: Math.max(0, parseInt(p.total,10)||0), lastClaim: p.lastClaim || null };
+    } catch(e){ return { total: 0, lastClaim: null }; }
+  }
+  function renderPoints(){
+    var p = loadPoints(), btn = $("claim-points");
+    if ($("stat-points")) $("stat-points").textContent = p.total;
+    if (btn){
+      var claimed = p.lastClaim === todayKey();
+      btn.disabled = claimed;
+      btn.textContent = claimed ? t('pointsClaimed') : t('claimPoints');
+    }
+  }
+  /* Wilaya ambassador: honest placeholder, interest saved on device only. */
+  function renderAmbassador(){
+    var sel = $("ambassador-wilaya"), status = $("ambassador-status");
+    if (!sel || !status) return;
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('soukdz_ambassador_interest')||'null'); } catch(e){}
+    if (saved && saved.wilaya){
+      sel.value = saved.wilaya;
+      status.textContent = '📍 ' + t('ambassadorSaved') + ' ' + wilayaName(saved.wilaya) + ' ' + t('ambassadorNotSent');
+    } else status.textContent = '';
+  }
   function listingUrl(l){ return location.origin + location.pathname + '#listing=' + encodeURIComponent(l.id); }
   function openFromHash(){
     var m = /#listing=([^&]+)/.exec(location.hash || '');
@@ -1007,11 +1232,11 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     var boostBadge = l.featured ? '<span class="boost-badge">🚀 Boost</span>' : '';
     var piPrice = l.pricePi ? '<div class="price-pi" dir="ltr">π ' + esc(l.pricePi) + ' Pi</div>' : '';
     return '<article class="card">'
-      + '<div class="badges">'+boostBadge+stockBadge+'</div>'
+      + '<div class="badges">'+boostBadge+discountBadgeHtml(l)+stockBadge+'</div>'
       + '<button type="button" class="fav-btn'+(favorites[l.id] ? ' on' : '')+'" data-fav="'+l.id+'" aria-label="أضف إلى المفضلة" aria-pressed="'+(!!favorites[l.id])+'"><svg><use href="#i-heart"/></svg></button>'
       + '<button type="button" class="photo" data-open="'+l.id+'" aria-label="افتح الإعلان">'+photo+'</button>'
       + '<div class="body">'
-      +   '<div class="price">'+price+'</div>' + piPrice
+      +   '<div class="price">'+price+oldPriceHtml(l)+'</div>' + piPrice
       +   '<button type="button" class="title" data-open="'+l.id+'">'+esc(l.title)+'</button>'
       +   '<div class="meta"><span class="cond-badge'+(l.condition === "مستعمل" ? ' used' : '')+'">'+esc(condName(l.condition))+'</span><span>'+esc(catName(c))+'</span><span class="dot"></span><span>'+esc(wilayaName(l.wilaya))+'</span></div>'
       +   sellerHtml(l) + priceDropHtml(l)
@@ -1085,6 +1310,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
       if (w !== "all" && l.wilaya !== w) return false;
       if (!isNaN(min) && l.price < min) return false;
       if (!isNaN(max) && l.price > max) return false;
+      if (activePiMax !== null && !(l.pricePi != null && Number(l.pricePi) <= activePiMax)) return false;
       var cc = catById(l.category);
       if (q && normAr(l.title + " " + l.desc + " " + cc.names.ar + " " + cc.names.fr + " " + cc.names.en + " " + l.wilaya + " " + wilayaName(l.wilaya)).indexOf(q) === -1) return false;
       return true;
@@ -1099,7 +1325,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     var box = $("listings");
     var items = filtered();
     var filtering = activeCategory !== "all" || $("filter-wilaya").value !== "all" || $("search-input").value.trim()
-      || $("filter-min").value || $("filter-max").value;
+      || $("filter-min").value || $("filter-max").value || activePiMax !== null;
     $("results-note").textContent = items.length ? countLabel(items.length) : "";
     if (!items.length){
       box.innerHTML = filtering
@@ -1120,6 +1346,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     $("stat-favs").textContent = favCount;
     var myStars = parseInt(localStorage.getItem('soukdz_dir_rating')||'0',10)||0;
     $("stat-rating").textContent = myStars ? myStars + " ★" : "—";
+    renderPoints(); renderAmbassador();
     $("tab-favs").textContent = t('favorites') + " ♥" + (favCount ? " (" + favCount + ")" : "");
     var items = (mineTab === "favs")
       ? listings.filter(function(l){ return favorites[l.id]; })
@@ -1157,7 +1384,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     sims = sims.slice(0,4);
     if (!sims.length) return '<div class="similar"><h5>'+esc(t('similar'))+'</h5><p class="meta">'+esc(t('noSimilar'))+'</p></div>';
     return '<div class="similar"><h5>'+esc(t('similar'))+'</h5><div class="similar-grid">'
-      + sims.map(function(x){ return '<button type="button" class="similar-card" data-similar="'+x.id+'"><b>'+esc(x.title)+'</b><span dir="ltr">'+fmtPrice(x.price)+'</span> '+esc(t('currency'))+' · '+esc(wilayaName(x.wilaya))+stockBadgeHtml(x)+'</button>'; }).join('')
+      + sims.map(function(x){ return '<button type="button" class="similar-card" data-similar="'+x.id+'"><b>'+esc(x.title)+'</b><span dir="ltr">'+fmtPrice(x.price)+'</span> '+esc(t('currency'))+oldPriceHtml(x)+' · '+esc(wilayaName(x.wilaya))+stockBadgeHtml(x)+'</button>'; }).join('')
       + '</div></div>';
   }
   function renderDetail(id){
@@ -1177,9 +1404,9 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
       + '<div class="photo" id="sheet-photo">' + (photos.length ? '<img src="'+photos[0]+'" alt="'+esc(l.title)+'">' : '<svg><use href="#'+c.icon+'"/></svg>') + '</div>'
       + thumbs
       + '<div class="body">'
-      +   '<div class="price"><span dir="ltr">' + fmtPrice(l.price) + '</span> ' + esc(t('currency')) + (l.negotiable ? ' <small style="font-size:15px;color:var(--muted);font-family:Tajawal">· ' + esc(t('negotiable')) + '</small>' : '') + '</div>'
-      +   (l.pricePi ? '<div class="price-pi" dir="ltr">π ' + esc(l.pricePi) + ' Pi</div>' : '')
-      +   '<div class="meta">' + (l.featured ? '<span class="boost-badge">🚀 Boost</span>' : '') + stockBadgeHtml(l) + '</div>'
+      +   '<div class="price"><span dir="ltr">' + fmtPrice(l.price) + '</span> ' + esc(t('currency')) + oldPriceHtml(l) + (l.negotiable ? ' <small style="font-size:15px;color:var(--muted);font-family:Tajawal">· ' + esc(t('negotiable')) + '</small>' : '') + '</div>'
+      +   (l.pricePi ? '<div class="price-pi" dir="ltr">π ' + esc(l.pricePi) + ' Pi</div>' + piApproxHtml(l) : '')
+      +   '<div class="meta">' + (l.featured ? '<span class="boost-badge">🚀 Boost</span>' : '') + discountBadgeHtml(l) + stockBadgeHtml(l) + '</div>'
       +   sellerHtml(l) + priceDropHtml(l)
       +   '<h4>' + esc(l.title) + '</h4>'
       +   '<div class="meta"><span class="cond-badge'+(l.condition === "مستعمل" ? ' used' : '')+'">'+esc(condName(l.condition))+'</span><span>' + esc(catName(c)) + '</span><span>·</span><span>' + esc(wilayaName(l.wilaya)) + '</span></div>'
@@ -1282,6 +1509,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     activeCategory = "all"; renderCats();
     $("search-input").value = ""; $("filter-wilaya").value = "all";
     $("filter-sort").value = "new"; $("filter-min").value = ""; $("filter-max").value = "";
+    activePiMax = null; renderPiChips();
     renderListings(); toast(t('toastResetFilters'));
   });
   $("load-more").addEventListener("click", function(){ loadListings(true); });
@@ -1313,7 +1541,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
           return '<button type="button" class="suggest-item" data-suggest-title="'+esc(title)+'">🔎 '+esc(title)+'</button>';
         }).join("") + '</div>' : '')
       + (matches.length ? '<div class="chips">'
-        + matches.map(function(c){ return '<button type="button" data-suggest="'+c.id+'">'+esc(catName(c))+'</button>'; }).join("")
+        + matches.map(function(c){ return '<button type="button" data-suggest="'+c.id+'">'+c.emoji+' '+esc(catName(c))+'</button>'; }).join("")
         + '</div>' : '');
     box.classList.add("on");
     box.querySelectorAll("[data-suggest-title]").forEach(function(btn){
@@ -1403,6 +1631,8 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     var problems = [];
     if (title.length < 3) problems.push("اكتب عنوان الإعلان.");
     if (!(price > 0)) problems.push("اكتب السعر بالدينار.");
+    var oldPrice = parseFloat($("f-old-price").value);
+    if ($("f-old-price").value && !(oldPrice > price)) problems.push(t('oldPriceError'));
     if (phone.replace(/\D/g,"").length < 9) problems.push("اكتب رقم هاتف صحيح باش الناس تتواصل معاك.");
     if (problems.length){
       err.textContent = problems.join(" ");
@@ -1418,6 +1648,7 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
       wilaya: $("f-wilaya").value,
       condition: $("f-condition").value,
       price: price,
+      oldPrice: oldPrice > price ? oldPrice : null,
       pricePi: parseFloat($("f-price-pi").value) > 0 ? parseFloat($("f-price-pi").value) : null,
       stock: Math.max(0, parseInt($("f-stock").value,10) || 0),
       negotiable: negBtn.getAttribute("aria-pressed") === "true",
@@ -1428,9 +1659,9 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
     };
     listings.push(newListing);
     if (apiLive) api('/api/listings', {method:'POST', body: JSON.stringify(newListing)})
-      .then(function(d){ if(d.listing){ newListing.id = d.listing.id; newListing.mine = true; newListing.pricePi = d.listing.pricePi; newListing.stock = d.listing.stock; newListing.featured = d.listing.featured; renderListings(); renderMine(); } toast(t('toastPostedSaved')); })
+      .then(function(d){ if(d.listing){ newListing.id = d.listing.id; newListing.mine = true; newListing.oldPrice = d.listing.oldPrice; newListing.pricePi = d.listing.pricePi; newListing.stock = d.listing.stock; newListing.featured = d.listing.featured; renderListings(); renderMine(); } toast(t('toastPostedSaved')); })
       .catch(function(){ toast(t('toastPostFail')); });
-    $("f-title").value = ""; $("f-price").value = ""; $("f-price-pi").value = ""; $("f-stock").value = "1"; $("f-desc").value = "";
+    $("f-title").value = ""; $("f-price").value = ""; $("f-old-price").value = ""; $("f-price-pi").value = ""; $("f-stock").value = "1"; $("f-desc").value = "";
     negBtn.setAttribute("aria-pressed","false");
     resetPhotoDrop();
     activeCategory = "all"; renderCats();
@@ -1442,7 +1673,275 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
   });
 
   $("account-boost").addEventListener("click", function(){ toast(t('boostSoon')); });
+  $("claim-points").addEventListener("click", function(){
+    var p = loadPoints();
+    if (p.lastClaim === todayKey()){ renderPoints(); return; }
+    p.total += 10; p.lastClaim = todayKey();
+    try{ localStorage.setItem('soukdz_points', JSON.stringify(p)); }catch(e){}
+    renderPoints(); toast(t('toastPoints'));
+  });
+  $("ambassador-interest").addEventListener("click", function(){
+    try{ localStorage.setItem('soukdz_ambassador_interest', JSON.stringify({wilaya:$("ambassador-wilaya").value, savedAt:todayKey()})); }catch(e){}
+    renderAmbassador();
+  });
+
+  /* ---- Store trust: last-verified date + report store ---- */
+  function lastVerifiedHtml(x){
+    if (!x.lastVerified) return '<p class="last-verified stale">🗓 '+esc(t('lastVerifiedNone'))+'</p>';
+    var days = Math.floor((Date.now() - new Date(x.lastVerified + 'T00:00:00Z').getTime()) / 86400000);
+    var stale = days > 90;
+    return '<p class="last-verified'+(stale ? ' stale' : '')+'">🗓 '+esc(t('lastVerified'))+': <span dir="ltr">'+esc(x.lastVerified)+'</span>'
+      + (stale ? ' — '+esc(t('lastVerifiedStale')) : '') + '</p>';
+  }
+  function storeReportHtml(x){
+    if (reportedStores[x.name]) return '<div class="store-report"><button type="button" class="btn btn-report done" disabled>'+esc(t('reportStoreDone'))+'</button></div>';
+    return '<div class="store-report"><select data-store-report-reason aria-label="'+esc(t('reportStore'))+'">'
+      + '<option value="">'+esc(t('reportStoreReason'))+'</option>'
+      + '<option value="not_accepting_pi">'+esc(t('rsNotAccepting'))+'</option>'
+      + '<option value="scam">'+esc(t('rsScam'))+'</option>'
+      + '<option value="closed">'+esc(t('rsClosed'))+'</option>'
+      + '<option value="wrong_link">'+esc(t('rsWrongLink'))+'</option>'
+      + '<option value="other">'+esc(t('rsOther'))+'</option></select>'
+      + '<button type="button" class="btn btn-report" data-store-report="'+esc(x.name)+'">🚩 '+esc(t('reportStore'))+'</button></div>';
+  }
+  $("stores").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-store-report]");
+    if (!btn) return;
+    var name = btn.dataset.storeReport;
+    var wrap = btn.closest(".store-report");
+    var sel = wrap ? wrap.querySelector("[data-store-report-reason]") : null;
+    var reason = sel ? sel.value : "";
+    if (!reason){ toast(t('toastChooseReportReason')); if (sel) sel.focus(); return; }
+    if (!btn.dataset.armed){
+      btn.dataset.armed = "1"; btn.textContent = t('reportStoreConfirm');
+      setTimeout(function(){ if (btn.isConnected && !reportedStores[name]){ delete btn.dataset.armed; btn.textContent = '🚩 ' + t('reportStore'); } }, 4000);
+      return;
+    }
+    if (!storesApiLive){ toast(t('toastStoreReportFail')); return; }
+    api('/api/store-reports', {method:'POST', body: JSON.stringify({storeName:name, reason:reason})})
+      .then(function(){
+        reportedStores[name] = true;
+        try{ localStorage.setItem('soukdz_store_reports', JSON.stringify(reportedStores)); }catch(err){}
+        toast(t('toastStoreReported')); renderStores();
+      })
+      .catch(function(ex){
+        if (String(ex && ex.message) === "409"){
+          reportedStores[name] = true;
+          try{ localStorage.setItem('soukdz_store_reports', JSON.stringify(reportedStores)); }catch(err){}
+          toast(t('toastStoreReportAlready')); renderStores();
+        } else toast(t('toastStoreReportFail'));
+      });
+  });
+
+  /* ---- «أبحث عن…» reverse demand (API + honest local fallback) ---- */
+  var wanted = [];
+  var wantedRevealed = {};
+  function localWanted(){
+    try { return JSON.parse(localStorage.getItem('soukdz_wanted_local')||'[]'); } catch(e){ return []; }
+  }
+  function saveLocalWanted(list){
+    try{ localStorage.setItem('soukdz_wanted_local', JSON.stringify(list)); }catch(e){}
+  }
+  function maskPhoneUi(phone){
+    var d = String(phone||'').replace(/\D/g,'');
+    return d.length < 5 ? '•••' : d.slice(0,2) + '••••••' + d.slice(-2);
+  }
+  function loadWanted(){
+    return api('/api/wanted?limit=50').then(function(d){
+      var server = d.wanted || [];
+      var serverIds = {};
+      server.forEach(function(w){ serverIds[w.id] = true; });
+      wanted = localWanted().filter(function(w){ return !serverIds[w.id]; }).concat(server);
+      renderWanted();
+    }).catch(function(){ wanted = localWanted(); renderWanted(); });
+  }
+  function wantedCardHtml(w){
+    var c = catById(w.category);
+    var budget = [];
+    if (w.budgetDzd) budget.push('<span dir="ltr">'+fmtPrice(w.budgetDzd)+'</span> '+esc(t('currency')));
+    if (w.budgetPi) budget.push('<span dir="ltr">π '+esc(w.budgetPi)+' Pi</span>');
+    var phone = w.phone || wantedRevealed[w.id] || null;
+    var actions;
+    if (phone){
+      actions = '<a class="btn btn-call" href="tel:'+esc(String(phone).replace(/\s/g,""))+'"><svg><use href="#i-call"/></svg>'+esc(t('wantedContact'))+'</a>'
+        + '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+waNumber(phone)+'?text='+encodeURIComponent("سلام، شفت طلبك في SoukDZ International: " + w.title)+'"><svg><use href="#i-wa"/></svg>WhatsApp</a>';
+    } else {
+      actions = '<button type="button" class="btn btn-call" data-wanted-contact="'+esc(w.id)+'">'+esc(t('wantedContact'))+'</button>';
+    }
+    return '<article class="wanted-card">'
+      + '<h4>🔎 '+esc(w.title)+'</h4>'
+      + (w.desc ? '<p>'+esc(w.desc)+'</p>' : '')
+      + '<div class="wanted-budget">'+(budget.length ? esc(t('wantedBudget'))+': '+budget.join(' · ') : esc(t('wantedNoBudget')))+'</div>'
+      + '<div class="wanted-meta">'+c.emoji+' '+esc(catName(c))+' · '+esc(wilayaName(w.wilaya))
+      + (w.mine ? ' · '+esc(t('wantedMine')) : '') + (w.local ? ' · ⚠ '+esc(t('wantedLocal')) : '')
+      + ' · 📞 '+esc(w.phoneMasked || maskPhoneUi(w.phone))+'</div>'
+      + '<div class="wanted-actions">'+actions+'</div>'
+      + (w.mine ? '<button type="button" class="btn-del" data-wanted-del="'+esc(w.id)+'">'+esc(t('wantedDelete'))+'</button>' : '')
+      + '</article>';
+  }
+  function renderWanted(){
+    var box = $("wanted-list"); if (!box) return;
+    box.innerHTML = wanted.length
+      ? '<div class="wanted-grid">' + wanted.map(wantedCardHtml).join("") + '</div>'
+      : '<div class="empty"><div class="ic"><svg><use href="#i-search"/></svg></div><h4>'+esc(t('wantedEmptyTitle'))+'</h4><p>'+esc(t('wantedEmptyText'))+'</p></div>';
+  }
+  $("wanted-list").addEventListener("click", function(e){
+    var contact = e.target.closest("[data-wanted-contact]");
+    if (contact){
+      var id = contact.dataset.wantedContact;
+      api('/api/wanted?id=' + encodeURIComponent(id)).then(function(d){
+        if (d.wanted && d.wanted.phone){ wantedRevealed[id] = d.wanted.phone; renderWanted(); }
+      }).catch(function(){ toast(t('toastWantedFail')); });
+      return;
+    }
+    var del = e.target.closest("[data-wanted-del]");
+    if (!del) return;
+    if (!del.dataset.armed){
+      del.dataset.armed = "1"; del.textContent = t('wantedConfirmDelete'); del.classList.add("confirm");
+      setTimeout(function(){ if (del.isConnected){ delete del.dataset.armed; del.textContent = t('wantedDelete'); del.classList.remove("confirm"); } }, 3500);
+      return;
+    }
+    var delId = del.dataset.wantedDel;
+    var target = wanted.filter(function(w){ return String(w.id) === delId; })[0];
+    var done = function(){
+      wanted = wanted.filter(function(w){ return String(w.id) !== delId; });
+      saveLocalWanted(localWanted().filter(function(w){ return String(w.id) !== delId; }));
+      renderWanted(); toast(t('toastWantedDeleted'));
+    };
+    if (target && target.local) done();
+    else api('/api/wanted?id=' + encodeURIComponent(delId), {method:'DELETE'}).then(done)
+      .catch(function(){ toast(t('toastWantedFail')); });
+  });
+  $("wanted-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var title = $("w-title").value.trim(), phone = $("w-phone").value.trim(), err = $("wanted-error");
+    var problems = [];
+    if (title.length < 3) problems.push(t('wantedTitlePh'));
+    if (phone.replace(/\D/g,"").length < 9) problems.push(t('wantedPhone'));
+    if (problems.length){ err.textContent = problems.join(" · "); err.classList.add("on"); return; }
+    err.classList.remove("on");
+    var payload = { title:title, category:$("w-category").value, wilaya:$("w-wilaya").value,
+      budgetDzd: parseFloat($("w-budget-dzd").value) > 0 ? parseFloat($("w-budget-dzd").value) : null,
+      budgetPi: parseFloat($("w-budget-pi").value) > 0 ? parseFloat($("w-budget-pi").value) : null,
+      phone:phone, desc:$("w-desc").value.trim() };
+    var form = this;
+    var saveLocal = function(){
+      var post = Object.assign({}, payload, { id:'local-'+Date.now().toString(36), mine:true, local:true,
+        phoneMasked: maskPhoneUi(phone) });
+      var list = localWanted(); list.unshift(post); saveLocalWanted(list);
+      wanted.unshift(post); renderWanted(); form.reset(); $("w-category").value = "other"; $("w-wilaya").value = "وهران";
+      toast(t('toastWantedLocal'));
+    };
+    api('/api/wanted', {method:'POST', body: JSON.stringify(payload)})
+      .then(function(d){
+        if (d.wanted) wanted.unshift(d.wanted);
+        renderWanted(); form.reset(); $("w-category").value = "other"; $("w-wilaya").value = "وهران";
+        toast(t('toastWantedPosted'));
+      })
+      .catch(function(ex){
+        if (String(ex && ex.message) === "429"){ err.textContent = t('wantedTooMany'); err.classList.add("on"); return; }
+        if (String(ex && ex.message) === "400"){ err.textContent = t('wantedTitlePh'); err.classList.add("on"); return; }
+        saveLocal();
+      });
+  });
+
+  /* ---- Pi ⇄ DZD converter: MANUAL rate only, no default, no GCV, saved on device ---- */
+  function manualRate(){
+    try { var r = JSON.parse(localStorage.getItem('soukdz_pi_rate')||'null');
+      return (r && Number(r.rate) > 0) ? { rate:Number(r.rate), savedAt:r.savedAt || null } : null;
+    } catch(e){ return null; }
+  }
+  function fmtNum(n){
+    if (!isFinite(n)) return "";
+    var v = Math.round(n * 100) / 100;
+    return String(v);
+  }
+  function renderConverter(){
+    var r = manualRate(), note = $("conv-note");
+    if ($("conv-rate") && document.activeElement !== $("conv-rate"))
+      $("conv-rate").value = r ? r.rate : "";
+    if (note) note.textContent = r
+      ? '⚠ ' + t('converterSaved') + ' ' + (r.savedAt || '') + ' — 1 Pi = ' + fmtPrice(r.rate) + ' ' + t('currency')
+      : '⚠ ' + t('converterNoRate');
+  }
+  function convertFrom(source){
+    var r = manualRate();
+    if (!r){ renderConverter(); return; }
+    if (source === 'pi'){
+      var pi = parseFloat($("conv-pi").value);
+      $("conv-dzd").value = isNaN(pi) ? "" : fmtNum(pi * r.rate);
+    } else {
+      var dzd = parseFloat($("conv-dzd").value);
+      $("conv-pi").value = isNaN(dzd) ? "" : fmtNum(dzd / r.rate);
+    }
+  }
+  $("conv-rate").addEventListener("input", function(){
+    var v = parseFloat(this.value);
+    try{
+      if (v > 0) localStorage.setItem('soukdz_pi_rate', JSON.stringify({rate:v, savedAt:todayKey()}));
+      else localStorage.removeItem('soukdz_pi_rate');
+    }catch(e){}
+    renderConverter(); convertFrom('pi');
+  });
+  $("conv-pi").addEventListener("input", function(){ convertFrom('pi'); });
+  $("conv-dzd").addEventListener("input", function(){ convertFrom('dzd'); });
+  function piApproxHtml(l){
+    var r = manualRate();
+    if (!r || !(Number(l.pricePi) > 0)) return '';
+    return '<div class="meta">≈ <span dir="ltr">'+fmtPrice(Number(l.pricePi) * r.rate)+'</span> '+esc(t('currency'))
+      +' ('+esc(t('converterApprox'))+')</div>';
+  }
+
+  /* ---- Optional dark mode: default LIGHT (market needs light), toggle persists ---- */
+  function renderThemeBtn(){
+    var dark = document.documentElement.dataset.theme === 'dark';
+    var btn = $("theme-toggle");
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', dark ? t('lightMode') : t('darkMode'));
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0c1a14' : '#fff8ec');
+  }
+  $("theme-toggle").addEventListener("click", function(){
+    var dark = document.documentElement.dataset.theme !== 'dark';
+    if (dark) document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    try{ localStorage.setItem('soukdz_theme', dark ? 'dark' : 'light'); }catch(e){}
+    renderThemeBtn();
+  });
+
+  /* ---- PWA: install prompt + service worker (API never cached, see sw.js) ---- */
+  var deferredInstall = null;
+  function renderInstall(){
+    var btn = $("install-btn"); if (!btn) return;
+    btn.hidden = !deferredInstall;
+    var manual = $("install-manual");
+    if (manual) manual.hidden = !!deferredInstall;
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferredInstall = e; renderInstall();
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredInstall = null; renderInstall(); toast(t('toastInstalled'));
+  });
+  $("install-btn").addEventListener("click", function(){
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function(){ deferredInstall = null; renderInstall(); }).catch(function(){});
+  });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('/sw.js').catch(function(){/* PWA optional, app works without it */});
+    });
+  }
+
   applyLang();
+  renderPiChips();
+  renderWanted();
+  loadWanted();
+  renderConverter();
+  renderThemeBtn();
+  renderInstall();
   renderCats();
   renderListings();
   renderMine();
