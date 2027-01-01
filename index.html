@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#fff8ec" />
 <meta id="meta-desc" name="description" content="SoukDZ International — سوق الثقة: بيع واشري في الجزائر، ودليل متاجر Pi الموثّقة مع تحذير من غير الموثّقة." />
 <link rel="icon" href="/icon-192.png" type="image/png" />
@@ -12,7 +12,14 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="SoukDZ" />
-<script>try{if(localStorage.getItem("soukdz_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<script>/* Force LIGHT on every load (market needs light): migrate any old saved
+   soukdz_theme=dark to light once, ignore saved dark thereafter.
+   Dark is available only by explicit toggle during the current session. */
+try{
+  if(localStorage.getItem("soukdz_theme")==="dark")localStorage.setItem("soukdz_theme","light");
+  if(!localStorage.getItem("soukdz_theme_light_migrated_v1"))localStorage.setItem("soukdz_theme_light_migrated_v1","1");
+}catch(e){}
+document.documentElement.dataset.theme="light";</script>
 <title>SoukDZ International — سوق الثقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,9 +34,9 @@
     --danger:#e11d48; --radius:20px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background:#fff8ec;color-scheme:light}
   body{
-    margin:0; background:
+    margin:0; background-color:#fff8ec; background:
       radial-gradient(900px 480px at 85% -10%, rgba(52,211,153,.30), transparent 60%),
       radial-gradient(700px 420px at -10% 30%, rgba(245,196,81,.30), transparent 60%),
       linear-gradient(180deg,#fffdf7,var(--bg) 340px);
@@ -347,7 +354,8 @@ html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
 /* Optional dark mode (default stays light; only when user toggles) */
 .theme-btn{width:44px;height:44px;flex:0 0 auto;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--emerald3);font-size:20px;cursor:pointer;display:grid;place-items:center}
 html[data-theme="dark"]{--bg:#0c1a14;--bg2:#10241b;--card:#142e22;--card2:#173628;--line:rgba(52,211,153,.22);--line2:rgba(52,211,153,.45);--emerald:#10b981;--emerald2:#34d399;--emerald3:#6ee7b7;--gold:#fbbf24;--text:#e7f5ee;--muted:#a7c4b5;--faint:#84a894;color-scheme:dark}
-html[data-theme="dark"] body{background:radial-gradient(900px 480px at 85% -10%,rgba(16,185,129,.22),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,196,81,.10),transparent 60%),linear-gradient(180deg,#0a1711,var(--bg) 340px)}
+html[data-theme="dark"]{background:#0c1a14}
+html[data-theme="dark"] body{background-color:#0c1a14;background:radial-gradient(900px 480px at 85% -10%,rgba(16,185,129,.22),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(245,196,81,.10),transparent 60%),linear-gradient(180deg,#0a1711,var(--bg) 340px)}
 html[data-theme="dark"] .searchbar,html[data-theme="dark"] select,html[data-theme="dark"] input[type="text"],html[data-theme="dark"] input[type="tel"],html[data-theme="dark"] input[type="number"],html[data-theme="dark"] textarea,html[data-theme="dark"] .suggest,html[data-theme="dark"] .segmented button,html[data-theme="dark"] .stat,html[data-theme="dark"] .points-box,html[data-theme="dark"] .ambassador-box,html[data-theme="dark"] .similar-card,html[data-theme="dark"] .lang-select,html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .pi-chip-btn,html[data-theme="dark"] .wanted-card,html[data-theme="dark"] .converter-box,html[data-theme="dark"] .install-box{background:#142e22;color:var(--text)}
 html[data-theme="dark"] .searchbar input{background:none}
 html[data-theme="dark"] nav.bottom{background:rgba(12,26,20,.96)}
@@ -2449,7 +2457,9 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
       +' ('+esc(t('converterApprox'))+')</div>';
   }
 
-  /* ---- Optional dark mode: default LIGHT (market needs light), toggle persists ---- */
+  /* ---- Optional dark mode: LIGHT on every load (market needs light).
+     Dark only by explicit toggle in the current session; it is never
+     persisted, so the next visit always opens on the cream background. ---- */
   function renderThemeBtn(){
     var dark = document.documentElement.dataset.theme === 'dark';
     var btn = $("theme-toggle");
@@ -2458,12 +2468,16 @@ html[data-theme="dark"] .china-badge{background:#2a2110;color:#fcd34d}
     btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#0c1a14' : '#fff8ec');
+    var scheme = document.querySelector('meta[name="color-scheme"]');
+    if (scheme) scheme.setAttribute('content', dark ? 'dark' : 'light');
   }
   $("theme-toggle").addEventListener("click", function(){
     var dark = document.documentElement.dataset.theme !== 'dark';
-    if (dark) document.documentElement.dataset.theme = 'dark';
-    else delete document.documentElement.dataset.theme;
-    try{ localStorage.setItem('soukdz_theme', dark ? 'dark' : 'light'); }catch(e){}
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try{
+      sessionStorage.setItem('soukdz_theme_session', dark ? 'dark' : 'light');
+      localStorage.setItem('soukdz_theme', 'light'); /* never persist dark */
+    }catch(e){}
     renderThemeBtn();
   });
 
