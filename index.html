@@ -285,6 +285,36 @@
 .reset-btn{flex:0 0 auto;align-self:flex-end;background:rgba(16,185,129,.12);border:1px solid var(--line2);color:var(--emerald3);border-radius:14px;padding:11px 16px;font:inherit;font-weight:900;cursor:pointer}
 .load-more{display:block;margin:18px auto 0;padding:13px 30px}
 .report-box{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}.report-box select{flex:1 1 180px}
+/* Piketplace-inspired original features: product cards, account, i18n, Boost */
+.lang-select{width:auto;min-height:2.75rem;border-radius:999px;padding:7px 12px;font-weight:900;background:#fff}
+.badges{position:absolute;top:10px;inset-inline-start:10px;z-index:3;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.stock-badge,.boost-badge{border-radius:999px;padding:3px 11px;font-size:12px;font-weight:900;box-shadow:0 4px 14px rgba(101,73,28,.18)}
+.stock-badge{background:#d1fae5;color:#065f46;border:1px solid rgba(52,211,153,.55)}
+.stock-badge.low{background:#fef3c7;color:#92400e;border-color:rgba(245,158,11,.6)}
+.stock-badge.out{background:#ffe4e6;color:#be123c;border-color:rgba(251,113,133,.6)}
+.boost-badge{background:linear-gradient(145deg,#f59e0b,#b45309);color:#fff;border:1px solid #92400e}
+.price-pi{font-weight:900;color:#92400e;font-size:15px}
+.btn-boost{background:linear-gradient(145deg,#fef3c7,#fde68a);color:#92400e;border:1px solid rgba(217,119,6,.5)}
+.account-card{background:linear-gradient(150deg,#ecfdf5,#fffbeb);border:1px solid var(--line2);border-radius:var(--radius);padding:20px;margin-top:20px}
+.account-card h3{font-family:"Changa",sans-serif;font-size:25px;margin:0}
+.account-card p{color:var(--muted);font-weight:700;line-height:1.8;margin:6px 0 0}
+.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-family:"Changa",sans-serif;font-size:26px;color:var(--emerald3)}
+.stat span{color:var(--muted);font-weight:800;font-size:13px}
+.seller-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px;font-weight:800}
+.seller-badge{background:#d1fae5;color:#065f46;border:1px solid rgba(52,211,153,.55);border-radius:999px;padding:2px 10px}
+.seller-badge.unverified{background:#f3f4f6;color:#6b7280;border-color:#e5e7eb}
+.seller-stars{color:#b45309}.seller-stars.none{color:var(--faint);font-weight:700}
+.price-drop{background:#ecfdf5;border:1px solid rgba(52,211,153,.6);color:#065f46;border-radius:12px;padding:8px 11px;font-weight:900;font-size:13.5px;margin-top:8px}
+.similar{margin-top:20px}.similar h5{font-family:"Changa",sans-serif;font-size:19px;margin:0 0 10px}
+.similar-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.similar-card{text-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;cursor:pointer;color:var(--text)}
+.similar-card b{display:block;line-height:1.5}.similar-card span{color:var(--emerald3);font-weight:900}
+.suggest .suggest-list{display:grid;gap:6px;margin-bottom:10px}
+.suggest .suggest-item{text-align:start;border-radius:12px;background:#fffbeb;border-color:rgba(217,119,6,.35);color:var(--text);width:100%}
+html[dir="ltr"] .brand p,html[dir="ltr"] .hero p{text-align:center}
+@media(max-width:520px){.lang-select{padding:5px 7px;font-size:13px}.pi-chip{display:none}}
 </style>
 </head>
 <body>
@@ -335,28 +365,32 @@
     <div class="logo" aria-hidden="true">π</div>
     <div class="brand">
       <h1><span dir="ltr">Souk<span class="dz">DZ</span> International</span></h1>
-      <p>سوق الثقة — بيع واشري في الجزائر، من ولايتك لولايتك</p>
+      <p data-i18n="tagline">سوق الثقة — بيع واشري في الجزائر، من ولايتك لولايتك</p>
     </div>
-    <div class="pi-chip"><span class="pi">π</span> Pi قريباً</div>
+    <label class="sr-only" for="lang-select">Language</label>
+    <select id="lang-select" class="lang-select" aria-label="Language / اللغة">
+      <option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option>
+    </select>
+    <div class="pi-chip"><span class="pi">π</span> <span data-i18n="piSoon">Pi قريباً</span></div>
   </header>
 
   <main id="view-home" class="view on">
     <section class="hero">
-      <h2>واش راك تحوس؟<br>تلقاه في <em>السوق</em></h2>
-      <p>سيارات، هواتف، عقارات، ملابس وأثاث — إعلانات من 58 ولاية، والتواصل مباشرة مع البائع بالهاتف ولا واتساب.</p>
+      <h2 data-i18n-html="heroTitle">واش راك تحوس؟<br>تلقاه في <em>السوق</em></h2>
+      <p data-i18n="heroSub">سيارات، هواتف، عقارات، ملابس وأثاث — إعلانات من 58 ولاية، والتواصل مباشرة مع البائع بالهاتف ولا واتساب.</p>
       <div class="search-wrap">
         <form class="searchbar" id="search-form">
           <div class="field">
             <svg><use href="#i-search"/></svg>
             <input id="search-input" type="text" placeholder="ابحث: هاتف، سيارة، شقة…" autocomplete="off" aria-label="ابحث في الإعلانات">
           </div>
-          <button class="btn btn-primary" type="submit">ابحث</button>
+          <button class="btn btn-primary" type="submit" data-i18n="search">ابحث</button>
         </form>
         <div class="suggest" id="suggest"></div>
       </div>
     </section>
 
-    <div class="section-head"><h3>التصنيفات</h3><span>اضغط باش تصفّي</span></div>
+    <div class="section-head"><h3 data-i18n="categories">التصنيفات</h3><span data-i18n="tapFilter">اضغط باش تصفّي</span></div>
     <div class="cats" id="cats"></div>
 
     <div class="filters">
@@ -382,12 +416,12 @@
     <div class="pi-banner">
       <div class="mark" aria-hidden="true">π</div>
       <div>
-        <h4>إعلان مميز بـ Pi<span class="soon">قريباً</span></h4>
-        <p>إعلانك يظهر في الأول قدام الناس كامل — الخدمة تجي مع ربط Pi، والدفع يكون بـ Pi من داخل التطبيق.</p>
+        <h4><span data-i18n="boostTitle">إعلان مميز بـ Pi — Boost</span><span class="soon" data-i18n="soon">قريباً</span></h4>
+        <p data-i18n="boostSub">إعلانك يظهر في الأول قدام الناس كامل — الخدمة تجي مع ربط Pi، والدفع يكون بـ Pi من داخل التطبيق.</p>
       </div>
     </div>
 
-    <div class="section-head"><h3>آخر الإعلانات</h3><span id="results-note"></span></div>
+    <div class="section-head"><h3 data-i18n="latest">آخر الإعلانات</h3><span id="results-note"></span></div>
     <div id="listings"></div><button type="button" class="btn btn-primary load-more" id="load-more" hidden>عرض المزيد من الإعلانات</button>
   </main>
 
@@ -415,6 +449,14 @@
           <input id="f-price" type="number" inputmode="numeric" min="0" step="any" placeholder="مثال: 45000">
           <button type="button" class="chip-toggle" id="f-negotiable" aria-pressed="false">قابل للتفاوض</button>
         </label>
+        <label><span data-i18n="pricePi">السعر بـ Pi (اختياري)</span>
+          <input id="f-price-pi" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 12.5">
+          <span class="hint" data-i18n="pricePiHint">يظهر في بطاقة المنتج بجانب سعر الدينار.</span>
+        </label>
+        <label><span data-i18n="stock">المخزون (الكمية المتوفرة)</span>
+          <input id="f-stock" type="number" inputmode="numeric" min="0" step="1" value="1">
+          <span class="hint" data-i18n="stockHint">0 = نفدت الكمية.</span>
+        </label>
         <label>رقم الهاتف / واتساب
           <input id="f-phone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="05 50 00 00 00">
           <span class="hint">يظهر في إعلانك باش الناس تتواصل معاك.</span>
@@ -437,7 +479,17 @@
   </main>
 
   <main id="view-mine" class="view">
-    <div class="section-head"><h3>إعلاناتي</h3><span id="mine-note"></span></div>
+    <section class="account-card" aria-label="حسابي">
+      <h3 data-i18n="account">حسابي</h3>
+      <p data-i18n="accountSub">إعلاناتك ومفضلتك وتقييمك في مكان واحد. الدخول بـ Pi يجي مع ربط Pi — حسابك الحالي محفوظ على هذا الجهاز.</p>
+      <div class="account-stats">
+        <div class="stat"><b id="stat-mine">0</b><span data-i18n="myListings">إعلاناتي</span></div>
+        <div class="stat"><b id="stat-favs">0</b><span data-i18n="favorites">المفضلة</span></div>
+        <div class="stat"><b id="stat-rating">—</b><span data-i18n="myRating">تقييمي للدليل</span></div>
+      </div>
+      <button type="button" class="btn btn-boost" id="account-boost">🚀 <span data-i18n="boostCta">Boost إعلانك — قريباً بـ Pi</span></button>
+    </section>
+    <div class="section-head"><h3 data-i18n="myListings">إعلاناتي</h3><span id="mine-note"></span></div>
     <div class="segmented" role="tablist" aria-label="إعلاناتي والمفضلة">
       <button type="button" id="tab-mine" class="active">إعلاناتي</button>
       <button type="button" id="tab-favs">المفضلة ♥</button>
@@ -502,11 +554,11 @@
 
 <nav class="bottom" aria-label="التنقل الرئيسي">
   <div class="row">
-    <button type="button" data-nav="home" class="active"><svg><use href="#i-home"/></svg>الرئيسية</button>
-    <button type="button" data-nav="search"><svg><use href="#i-search"/></svg>بحث</button>
-    <button type="button" data-nav="post" class="post"><span class="plus"><svg><use href="#i-plus"/></svg></span>نشر</button>
-    <button type="button" data-nav="stores"><svg><use href="#i-basket"/></svg>متاجر Pi</button>
-    <button type="button" data-nav="mine"><svg><use href="#i-list"/></svg>إعلاناتي</button>
+    <button type="button" data-nav="home" class="active"><svg><use href="#i-home"/></svg><span data-i18n="home">الرئيسية</span></button>
+    <button type="button" data-nav="search"><svg><use href="#i-search"/></svg><span data-i18n="search">بحث</span></button>
+    <button type="button" data-nav="post" class="post"><span class="plus"><svg><use href="#i-plus"/></svg></span><span data-i18n="post">نشر</span></button>
+    <button type="button" data-nav="stores"><svg><use href="#i-basket"/></svg><span data-i18n="piStores">متاجر Pi</span></button>
+    <button type="button" data-nav="mine"><svg><use href="#i-list"/></svg><span data-i18n="account">حسابي</span></button>
   </div>
 </nav>
 
@@ -533,6 +585,9 @@
   var listings = [];               /* loaded from /api/listings; session fallback if DB not configured */
   var favorites = {};              /* listing id -> true, persisted via API + localStorage */
   try { favorites = JSON.parse(localStorage.getItem('soukdz_favs')||'{}'); } catch(e){ favorites={}; }
+  var favPrices = {}; /* listing id -> price when favorited (local price-drop note) */
+  try { favPrices = JSON.parse(localStorage.getItem('soukdz_fav_prices')||'{}'); } catch(e){ favPrices={}; }
+  function saveFavPrices(){ try{ localStorage.setItem('soukdz_fav_prices', JSON.stringify(favPrices)); }catch(e){} }
   var deviceToken = localStorage.getItem('soukdz_device');
   if (!deviceToken){ deviceToken = 'dev-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('soukdz_device', deviceToken); }
   var apiLive = false;
@@ -550,7 +605,7 @@
       listingsOffset = off + page.length;
       listingsHasMore = !!d.hasMore;
       return api('/api/favorites').then(function(f){ (f.favorites||[]).forEach(function(id){ favorites[id]=true; }); }).catch(function(){});
-    }).then(function(){ renderListings(); renderMine(); }).catch(function(){ if(!append) apiLive=false; });
+    }).then(function(){ renderListings(); renderMine(); checkPriceDrops(); openFromHash(); }).catch(function(){ if(!append) apiLive=false; });
   }
   var reported = {};
   var mineTab = "mine";
@@ -580,6 +635,28 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ $("toast").classList.remove("on"); }, 2600);
   }
+
+  /* Basic UI i18n AR/FR/EN (original strings); listing/store content stays as authored. */
+  var I18N = {
+    ar:{tagline:"سوق الثقة — بيع واشري في الجزائر، من ولايتك لولايتك",piSoon:"Pi قريباً",heroTitle:"واش راك تحوس؟<br>تلقاه في <em>السوق</em>",heroSub:"سيارات، هواتف، عقارات، ملابس وأثاث — إعلانات من 58 ولاية، والتواصل مباشرة مع البائع بالهاتف ولا واتساب.",search:"ابحث",categories:"التصنيفات",tapFilter:"اضغط باش تصفّي",boostTitle:"إعلان مميز بـ Pi — Boost",soon:"قريباً",boostSub:"إعلانك يظهر في الأول قدام الناس كامل — الخدمة تجي مع ربط Pi، والدفع يكون بـ Pi من داخل التطبيق.",latest:"آخر الإعلانات",pricePi:"السعر بـ Pi (اختياري)",pricePiHint:"يظهر في بطاقة المنتج بجانب سعر الدينار.",stock:"المخزون (الكمية المتوفرة)",stockHint:"0 = نفدت الكمية.",account:"حسابي",accountSub:"إعلاناتك ومفضلتك وتقييمك في مكان واحد. الدخول بـ Pi يجي مع ربط Pi — حسابك الحالي محفوظ على هذا الجهاز.",myListings:"إعلاناتي",favorites:"المفضلة",myRating:"تقييمي للدليل",boostCta:"Boost إعلانك — قريباً بـ Pi",home:"الرئيسية",post:"نشر",piStores:"متاجر Pi",inStock:"متوفر",lastOne:"آخر قطعة",outStock:"نفدت الكمية",details:"عرض التفاصيل والرقم",boostSoon:"Boost قريباً مع ربط Pi — لم يُخصم شيء",searchPh:"ابحث: هاتف، سيارة، شقة…",leftOnly:"بقي",only:"فقط",verifiedSeller:"✓ بائع موثّق بـ Pi",unverifiedSeller:"بائع غير موثّق بعد",noRatingYet:"☆ لا تقييم بعد",similar:"منتجات مشابهة",shareListing:"شارك الإعلان",copyLink:"انسخ الرابط",linkCopied:"نُسخ رابط الإعلان",priceDrop:"انخفض السعر",was:"كان",now:"صار",suggestions:"اقتراحات فورية"},
+    fr:{tagline:"Le marché de confiance — achetez et vendez en Algérie",piSoon:"Pi bientôt",heroTitle:"Que cherchez-vous ?<br>Au <em>marché</em>",heroSub:"Voitures, téléphones, immobilier, vêtements et meubles — annonces des 58 wilayas, contact direct avec le vendeur.",search:"Chercher",categories:"Catégories",tapFilter:"Touchez pour filtrer",boostTitle:"Annonce Boost en Pi",soon:"Bientôt",boostSub:"Votre annonce en premier — avec la connexion Pi, paiement en Pi dans l’app.",latest:"Dernières annonces",pricePi:"Prix en Pi (optionnel)",pricePiHint:"Affiché sur la carte produit à côté du prix en dinars.",stock:"Stock (quantité disponible)",stockHint:"0 = rupture de stock.",account:"Mon compte",accountSub:"Vos annonces, favoris et note au même endroit. Connexion Pi bientôt — compte actuel sur cet appareil.",myListings:"Mes annonces",favorites:"Favoris",myRating:"Ma note du guide",boostCta:"Boostez votre annonce — bientôt en Pi",home:"Accueil",post:"Publier",piStores:"Magasins Pi",inStock:"En stock",lastOne:"Dernier article",outStock:"Rupture de stock",details:"Voir détails et numéro",boostSoon:"Boost bientôt avec Pi — aucun débit",searchPh:"Chercher : téléphone, voiture, appartement…",leftOnly:"Plus que",only:"seulement",verifiedSeller:"✓ Vendeur vérifié Pi",unverifiedSeller:"Vendeur non vérifié",noRatingYet:"☆ Pas encore de note",similar:"Produits similaires",shareListing:"Partager",copyLink:"Copier le lien",linkCopied:"Lien copié",priceDrop:"Prix baissé",was:"était",now:"maintenant",suggestions:"Suggestions"},
+    en:{tagline:"The trust market — buy and sell across Algeria",piSoon:"Pi soon",heroTitle:"What are you looking for?<br>Find it in the <em>market</em>",heroSub:"Cars, phones, property, clothes and furniture — listings from 58 wilayas, contact the seller directly.",search:"Search",categories:"Categories",tapFilter:"Tap to filter",boostTitle:"Boosted listing with Pi",soon:"Soon",boostSub:"Your listing first for everyone — coming with Pi login, paid in Pi inside the app.",latest:"Latest listings",pricePi:"Price in Pi (optional)",pricePiHint:"Shown on the product card next to the dinar price.",stock:"Stock (quantity available)",stockHint:"0 = out of stock.",account:"My account",accountSub:"Your listings, favorites and rating in one place. Pi login coming — current account saved on this device.",myListings:"My listings",favorites:"Favorites",myRating:"My directory rating",boostCta:"Boost your listing — soon with Pi",home:"Home",post:"Post",piStores:"Pi stores",inStock:"In stock",lastOne:"Last one",outStock:"Out of stock",details:"View details & number",boostSoon:"Boost coming with Pi — nothing charged",searchPh:"Search: phone, car, flat…",leftOnly:"Only",only:"left",verifiedSeller:"✓ Pi-verified seller",unverifiedSeller:"Seller not verified yet",noRatingYet:"☆ No rating yet",similar:"Similar products",shareListing:"Share listing",copyLink:"Copy link",linkCopied:"Listing link copied",priceDrop:"Price dropped",was:"was",now:"now",suggestions:"Instant suggestions"}
+  };
+  var lang = localStorage.getItem('soukdz_lang') || 'ar';
+  if (!I18N[lang]) lang = 'ar';
+  function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.ar[k] || k; }
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){ el.innerHTML = t(el.dataset.i18nHtml); });
+    $("search-input").placeholder = t('searchPh');
+    $("lang-select").value = lang;
+    try{ localStorage.setItem('soukdz_lang', lang); }catch(e){}
+  }
+  $("lang-select").addEventListener('change', function(){
+    lang = this.value; applyLang(); renderListings(); renderMine();
+  });
 
   var catsEl = $("cats");
   CATEGORIES.forEach(function(c){
@@ -850,21 +927,65 @@
   });
   $("f-category").value = "other"; /* default category: أخرى */
 
+  function normAr(x){ return String(x||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/ة/g,'ه').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').trim(); }
+  function stockBadgeHtml(l){
+    var stock = (l.stock == null ? 1 : Number(l.stock));
+    if (stock <= 0) return '<span class="stock-badge out">'+esc(t('outStock'))+'</span>';
+    if (stock === 1) return '<span class="stock-badge low">🔥 '+esc(t('lastOne'))+' — '+esc(t('leftOnly'))+' 1 '+esc(t('only'))+'</span>';
+    if (stock <= 5) return '<span class="stock-badge low">🔥 '+esc(t('leftOnly'))+' '+stock+' '+esc(t('only'))+'</span>';
+    return '<span class="stock-badge">'+esc(t('inStock'))+' ×'+stock+'</span>';
+  }
+  function sellerHtml(l){
+    var verified = !!(l.seller || l.sellerVerified);
+    var badge = verified
+      ? '<span class="seller-badge">'+esc(t('verifiedSeller'))+(l.seller ? ' · @'+esc(l.seller) : '')+'</span>'
+      : '<span class="seller-badge unverified">'+esc(t('unverifiedSeller'))+'</span>';
+    var stars = (l.sellerRating != null && Number(l.sellerRatingCount) > 0)
+      ? '<span class="seller-stars">★ '+Number(l.sellerRating).toFixed(1)+' ('+Number(l.sellerRatingCount)+')</span>'
+      : '<span class="seller-stars none">'+esc(t('noRatingYet'))+'</span>';
+    return '<div class="seller-line">'+badge+stars+'</div>';
+  }
+  function priceDropHtml(l){
+    var was = Number(favPrices[l.id]);
+    if (!favorites[l.id] || !(was > Number(l.price))) return '';
+    return '<div class="price-drop">📉 '+esc(t('priceDrop'))+': '+esc(t('was'))+' <span dir="ltr">'+fmtPrice(was)+'</span> دج ← '+esc(t('now'))+' <span dir="ltr">'+fmtPrice(l.price)+'</span> دج</div>';
+  }
+  var priceDropToasted = {};
+  function checkPriceDrops(){
+    listings.forEach(function(l){
+      if (favorites[l.id] && favPrices[l.id] == null){ favPrices[l.id] = Number(l.price); saveFavPrices(); }
+      var was = Number(favPrices[l.id]);
+      if (favorites[l.id] && was > Number(l.price) && !priceDropToasted[l.id]){
+        priceDropToasted[l.id] = true;
+        toast('📉 '+t('priceDrop')+': '+l.title+' — '+fmtPrice(was)+' ← '+fmtPrice(l.price)+' دج');
+      }
+    });
+  }
+  function listingUrl(l){ return location.origin + location.pathname + '#listing=' + encodeURIComponent(l.id); }
+  function openFromHash(){
+    var m = /#listing=([^&]+)/.exec(location.hash || '');
+    if (m) openDetail(decodeURIComponent(m[1]));
+  }
   function cardHtml(l){
     var c = catById(l.category);
     var photo = (l.photos && l.photos.length)
       ? '<img src="'+l.photos[0]+'" alt="'+esc(l.title)+'">'
       : '<svg><use href="#'+c.icon+'"/></svg>';
     var price = '<span dir="ltr">' + fmtPrice(l.price) + '</span> <small>دج' + (l.negotiable ? " · قابل للتفاوض" : "") + '</small>';
+    var stockBadge = stockBadgeHtml(l);
+    var boostBadge = l.featured ? '<span class="boost-badge">🚀 Boost</span>' : '';
+    var piPrice = l.pricePi ? '<div class="price-pi" dir="ltr">π ' + esc(l.pricePi) + ' Pi</div>' : '';
     return '<article class="card">'
+      + '<div class="badges">'+boostBadge+stockBadge+'</div>'
       + '<button type="button" class="fav-btn'+(favorites[l.id] ? ' on' : '')+'" data-fav="'+l.id+'" aria-label="أضف إلى المفضلة" aria-pressed="'+(!!favorites[l.id])+'"><svg><use href="#i-heart"/></svg></button>'
       + '<button type="button" class="photo" data-open="'+l.id+'" aria-label="افتح الإعلان">'+photo+'</button>'
       + '<div class="body">'
-      +   '<div class="price">'+price+'</div>'
+      +   '<div class="price">'+price+'</div>' + piPrice
       +   '<button type="button" class="title" data-open="'+l.id+'">'+esc(l.title)+'</button>'
       +   '<div class="meta"><span class="cond-badge'+(l.condition === "مستعمل" ? ' used' : '')+'">'+esc(l.condition)+'</span><span>'+esc(c.name)+'</span><span class="dot"></span><span>'+esc(l.wilaya)+'</span></div>'
+      +   sellerHtml(l) + priceDropHtml(l)
       +   '<div class="meta">📞 '+(l.phoneMasked ? esc(l.phoneMasked) : 'الرقم يظهر في التفاصيل')+'</div>'
-      +   '<div class="actions"><button type="button" class="btn btn-call" data-open="'+l.id+'">عرض التفاصيل والرقم</button></div>'
+      +   '<div class="actions"><button type="button" class="btn btn-call" data-open="'+l.id+'">'+esc(t('details'))+'</button>' + (l.mine && !l.featured ? '<button type="button" class="btn btn-boost" data-boost="'+l.id+'">🚀 Boost</button>' : '') + '</div>'
       +   (l.mine ? '<button type="button" class="btn-del" data-del="'+l.id+'">حذف الإعلان</button>' : '')
       + '</div></article>';
   }
@@ -875,7 +996,10 @@
   }
   function toggleFav(id){
     var adding = !favorites[id];
-    if (adding) favorites[id] = true; else delete favorites[id];
+    var target = listings.filter(function(x){ return String(x.id) === String(id); })[0];
+    if (adding){ favorites[id] = true; if (target) favPrices[id] = Number(target.price); }
+    else { delete favorites[id]; delete favPrices[id]; }
+    saveFavPrices();
     try{ localStorage.setItem('soukdz_favs', JSON.stringify(favorites)); }catch(e){}
     toast(adding ? "أُضيف إلى المفضلة ♥" : "حُذف من المفضلة");
     if (apiLive) api('/api/favorites', {method: adding?'POST':'DELETE', body: JSON.stringify({listingId:id})}).catch(function(){});
@@ -888,6 +1012,9 @@
     container.querySelectorAll("[data-open]").forEach(function(el){
       el.addEventListener("click", function(){ openDetail(el.dataset.open); });
     });
+    container.querySelectorAll("[data-boost]").forEach(function(el){
+      el.addEventListener("click", function(){ toast(t('boostSoon')); });
+    });
     container.querySelectorAll("[data-goto-post]").forEach(function(el){
       el.addEventListener("click", function(){ showView("post"); });
     });
@@ -899,7 +1026,7 @@
           var title = target ? target.title : "";
           var done = function(){
             listings = listings.filter(function(l){ return String(l.id) !== delId; });
-            delete favorites[delId];
+            delete favorites[delId]; delete favPrices[delId]; saveFavPrices();
             mineTab = "mine"; showView("mine"); renderListings(); renderMine();
             var tab = $("tab-mine"); tab.classList.add("flash");
             setTimeout(function(){ tab.classList.remove("flash"); }, 1800);
@@ -918,7 +1045,7 @@
   }
 
   function filtered(){
-    var q = $("search-input").value.trim().toLowerCase();
+    var q = normAr($("search-input").value);
     var w = $("filter-wilaya").value;
     var sort = $("filter-sort").value;
     var min = parseFloat($("filter-min").value), max = parseFloat($("filter-max").value);
@@ -927,7 +1054,7 @@
       if (w !== "all" && l.wilaya !== w) return false;
       if (!isNaN(min) && l.price < min) return false;
       if (!isNaN(max) && l.price > max) return false;
-      if (q && (l.title + " " + l.desc + " " + catById(l.category).name + " " + l.wilaya).toLowerCase().indexOf(q) === -1) return false;
+      if (q && normAr(l.title + " " + l.desc + " " + catById(l.category).name + " " + l.wilaya).indexOf(q) === -1) return false;
       return true;
     });
     if (sort === "cheap") out.sort(function(a,b){ return a.price - b.price; });
@@ -957,6 +1084,10 @@
     $("tab-mine").classList.toggle("active", mineTab === "mine");
     $("tab-favs").classList.toggle("active", mineTab === "favs");
     var favCount = listings.filter(function(l){ return favorites[l.id]; }).length;
+    $("stat-mine").textContent = listings.filter(function(l){ return l.mine; }).length;
+    $("stat-favs").textContent = favCount;
+    var myStars = parseInt(localStorage.getItem('soukdz_dir_rating')||'0',10)||0;
+    $("stat-rating").textContent = myStars ? myStars + " ★" : "—";
     $("tab-favs").textContent = "المفضلة ♥" + (favCount ? " (" + favCount + ")" : "");
     var items = (mineTab === "favs")
       ? listings.filter(function(l){ return favorites[l.id]; })
@@ -984,6 +1115,19 @@
     }
     renderDetail(id);
   }
+  function similarHtml(l){
+    var sims = listings.filter(function(x){ return String(x.id) !== String(l.id) && x.category === l.category; });
+    sims.sort(function(a,b){
+      var aw = (a.wilaya === l.wilaya ? 0 : 1), bw = (b.wilaya === l.wilaya ? 0 : 1);
+      if (aw !== bw) return aw - bw;
+      return Math.abs(a.price - l.price) - Math.abs(b.price - l.price);
+    });
+    sims = sims.slice(0,4);
+    if (!sims.length) return '<div class="similar"><h5>'+esc(t('similar'))+'</h5><p class="meta">لا منتجات مشابهة بعد في هذا التصنيف.</p></div>';
+    return '<div class="similar"><h5>'+esc(t('similar'))+'</h5><div class="similar-grid">'
+      + sims.map(function(x){ return '<button type="button" class="similar-card" data-similar="'+x.id+'"><b>'+esc(x.title)+'</b><span dir="ltr">'+fmtPrice(x.price)+'</span> دج · '+esc(x.wilaya)+stockBadgeHtml(x)+'</button>'; }).join('')
+      + '</div></div>';
+  }
   function renderDetail(id){
     var l = null;
     listings.forEach(function(x){ if (String(x.id) === String(id)) l = x; });
@@ -1002,6 +1146,9 @@
       + thumbs
       + '<div class="body">'
       +   '<div class="price"><span dir="ltr">' + fmtPrice(l.price) + '</span> دج' + (l.negotiable ? ' <small style="font-size:15px;color:var(--muted);font-family:Tajawal">· قابل للتفاوض</small>' : '') + '</div>'
+      +   (l.pricePi ? '<div class="price-pi" dir="ltr">π ' + esc(l.pricePi) + ' Pi</div>' : '')
+      +   '<div class="meta">' + (l.featured ? '<span class="boost-badge">🚀 Boost</span>' : '') + stockBadgeHtml(l) + '</div>'
+      +   sellerHtml(l) + priceDropHtml(l)
       +   '<h4>' + esc(l.title) + '</h4>'
       +   '<div class="meta"><span class="cond-badge'+(l.condition === "مستعمل" ? ' used' : '')+'">'+esc(l.condition)+'</span><span>' + esc(c.name) + '</span><span>·</span><span>' + esc(l.wilaya) + '</span></div>'
       +   (l.desc ? '<p class="desc">' + esc(l.desc) + '</p>' : '<div style="height:18px"></div>')
@@ -1012,7 +1159,8 @@
               + '</div><p class="meta" style="margin-top:8px">📞 <span dir="ltr">'+esc(l.phone)+'</span></p>'
             : '<p class="meta">تعذّر عرض رقم البائع الآن — حاول فتح الإعلان مرة أخرى.</p>')
       +   '<div class="sub-actions">'
-      +     '<button type="button" class="btn btn-share" id="sheet-share"><svg><use href="#i-share"/></svg>شارك الإعلان</button>'
+      +     '<button type="button" class="btn btn-share" id="sheet-share"><svg><use href="#i-share"/></svg>'+esc(t('shareListing'))+'</button>'
+      +     '<button type="button" class="btn btn-share" id="sheet-copy-link">🔗 '+esc(t('copyLink'))+'</button>'
       +   '</div>'
       +   (l.mine
             ? '<p class="meta" style="margin-top:12px">هذا إعلانك — لا يمكنك التبليغ عنه.</p>'
@@ -1024,10 +1172,7 @@
               + '<option value="duplicate">إعلان مكرر</option>'
               + '<option value="other">سبب آخر</option></select>'
               + '<button type="button" class="btn btn-report'+(reported[l.id] ? ' done' : '')+'" id="sheet-report"><svg><use href="#i-flag"/></svg>'+(reported[l.id] ? 'تم التبليغ' : 'بلّغ على الإعلان')+'</button></div>')
-      +   '<div class="sub-actions">'
-      +     '<button type="button" class="btn btn-share" id="sheet-share"><svg><use href="#i-share"/></svg>شارك الإعلان</button>'
-      +     '<button type="button" class="btn btn-report'+(reported[l.id] ? ' done' : '')+'" id="sheet-report"><svg><use href="#i-flag"/></svg>'+(reported[l.id] ? 'تم التبليغ' : 'بلّغ على الإعلان')+'</button>'
-      +   '</div>'
+      +   similarHtml(l)
       +   '<div class="safety"><b>نصائح الأمان:</b> قابل البائع في مكان عام، شوف السلعة بعينيك قبل ما تخلص، وما تبعثش دراهم قبل ما تشوف السلعة. SoukDZ International ما يطلبش منك تخلص برا التطبيق.</div>'
       + '</div>';
     $("sheet-back").classList.add("on");
@@ -1042,16 +1187,21 @@
       toggleFav(l.id);
       this.classList.toggle("on", !!favorites[l.id]);
     });
+    $("sheet").querySelectorAll("[data-similar]").forEach(function(btn){
+      btn.addEventListener("click", function(){ openDetail(btn.dataset.similar); $("sheet").scrollTop = 0; });
+    });
     $("sheet-share").addEventListener("click", function(){
+      var url = listingUrl(l);
       var text = l.title + " — " + fmtPrice(l.price) + " دج — " + l.wilaya + " (SoukDZ International · سوق الثقة)";
       if (navigator.share){
-        navigator.share({title: l.title, text: text}).catch(function(){});
+        navigator.share({title: l.title, text: text, url: url}).catch(function(){});
       } else if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(
-          function(){ toast("نُسخ نص الإعلان — الصقه حيث تريد"); },
-          function(){ toast(text); });
-      } else toast(text);
+        navigator.clipboard.writeText(text + "\n" + url).then(
+          function(){ toast(t('linkCopied')); },
+          function(){ toast(url); });
+      } else toast(url);
     });
+    $("sheet-copy-link").addEventListener("click", function(){ copyText(listingUrl(l), t('linkCopied')); });
     var reportBtn = $("sheet-report");
     if (reportBtn) reportBtn.addEventListener("click", function(){
       if (reported[l.id] || l.mine) return;
@@ -1112,16 +1262,36 @@
   $("filter-min").addEventListener("input", renderListings);
   $("filter-max").addEventListener("input", renderListings);
 
-  /* search suggestions from category names */
+  /* instant search suggestions: matching listing titles + categories (Arabic-normalized) */
   function renderSuggest(){
-    var q = $("search-input").value.trim();
-    var matches = CATEGORIES.filter(function(c){ return !q || c.name.indexOf(q) !== -1; });
+    var raw = $("search-input").value.trim();
+    var q = normAr(raw);
     var box = $("suggest");
-    if (!matches.length){ box.classList.remove("on"); box.innerHTML = ""; return; }
-    box.innerHTML = '<p>تصنيفات تقدر تحوس فيها</p><div class="chips">'
-      + matches.map(function(c){ return '<button type="button" data-suggest="'+c.id+'">'+esc(c.name)+'</button>'; }).join("")
-      + '</div>';
+    var titles = [];
+    if (q){
+      listings.forEach(function(l){
+        if (normAr(l.title).indexOf(q) !== -1 && titles.indexOf(l.title) === -1) titles.push(l.title);
+      });
+      titles = titles.slice(0,6);
+    }
+    var matches = CATEGORIES.filter(function(c){ return !q || normAr(c.name).indexOf(q) !== -1; });
+    if (!titles.length && !matches.length){ box.classList.remove("on"); box.innerHTML = ""; return; }
+    box.innerHTML = '<p>'+esc(t('suggestions'))+'</p>'
+      + (titles.length ? '<div class="suggest-list">' + titles.map(function(title){
+          return '<button type="button" class="suggest-item" data-suggest-title="'+esc(title)+'">🔎 '+esc(title)+'</button>';
+        }).join("") + '</div>' : '')
+      + (matches.length ? '<div class="chips">'
+        + matches.map(function(c){ return '<button type="button" data-suggest="'+c.id+'">'+esc(c.name)+'</button>'; }).join("")
+        + '</div>' : '');
     box.classList.add("on");
+    box.querySelectorAll("[data-suggest-title]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        $("search-input").value = btn.dataset.suggestTitle;
+        box.classList.remove("on");
+        renderListings();
+        $("listings").scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
     box.querySelectorAll("[data-suggest]").forEach(function(btn){
       btn.addEventListener("click", function(){
         activeCategory = btn.dataset.suggest;
@@ -1216,6 +1386,8 @@
       wilaya: $("f-wilaya").value,
       condition: $("f-condition").value,
       price: price,
+      pricePi: parseFloat($("f-price-pi").value) > 0 ? parseFloat($("f-price-pi").value) : null,
+      stock: Math.max(0, parseInt($("f-stock").value,10) || 0),
       negotiable: negBtn.getAttribute("aria-pressed") === "true",
       phone: phone,
       desc: $("f-desc").value.trim(),
@@ -1224,9 +1396,9 @@
     };
     listings.push(newListing);
     if (apiLive) api('/api/listings', {method:'POST', body: JSON.stringify(newListing)})
-      .then(function(d){ if(d.listing){ newListing.id = d.listing.id; newListing.mine = true; renderListings(); renderMine(); } toast("نُشر إعلانك وحُفظ في قاعدة البيانات — بالتوفيق!"); })
+      .then(function(d){ if(d.listing){ newListing.id = d.listing.id; newListing.mine = true; newListing.pricePi = d.listing.pricePi; newListing.stock = d.listing.stock; newListing.featured = d.listing.featured; renderListings(); renderMine(); } toast("نُشر إعلانك وحُفظ في قاعدة البيانات — بالتوفيق!"); })
       .catch(function(){ toast("تعذّر حفظ الإعلان في الخادم — تحقق من الاتصال وحاول مرة أخرى"); });
-    $("f-title").value = ""; $("f-price").value = ""; $("f-desc").value = "";
+    $("f-title").value = ""; $("f-price").value = ""; $("f-price-pi").value = ""; $("f-stock").value = "1"; $("f-desc").value = "";
     negBtn.setAttribute("aria-pressed","false");
     resetPhotoDrop();
     activeCategory = "all"; renderCats();
@@ -1237,6 +1409,8 @@
     if (!apiLive) toast("نُشر إعلانك — بالتوفيق!");
   });
 
+  $("account-boost").addEventListener("click", function(){ toast(t('boostSoon')); });
+  applyLang();
   renderCats();
   renderListings();
   renderMine();
