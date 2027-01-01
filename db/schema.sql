@@ -134,7 +134,7 @@ where not exists (select 1 from stores st where st.name = v.name);
 
 -- Stores-only expansion checked 2027-01-01 (no games/social):
 insert into stores (name, description, category, country_code, country_name, city, url, source_url, verified, status) values
- ('Daabia Mall','سوق إلكتروني متعدد البائعين للسلع والخدمات بـ Pi — تطبيق Mainnet في نظام Pi البيئي، مقره غانا.','تسوق','GLOBAL','عالمي',null,'https://www.daabiamall.com/','https://www.daabiamall.com/',true,'approved'),
+ ('Daabia Mall','سوق إلكتروني متعدد البائعين للسلع والخدمات بـ Pi — تطبيق Mainnet في نظام Pi البيئي، مقره غانا.','تسوق','GLOBAL','عالمي',null,'https://daabiamall.com/','https://daabiamall.com/',true,'approved'),
  ('Watugot','سوق محلي بين الأفراد لبيع وشراء السلع والخدمات القريبة بـ Pi.','تسوق','GLOBAL','عالمي',null,'https://watugot.org/','https://watugot.org/',true,'approved'),
  ('Starmax','شبكة متاجر مشاركة تقبل Pi مع مكافآت ولاء — وصيف هاكاثون Pi 2025.','دليل متاجر','GLOBAL','عالمي',null,'https://starmax6101.pinet.com/','https://starmax6101.pinet.com/',true,'approved')
 on conflict (url) do nothing;
@@ -219,3 +219,12 @@ update stores set lat=45.9432,lng=24.9668,geo_level='دولة: رومانيا' w
 update stores set lat=12.8797,lng=121.7740,geo_level='دولة: الفلبين' where name='KaPioneeR';
 update stores set lat=20.5937,lng=78.9629,geo_level='دولة: الهند' where name='BSMonPi';
 update stores set lat=-0.7893,lng=113.9213,geo_level='دولة: إندونيسيا' where name='Indo Digitalpi Indonesia';
+
+-- Review fixes 2027-01-01 (idempotent, safe to re-run on existing DB):
+update stores set url='https://daabiamall.com/', source_url='https://daabiamall.com/' where name='Daabia Mall';
+update stores set url=null, source_url=null where name='PiChain Mall' and status='unverified';
+update stores set country_code='GH', country_name='غانا' where name='Daabia Mall';
+update stores set country_code='RO', country_name='رومانيا' where name='Topup Pi';
+update stores set country_code='PH', country_name='الفلبين' where name='KaPioneeR';
+update stores set country_code='IN', country_name='الهند' where name='BSMonPi';
+update stores set country_code='ID', country_name='إندونيسيا' where name='Indo Digitalpi Indonesia';
