@@ -42,11 +42,27 @@ function validateListing(b) {
   if (oldPrice != null && !(oldPrice > price)) errs.push('oldPrice');
   let stock = (b && b.stock != null) ? parseInt(b.stock, 10) : 1;
   if (!Number.isInteger(stock) || stock < 0 || stock > 100000) errs.push('stock');
+  // Piket-inspired original: digital flag, delivery zones/fees, seller pledge.
+  const isDigital = !!(b && (b.isDigital === true || b.digital === true));
+  let deliveryZones = [];
+  const rawZones = b && b.deliveryZones;
+  const zoneList = Array.isArray(rawZones) ? rawZones : (typeof rawZones === 'string' ? rawZones.split(/[,،;]/) : []);
+  for (const z of zoneList) {
+    const zone = String(z || '').trim().slice(0, 60);
+    if (zone.length >= 2 && !deliveryZones.includes(zone)) deliveryZones.push(zone);
+    if (deliveryZones.length >= 10) break;
+  }
+  if (!isDigital && rawZones != null && rawZones !== '' && !deliveryZones.length) errs.push('deliveryZones');
+  let deliveryFee = (b && b.deliveryFee != null && b.deliveryFee !== '') ? Number(b.deliveryFee) : null;
+  if (deliveryFee != null && !(deliveryFee >= 0)) errs.push('deliveryFee');
+  if (isDigital) { deliveryZones = []; deliveryFee = null; }
+  const sellerPledge = !!(b && b.sellerPledge === true);
+  if (!sellerPledge) errs.push('sellerPledge');
   const photos = Array.isArray(b && b.photos) ? b.photos.slice(0,5) : [];
   for (const p of photos) {
     if (typeof p !== 'string' || !p.startsWith('data:image/') || p.length > 480000) { errs.push('photo_too_large'); break; }
   }
-  return { errs, photos, price, pricePi, oldPrice, stock };
+  return { errs, photos, price, pricePi, oldPrice, stock, isDigital, deliveryZones, deliveryFee, sellerPledge };
 }
 // Phone is private in list responses: masked there, full only in detail (publicListingDetail).
 function maskPhone(phone){
@@ -64,6 +80,8 @@ function publicListing(r, opts){
     mine: !!r.mine, photos:r.photos||[], stock:(r.stock_quantity==null?1:Number(r.stock_quantity)),
     featured: !!(r.featured_until && new Date(r.featured_until) > new Date()), featuredUntil:r.featured_until||null,
     seller:r.pi_username||null, sellerVerified:!!r.pi_username, sellerRating:null, sellerRatingCount:0,
+    isDigital:!!r.is_digital, deliveryZones:Array.isArray(r.delivery_zones)?r.delivery_zones:[],
+    deliveryFee:(r.delivery_fee_dzd==null?null:Number(r.delivery_fee_dzd)), sellerPledge:!!r.seller_pledge,
     // Opaque stable shop key: groups a seller's listings without exposing seller_id.
     sellerKey: r.seller_id ? 's-' + hashToken('soukdz-seller:' + r.seller_id).slice(0, 16) : null,
     createdAt:r.created_at, expiresAt:r.expires_at };
