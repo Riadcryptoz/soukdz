@@ -37,13 +37,16 @@ function validateListing(b) {
   if (!(price > 0)) errs.push('price');
   const pricePi = (b && b.pricePi != null && b.pricePi !== '') ? Number(b.pricePi) : null;
   if (pricePi != null && !(pricePi > 0)) errs.push('pricePi');
+  // Offer old price: only a real previous price strictly above current price.
+  const oldPrice = (b && b.oldPrice != null && b.oldPrice !== '') ? Number(b.oldPrice) : null;
+  if (oldPrice != null && !(oldPrice > price)) errs.push('oldPrice');
   let stock = (b && b.stock != null) ? parseInt(b.stock, 10) : 1;
   if (!Number.isInteger(stock) || stock < 0 || stock > 100000) errs.push('stock');
   const photos = Array.isArray(b && b.photos) ? b.photos.slice(0,5) : [];
   for (const p of photos) {
     if (typeof p !== 'string' || !p.startsWith('data:image/') || p.length > 480000) { errs.push('photo_too_large'); break; }
   }
-  return { errs, photos, price, pricePi, stock };
+  return { errs, photos, price, pricePi, oldPrice, stock };
 }
 // Phone is private in list responses: masked there, full only in detail (publicListingDetail).
 function maskPhone(phone){
@@ -54,7 +57,7 @@ function maskPhone(phone){
 function publicListing(r, opts){
   const detail = !!(opts && opts.detail);
   return { id:r.id, title:r.title, desc:r.description, category:r.category,
-    price:Number(r.price_dzd ?? r.price_pi ?? 0), pricePi:r.price_pi?Number(r.price_pi):null,
+    price:Number(r.price_dzd ?? r.price_pi ?? 0), oldPrice:(r.old_price_dzd!=null && Number(r.old_price_dzd)>Number(r.price_dzd))?Number(r.old_price_dzd):null, pricePi:r.price_pi?Number(r.price_pi):null,
     negotiable:!!r.negotiable, condition:r.condition, country:r.country_code,
     wilaya:r.wilaya, city:r.city,
     phone: detail ? r.phone : null, phoneMasked: maskPhone(r.phone),
@@ -91,4 +94,38 @@ function directoryRatingSummary(count, avg){
   if (c <= 0) return { count: 0, average: null };
   return { count: c, average: Math.round(Number(avg) * 10) / 10 };
 }
-module.exports = { getSql, resolveDatabaseUrl, ensureUser, validateListing, publicListing, maskPhone, clampPagination, validateStoreSuggestion, hashToken, validateDirectoryStars, directoryRatingSummary };
+// «أبحث عن…» reverse-demand post: buyer states what they want; budget optional
+// (DZD and/or Pi), phone required for seller contact, masked in list responses.
+const WANTED_CATEGORIES = ['cars','phones','realestate','clothes','furniture','electronics','services','other'];
+function validateWanted(b) {
+  const errs = [];
+  if (!b || typeof b.title !== 'string' || b.title.trim().length < 3 || b.title.trim().length > 120) errs.push('title');
+  if (!b || !WANTED_CATEGORIES.includes(b.category)) errs.push('category');
+  if (!b || !b.wilaya || String(b.wilaya).length > 60) errs.push('wilaya');
+  if (!b || String(b.phone || '').replace(/\D/g, '').length < 9) errs.push('phone');
+  const budgetDzd = (b && b.budgetDzd != null && b.budgetDzd !== '') ? Number(b.budgetDzd) : null;
+  if (budgetDzd != null && !(budgetDzd > 0)) errs.push('budgetDzd');
+  const budgetPi = (b && b.budgetPi != null && b.budgetPi !== '') ? Number(b.budgetPi) : null;
+  if (budgetPi != null && !(budgetPi > 0)) errs.push('budgetPi');
+  return { errs, budgetDzd, budgetPi };
+}
+function publicWanted(r, opts) {
+  const detail = !!(opts && opts.detail);
+  return { id: r.id, title: r.title, desc: r.description, category: r.category,
+    budgetDzd: r.budget_dzd != null ? Number(r.budget_dzd) : null,
+    budgetPi: r.budget_pi != null ? Number(r.budget_pi) : null,
+    country: r.country_code, wilaya: r.wilaya, city: r.city,
+    phone: detail ? r.phone : null, phoneMasked: maskPhone(r.phone),
+    mine: !!r.mine, buyer: r.pi_username || null, buyerVerified: !!r.pi_username,
+    createdAt: r.created_at, expiresAt: r.expires_at };
+}
+// Directory store report: reason required, store identified by name (seed-safe).
+const STORE_REPORT_REASONS = ['not_accepting_pi','scam','closed','wrong_link','other'];
+function validateStoreReport(b) {
+  const errs = [];
+  const storeName = String((b && b.storeName) || '').trim();
+  if (storeName.length < 2 || storeName.length > 80) errs.push('storeName');
+  if (!b || !STORE_REPORT_REASONS.includes(b.reason)) errs.push('reason');
+  return { errs, storeName, reason: b && b.reason };
+}
+module.exports = { getSql, resolveDatabaseUrl, ensureUser, validateListing, publicListing, maskPhone, clampPagination, validateStoreSuggestion, hashToken, validateDirectoryStars, directoryRatingSummary, WANTED_CATEGORIES, validateWanted, publicWanted, STORE_REPORT_REASONS, validateStoreReport };

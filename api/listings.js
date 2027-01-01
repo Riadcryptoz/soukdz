@@ -25,11 +25,11 @@ module.exports = async (req, res) => {
       const user = await ensureUser(sql, req);
       if (!user) return res.status(401).json({ error: 'device_token_required' });
       const b = req.body || {};
-      const { errs, photos, price, pricePi, stock } = validateListing(b);
+      const { errs, photos, price, pricePi, oldPrice, stock } = validateListing(b);
       if (errs.length) return res.status(400).json({ error: 'invalid', fields: errs });
       const rows = await sql`insert into listings
-        (seller_id,title,description,category,price_dzd,price_pi,stock_quantity,negotiable,condition,country_code,wilaya,city,phone,photos)
-        values (${user.id},${b.title.trim()},${String(b.desc||'').slice(0,2000)},${b.category},${price},${pricePi},${stock},
+        (seller_id,title,description,category,price_dzd,old_price_dzd,price_pi,stock_quantity,negotiable,condition,country_code,wilaya,city,phone,photos)
+        values (${user.id},${b.title.trim()},${String(b.desc||'').slice(0,2000)},${b.category},${price},${oldPrice},${pricePi},${stock},
         ${!!b.negotiable},${b.condition||'مستعمل'},${b.country||'DZ'},${b.wilaya},${b.city||null},${b.phone},${photos})
         returning *`;
       return res.status(201).json({ listing: publicListing({ ...rows[0], mine: true }, { detail: true }) });
