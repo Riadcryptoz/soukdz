@@ -33,6 +33,10 @@ create table if not exists listings (
   status text not null default 'active' check (status in ('active','sold','removed','expired')),
   featured_until timestamptz,               -- Boost: set after Pi payment (placeholder until Pi login/payment)
   stock_quantity int not null default 1 check (stock_quantity >= 0),
+  is_digital boolean not null default false, -- digital product: no delivery zones/fee
+  delivery_zones text[] not null default '{}', -- wilayas/areas seller delivers to (max 10, API-enforced)
+  delivery_fee_dzd numeric(14,2) check (delivery_fee_dzd is null or delivery_fee_dzd >= 0),
+  seller_pledge boolean not null default false, -- seller pledged honest description + delivery as agreed (not a platform guarantee)
   created_at timestamptz not null default now(),
   expires_at timestamptz not null default now() + interval '30 days'
 );
@@ -279,3 +283,10 @@ create table if not exists store_reports (
   unique (reporter_id, store_name)
 );
 create index if not exists store_reports_open_idx on store_reports(status, created_at desc);
+
+-- Piket-inspired original (idempotent migration; run on soukdz_testnet before/with deploy):
+alter table listings add column if not exists is_digital boolean not null default false;
+alter table listings add column if not exists delivery_zones text[] not null default '{}';
+alter table listings add column if not exists delivery_fee_dzd numeric(14,2);
+alter table listings add column if not exists seller_pledge boolean not null default false;
+create index if not exists listings_digital_idx on listings(is_digital, status, created_at desc);
