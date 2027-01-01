@@ -1,25 +1,33 @@
-const { getSql, ensureUser, validateListing, publicListing, clampPagination, hashToken } = require('./_lib');
+const { getSql, ensureUser, validateListing, publicListing, clampPagination, hashToken, isValidDeviceToken, escapeLike, checkRateLimit, sendRateLimited } = require('./_lib');
 module.exports = async (req, res) => {
   try {
     const sql = getSql();
     if (!sql) return res.status(503).json({ error: 'database_not_configured' });
     if (req.method === 'GET') {
       const q = String((req.query||{}).q||'').trim().slice(0,80);
+      const like = '%' + escapeLike(q) + '%';
       const type = String((req.query||{}).type||'').trim();
       const digitalOnly = type === 'digital' || String((req.query||{}).digital||'') === '1';
       const physicalOnly = type === 'physical';
       const { limit, offset } = clampPagination(req.query);
-      // Optional identity: mark own listings without creating a user on read.
       const token = req.headers && req.headers['x-device-token'];
       let myId = null;
-      if (token && String(token).length >= 16) {
+      if (isValidDeviceToken(token)) {
         const u = await sql`select id from users where device_token_hash=${hashToken(token)}`;
         if (u.length) myId = u[0].id;
       }
-      const rows = await sql`select l.*, u.pi_username, (l.seller_id = ${myId}) as mine
+      // List payload: first photo only (thumbnail); full set via detail.
+      const rows = await sql`select l.id, l.seller_id, l.title, l.description, l.category,
+          l.price_dzd, l.old_price_dzd, l.price_pi, l.stock_quantity, l.negotiable,
+          l.condition, l.country_code, l.wilaya, l.city, l.phone,
+          coalesce(l.photos[1:1], '{}') as photos,
+          coalesce(cardinality(l.photos), 0) as photo_count,
+          l.status, l.featured_until, l.is_digital, l.delivery_zones,
+          l.delivery_fee_dzd, l.seller_pledge, l.created_at, l.expires_at,
+          u.pi_username, (l.seller_id = ${myId}) as mine
         from listings l join users u on u.id=l.seller_id
         where l.status='active' and l.expires_at>now()
-          and (${q}='' or l.title ilike ${'%'+q+'%'} or l.description ilike ${'%'+q+'%'})
+          and (${q}='' or l.title ilike ${like} escape '\' or l.description ilike ${like} escape '\')
           and (${!digitalOnly} or l.is_digital = true)
           and (${!physicalOnly} or l.is_digital = false)
         order by (l.featured_until is not null and l.featured_until>now()) desc, l.created_at desc limit ${limit + 1} offset ${offset}`;
@@ -30,12 +38,17 @@ module.exports = async (req, res) => {
       const user = await ensureUser(sql, req);
       if (!user) return res.status(401).json({ error: 'device_token_required' });
       const b = req.body || {};
-      const { errs, photos, price, pricePi, oldPrice, stock, isDigital, deliveryZones, deliveryFee, sellerPledge } = validateListing(b);
-      if (errs.length) return res.status(400).json({ error: 'invalid', fields: errs });
+      const v = validateListing(b);
+      if (v.errs.length) return res.status(400).json({ error: 'invalid', fields: v.errs });
+      const active = await sql`select count(*)::int as n from listings
+        where seller_id=${user.id} and status='active' and expires_at>now()`;
+      if (active[0].n >= 30) return res.status(429).json({ error: 'too_many_listings' });
+      const rl = await checkRateLimit(sql, req, user, 'listing_create', 5, 3600);
+      if (!rl.allowed) return sendRateLimited(res, rl);
       const rows = await sql`insert into listings
         (seller_id,title,description,category,price_dzd,old_price_dzd,price_pi,stock_quantity,negotiable,condition,country_code,wilaya,city,phone,photos,is_digital,delivery_zones,delivery_fee_dzd,seller_pledge)
-        values (${user.id},${b.title.trim()},${String(b.desc||'').slice(0,2000)},${b.category},${price},${oldPrice},${pricePi},${stock},
-        ${!!b.negotiable},${b.condition||'مستعمل'},${b.country||'DZ'},${b.wilaya},${b.city||null},${b.phone},${photos},${isDigital},${deliveryZones},${deliveryFee},${sellerPledge})
+        values (${user.id},${v.title},${v.desc},${v.category},${v.price},${v.oldPrice},${v.pricePi},${v.stock},
+        ${!!b.negotiable},${v.condition},${v.country},${v.wilaya},${v.city},${v.phone},${v.photos},${v.isDigital},${v.deliveryZones},${v.deliveryFee},${v.sellerPledge})
         returning *`;
       return res.status(201).json({ listing: publicListing({ ...rows[0], mine: true }, { detail: true }) });
     }

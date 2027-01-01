@@ -1,4 +1,4 @@
-const { getSql, ensureUser, hashToken, validateDirectoryStars, directoryRatingSummary } = require('./_lib');
+const { getSql, ensureUser, hashToken, validateDirectoryStars, directoryRatingSummary, isValidDeviceToken } = require('./_lib');
 
 // Optional rating of the Pi stores directory service itself.
 // Fully voluntary, never gates content, no reward, any 1-5 value accepted.
@@ -9,12 +9,13 @@ async function summary(sql) {
 }
 async function mine(sql, req) {
   const token = req.headers && req.headers['x-device-token'];
-  if (!token || String(token).length < 16) return null;
+  if (!isValidDeviceToken(token)) return null;
   const rows = await sql`select dr.stars from directory_ratings dr
     join users u on u.id = dr.user_id where u.device_token_hash = ${hashToken(token)}`;
   return rows.length ? rows[0].stars : null;
 }
 module.exports = async (req, res) => {
+ try {
   const sql = getSql(); if (!sql) return res.status(503).json({ error: 'database_not_configured' });
   if (req.method === 'GET') {
     return res.status(200).json({ ...(await summary(sql)), mine: await mine(sql, req) });
@@ -29,4 +30,5 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: true, mine: stars, ...(await summary(sql)) });
   }
   return res.status(405).json({ error: 'method_not_allowed' });
+ } catch(e){ return res.status(500).json({ error: 'server_error' }); }
 };

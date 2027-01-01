@@ -1,4 +1,4 @@
-const { getSql, ensureUser, validateStoreReport, STORE_REPORT_REASONS } = require('./_lib');
+const { getSql, ensureUser, validateStoreReport, STORE_REPORT_REASONS, checkRateLimit, sendRateLimited } = require('./_lib');
 // Report a directory store (verified or unverified). One open report per device
 // user per store name; reports go to moderation, they never auto-remove a store.
 module.exports = async (req, res) => {
@@ -11,6 +11,9 @@ module.exports = async (req, res) => {
     const b = req.body || {};
     const { errs, storeName, reason } = validateStoreReport(b);
     if (errs.length) return res.status(400).json({ error: 'invalid', fields: errs, reasons: STORE_REPORT_REASONS });
+    if (typeof b.details !== 'undefined' && typeof b.details !== 'string') return res.status(400).json({ error: 'details' });
+    const rl = await checkRateLimit(sql, req, user, 'store_report', 10, 3600);
+    if (!rl.allowed) return sendRateLimited(res, rl);
     // Resolve the store row when the name matches the directory (id stays null otherwise).
     const found = await sql`select id from stores where lower(name) = lower(${storeName}) limit 1`;
     const storeId = found.length ? found[0].id : null;
