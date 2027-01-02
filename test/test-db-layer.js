@@ -860,6 +860,11 @@ console.log('SECOND PACK TESTS PASS');
   assert.ok(html3.includes('id="top-pi-login-btn"') && html3.includes('id="top-pi-login-label"'), 'top Pi login button');
   assert.ok(html3.includes('$("top-pi-login-btn").addEventListener("click"'), 'top Pi login wired');
   assert.ok(html3.includes('class="news-ticker"') && html3.includes('newsTicker1'), 'news ticker');
+  assert.ok(html3.includes('loadEconomicNews') && html3.includes("/api/news"), 'economic news ticker wired');
+  const newsApi = require('../api/news.js');
+  const parsedNews = newsApi._test.parseFeed('<rss><channel><item><title><![CDATA[Markets &amp; Pi]]></title><link>https://www.coindesk.com/a</link><pubDate>Sat, 02 Jan 2027 10:00:00 GMT</pubDate></item><item><title>Bad</title><link>https://evil.example/a</link></item></channel></rss>', newsApi._test.SOURCES[0], 4);
+  assert.strictEqual(parsedNews.length, 1, 'news host allowlist');
+  assert.strictEqual(parsedNews[0].title, 'Markets & Pi', 'news title decoded');
   for (const k of ['piLoginTitle','piLoginSub','piLoginBtn','piLoginTop','newsTickerLabel','newsTicker1','newsTicker2','newsTicker3','newsTicker4','piLoginLinked','piLoginFailed','piLoginConflict'])
     assert.strictEqual((html3.match(new RegExp(k+':','g'))||[]).length, 3, 'Pi login i18n x3 '+k);
   assert.ok(csp3.includes('https://sdk.minepi.com') && csp3.includes('https://socialchain.app') && csp3.includes('https://api.minepi.com'), 'CSP Pi hosts');
