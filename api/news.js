@@ -1,0 +1,59 @@
+// Economic headlines ticker: public RSS from named publishers only.
+// Headlines + links only, attributed to source; no article text copied.
+const SOURCES = [
+  { name: 'CoinDesk', feed: 'https://www.coindesk.com/arc/outboundfeeds/rss/', hosts: ['coindesk.com', 'www.coindesk.com'] },
+  { name: 'Cointelegraph', feed: 'https://cointelegraph.com/rss', hosts: ['cointelegraph.com', 'www.cointelegraph.com'] },
+  { name: 'Decrypt', feed: 'https://decrypt.co/feed', hosts: ['decrypt.co', 'www.decrypt.co'] },
+];
+
+function decodeEntities(s) {
+  return String(s || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => { try { return String.fromCodePoint(Number(n)); } catch (e) { return ''; } })
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => { try { return String.fromCodePoint(parseInt(n, 16)); } catch (e) { return ''; } })
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
+}
+function tag(block, name) {
+  const m = block.match(new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + name + '>', 'i'));
+  return m ? decodeEntities(m[1]) : '';
+}
+function parseFeed(xml, source, limit) {
+  const items = [];
+  const blocks = String(xml || '').match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi) || [];
+  for (const block of blocks) {
+    const title = tag(block, 'title').slice(0, 220);
+    const link = tag(block, 'link');
+    const pubDate = tag(block, 'pubDate');
+    if (!title || !link) continue;
+    let url;
+    try { url = new URL(link); } catch (e) { continue; }
+    if (url.protocol !== 'https:' || !source.hosts.includes(url.hostname)) continue;
+    const ts = Date.parse(pubDate);
+    items.push({ source: source.name, title, url: url.toString(), publishedAt: Number.isFinite(ts) ? new Date(ts).toISOString() : null });
+    if (items.length >= limit) break;
+  }
+  return items;
+}
+async function fetchSource(source) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const r = await fetch(source.feed, { signal: ctl.signal, headers: { 'user-agent': 'SoukDZ-NewsTicker/1.0', accept: 'application/rss+xml, application/xml, text/xml' } });
+    if (!r.ok) return [];
+    const xml = (await r.text()).slice(0, 800000);
+    return parseFeed(xml, source, 4);
+  } catch (e) { return []; } finally { clearTimeout(timer); }
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ error: 'method_not_allowed' });
+  const groups = await Promise.all(SOURCES.map(fetchSource));
+  const items = groups.flat().sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))).slice(0, 12);
+  res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
+  return res.status(200).json({ items, sources: SOURCES.map(s => s.name), updatedAt: new Date().toISOString() });
+};
+module.exports._test = { parseFeed, decodeEntities, SOURCES };
