@@ -5,7 +5,9 @@ create extension if not exists pgcrypto;
 create table if not exists users (
   id uuid primary key default gen_random_uuid(),
   pi_username text unique,                 -- set after Pi login verification
-  device_token_hash text unique,           -- interim identity until Pi auth is live
+  pi_uid text unique,                      -- verified Pi uid from Platform API /v2/me
+  pi_verified_at timestamptz,              -- last successful server-side Pi verification
+  device_token_hash text unique,           -- device identity, linked to Pi after login
   display_name text,
   country_code text not null default 'DZ',
   wilaya text,
@@ -290,3 +292,20 @@ alter table listings add column if not exists delivery_zones text[] not null def
 alter table listings add column if not exists delivery_fee_dzd numeric(14,2);
 alter table listings add column if not exists seller_pledge boolean not null default false;
 create index if not exists listings_digital_idx on listings(is_digital, status, created_at desc);
+
+-- Persistent rate limiting (phone reveal, listing/store/report creation).
+-- api/_lib.js also auto-creates this on first use; keep both in sync.
+create table if not exists rate_limit_events (
+  id bigserial primary key,
+  bucket_key text not null,               -- sha256(action:user:ip), no raw IP stored
+  action text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists rate_limit_events_idx
+  on rate_limit_events(action, bucket_key, created_at desc);
+
+-- Pi login (Testnet Preview only; api/_lib.js also auto-adds these columns).
+alter table users add column if not exists pi_uid text;
+alter table users add column if not exists pi_verified_at timestamptz;
+create unique index if not exists users_pi_uid_unique_idx
+  on users(pi_uid) where pi_uid is not null;
