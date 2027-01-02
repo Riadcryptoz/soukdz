@@ -1,7 +1,7 @@
 /* SoukDZ International service worker: app-shell cache only.
    API responses are NEVER cached (listings/stores/ratings must stay live and honest). */
-const CACHE = 'soukdz-shell-v2';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'soukdz-shell-v3';
+const SHELL = ['/', '/index.html', '/app.js', '/app.css', '/theme-init.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
