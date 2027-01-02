@@ -857,7 +857,9 @@ console.log('SECOND PACK TESTS PASS');
   assert.ok(html3.includes("fetch('/api/pi-auth'") && html3.includes("'Authorization':'Bearer ' + auth.accessToken"), 'access token sent to server');
   assert.ok(!/localStorage\.setItem\([^)]*accessToken/.test(html3), 'access token never stored');
   assert.ok(html3.includes('id="pi-login-btn"') && html3.includes('id="pi-login-status"'), 'account Pi login UI');
-  for (const k of ['piLoginTitle','piLoginSub','piLoginBtn','piLoginLinked','piLoginFailed','piLoginConflict'])
+  assert.ok(html3.includes('id="top-pi-login-btn"') && html3.includes('id="top-pi-login-label"'), 'top Pi login button');
+  assert.ok(html3.includes('$("top-pi-login-btn").addEventListener("click"'), 'top Pi login wired');
+  for (const k of ['piLoginTitle','piLoginSub','piLoginBtn','piLoginTop','piLoginLinked','piLoginFailed','piLoginConflict'])
     assert.strictEqual((html3.match(new RegExp(k+':','g'))||[]).length, 3, 'Pi login i18n x3 '+k);
   assert.ok(csp3.includes('https://sdk.minepi.com') && csp3.includes('https://socialchain.app') && csp3.includes('https://api.minepi.com'), 'CSP Pi hosts');
   assert.ok(schema3.includes('pi_uid') && schema3.includes('pi_verified_at') && schema3.includes('users_pi_uid_unique_idx'), 'schema Pi identity columns');
