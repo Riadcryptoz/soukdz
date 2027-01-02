@@ -25,7 +25,7 @@ let code=0; stores({method:'GET',query:{}},{status(c){code=c;return this;},json(
 
 // --- Pi stores directory: verified vs unverified sections ---
 const fs=require('fs'), path=require('path');
-const html=['index.html','app.js','app.css','theme-init.js'].map(f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8')).join('\n');
+const html=['index.html','app.js','i18n-fr.js','i18n-en.js','stores.js','extras.js','app.css','theme-init.js'].map(f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8')).join('\n');
 const schema=fs.readFileSync(path.join(__dirname,'..','db','schema.sql'),'utf8');
 // 17 verified seeds (stores only, no games), each with verified:true
 for(const n of ['خدماتي Khadamati','Map of Pi','PyNook','GPM GlobalPiMarket','Piketplace (Pi Marketplace)','Daabia Mall','Watugot','Starmax','Topup Pi','Servers Pi Hosting','Zynmart','KaPioneeR','boostr.','BSMonPi','1pi Mall','MyFestMap','Indo Digitalpi Indonesia'])
@@ -138,7 +138,7 @@ assert.ok(html.includes('isPinet')&&html.includes('data-copy-url')&&html.include
 console.log('REVIEW FIXES TESTS PASS');
 
 // --- Piketplace-inspired original features: cards/account/i18n/Boost ---
-assert.ok(html.includes('lang-select')&&html.includes("fr:{")&&html.includes("en:{")&&html.includes('soukdz_lang'),'AR/FR/EN language selector persisted');
+assert.ok(html.includes('lang-select')&&html.includes("SoukDZI18n('fr',")&&html.includes("SoukDZI18n('en',")&&html.includes("ensureLang")&&html.includes('soukdz_lang'),'AR/FR/EN language selector persisted');
 assert.ok(html.includes("document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr'"),'dir flips for FR/EN');
 assert.ok(html.includes('account-card')&&html.includes('stat-mine')&&html.includes('stat-favs')&&html.includes('stat-rating'),'account page stats');
 assert.ok(html.includes('stock-badge')&&html.includes('f-stock')&&html.includes('f-price-pi'),'stock badge + Pi price form');
@@ -168,7 +168,9 @@ console.log('SECOND PACK TESTS PASS');
 // --- Complete FR/EN: categories, wilaya/sort/price filters, empty states, toasts ---
 (function(){
   // every I18N key present in all three languages (parse the three dicts)
-  const i18nSrc = html.slice(html.indexOf('var I18N = {'), html.indexOf('var lang ='));
+  const i18nSrc = 'var I18N = {' + html.slice(html.indexOf('ar:{'), html.indexOf('var lang =')).replace(/}\s*;\s*$/, '')
+    + "fr:" + html.slice(html.indexOf("SoukDZI18n('fr',") + 16, html.indexOf(");", html.indexOf("SoukDZI18n('fr',"))) + ","
+    + "en:" + html.slice(html.indexOf("SoukDZI18n('en',") + 16, html.indexOf(");", html.indexOf("SoukDZI18n('en',"))) + "};";
   const dicts = {};
   for (const L of ['ar','fr','en']){
     const start = i18nSrc.indexOf(L+':{');
@@ -237,7 +239,7 @@ console.log('SECOND PACK TESTS PASS');
   assert.ok(html.includes('Number(l.pricePi) <= activePiMax'),'chip filter requires pricePi <= chip');
   assert.ok(html.includes('activePiMax = null; renderPiChips();'),'reset clears Pi chip');
   // daily points local, no money
-  assert.ok(html.includes('soukdz_points') && html.includes('claim-points') && html.includes('lastClaim === todayKey()'),'daily points once/day local');
+  assert.ok(html.includes('soukdz_points') && html.includes('claim-points') && html.includes('lastClaim === S.todayKey()'),'daily points once/day local');
   assert.ok(html.includes('بلا قيمة مالية') && html.includes('لا تُستبدل بـ Pi'),'points honestly no monetary value');
   assert.ok(!html.includes('pointsToPi') && !html.includes('redeemPoints'),'no points redemption fake');
   // ambassador placeholder honest
@@ -332,7 +334,7 @@ console.log('SECOND PACK TESTS PASS');
   }
   const sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
   assert.ok(sw.includes("startsWith('/api/')")&&sw.includes('never cache API'),'sw never caches API');
-  assert.ok(sw.includes('soukdz-shell-v3')&&sw.includes("req.mode === 'navigate'"),'sw shell cache + network-first navigation');
+  assert.ok(sw.includes('soukdz-shell-v4')&&sw.includes("req.mode === 'navigate'"),'sw shell cache + network-first navigation');
   for(const hook of ['rel="manifest"','beforeinstallprompt','appinstalled','install-btn','serviceWorker','register(\'/sw.js\')','apple-touch-icon'])
     assert.ok(html.includes(hook),'PWA hook: '+hook);
   assert.ok(html.includes('قد لا يدعمه Pi Browser'),'install honest about Pi Browser');
@@ -352,7 +354,7 @@ console.log('SECOND PACK TESTS PASS');
   assert.ok(html.includes('محفوظة على هذا الجهاز فقط ولم تُنشر بعد') && html.includes('الخصم لا يُطبق تلقائيًا'),'coupons honestly local/unpublished, no auto discount');
   assert.ok(html.includes('لا رصيد داخلي ولا عملة خاصة'),'no internal balance / private token');
   assert.ok(html.includes('/^[A-Z0-9_-]{3,24}$/') && html.includes('discount >= 1 && discount <= 90'),'coupon code/discount validation');
-  assert.ok(html.includes('expiry < todayKey()') && html.includes('x.code === code'),'coupon expiry + duplicate guard');
+  assert.ok(html.includes('expiry < S.todayKey()') && html.includes('x.code === code'),'coupon expiry + duplicate guard');
   assert.ok(!html.includes('/api/coupons') && !html.includes('applyCoupon') && !html.includes('sallaWallet') && !html.includes('rewardsWheel'),'no fake coupon API/redemption/wallet/wheel');
   // order tracking + delivery code: disabled coming-with-Pi UI
   for (const hook of ['orders-box','order-steps','order-number','delivery-code','track-order','orderStepPlaced','orderStepCode','ordersWarning'])
@@ -463,7 +465,9 @@ console.log('SECOND PACK TESTS PASS');
 
 // --- Remaining Arabic in FR/EN (footer/title/aria/sections/video) + trust page ---
 (() => {
-  const i18nSrc = html.slice(html.indexOf('var I18N = {'), html.indexOf('var lang ='));
+  const i18nSrc = 'var I18N = {' + html.slice(html.indexOf('ar:{'), html.indexOf('var lang =')).replace(/}\s*;\s*$/, '')
+    + "fr:" + html.slice(html.indexOf("SoukDZI18n('fr',") + 16, html.indexOf(");", html.indexOf("SoukDZI18n('fr',"))) + ","
+    + "en:" + html.slice(html.indexOf("SoukDZI18n('en',") + 16, html.indexOf(");", html.indexOf("SoukDZI18n('en',"))) + "};";
   const I18N = eval('(' + i18nSrc.replace(/^var I18N = /, '').replace(/;\s*$/, '') + ')');
   // exact key parity + no Arabic inside FR/EN UI strings
   assert.deepStrictEqual(Object.keys(I18N.fr).sort(), Object.keys(I18N.ar).sort(), 'FR/AR I18N key parity');
@@ -530,7 +534,9 @@ console.log('SECOND PACK TESTS PASS');
 
 // --- China car shipping section: 5 warning/unverified, no payment links, checklist + rules ---
 (() => {
-  const i18nSrc = html.slice(html.indexOf('var I18N = {'), html.indexOf('var lang ='));
+  const i18nSrc = 'var I18N = {' + html.slice(html.indexOf('ar:{'), html.indexOf('var lang =')).replace(/}\s*;\s*$/, '')
+    + "fr:" + html.slice(html.indexOf("SoukDZI18n('fr',") + 16, html.indexOf(");", html.indexOf("SoukDZI18n('fr',"))) + ","
+    + "en:" + html.slice(html.indexOf("SoukDZI18n('en',") + 16, html.indexOf(");", html.indexOf("SoukDZI18n('en',"))) + "};";
   const I18N = eval('(' + i18nSrc.replace(/^var I18N = /, '').replace(/;\s*$/, '') + ')');
   assert.deepStrictEqual(Object.keys(I18N.fr).sort(), Object.keys(I18N.ar).sort(), 'FR/AR parity after china section');
   assert.deepStrictEqual(Object.keys(I18N.en).sort(), Object.keys(I18N.ar).sort(), 'EN/AR parity after china section');
@@ -589,7 +595,9 @@ console.log('SECOND PACK TESTS PASS');
 
 // --- Daily missions: local points only, once/day, no Pi/money value ---
 (() => {
-  const i18nSrc = html.slice(html.indexOf('var I18N = {'), html.indexOf('var lang ='));
+  const i18nSrc = 'var I18N = {' + html.slice(html.indexOf('ar:{'), html.indexOf('var lang =')).replace(/}\s*;\s*$/, '')
+    + "fr:" + html.slice(html.indexOf("SoukDZI18n('fr',") + 16, html.indexOf(");", html.indexOf("SoukDZI18n('fr',"))) + ","
+    + "en:" + html.slice(html.indexOf("SoukDZI18n('en',") + 16, html.indexOf(");", html.indexOf("SoukDZI18n('en',"))) + "};";
   const I18N = eval('(' + i18nSrc.replace(/^var I18N = /, '').replace(/;\s*$/, '') + ')');
   assert.deepStrictEqual(Object.keys(I18N.fr).sort(), Object.keys(I18N.ar).sort(), 'FR/AR parity after missions');
   assert.deepStrictEqual(Object.keys(I18N.en).sort(), Object.keys(I18N.ar).sort(), 'EN/AR parity after missions');
@@ -612,18 +620,18 @@ console.log('SECOND PACK TESTS PASS');
   assert.ok(html.includes('function renderMissions()') && html.includes('function completeMission(id)'), 'mission render/complete functions');
   assert.ok(html.includes("count + '/' + DAILY_MISSIONS.length"), 'missions progress x/5');
   // once per day, no farming: dated done-map, early return, reset on new day
-  assert.ok(html.includes('p.missions.date === todayKey()'), 'missions reset on a new day');
+  assert.ok(html.includes('p.missions.date === S.todayKey()'), 'missions reset on a new day');
   assert.ok(html.includes('if (p.missions.done[id]) return;'), 'mission awarded once per day only');
   assert.ok(html.includes('p.total += m.points') && html.includes("localStorage.setItem('soukdz_points'"), 'mission points added to local total only');
   // triggers wired to real actions
-  assert.ok(html.includes("if (name === \"stores\") completeMission('browse')"), 'browse directory trigger');
+  assert.ok(html.includes('if (name === "stores"){ openStores(); completeMission(\'browse\'); }'), 'browse directory trigger');
   assert.strictEqual((html.match(/completeMission\('search'\)/g)||[]).length, 2, 'search trigger (submit + typing)');
   assert.ok(html.includes("if (adding) completeMission('favorite')"), 'favorite trigger only when adding');
   assert.strictEqual((html.match(/completeMission\('wanted'\)/g)||[]).length, 2, 'wanted trigger (API + local success)');
   assert.strictEqual((html.match(/completeMission\('suggest'\)/g)||[]).length, 1, 'suggest trigger on server success only');
-  assert.ok(html.includes("toast(t('toastStoreSuggested')); completeMission('suggest')"), 'suggest points only after server success toast');
+  assert.ok(html.includes("S.toast(S.t('toastStoreSuggested')); S.completeMission('suggest')"), 'suggest points only after server success toast');
   // no purchase/payment tied to missions
-  const missionsCode = html.slice(html.indexOf('var DAILY_MISSIONS'), html.indexOf('/* Wilaya ambassador'));
+  const missionsCode = html.slice(html.indexOf('var DAILY_MISSIONS'), html.indexOf('var DAILY_MISSIONS') + 3500);
   assert.ok(!/api\(|fetch\(|Pi\.|payment/i.test(missionsCode), 'missions make no API/payment/Pi call');
   console.log('DAILY MISSIONS TESTS PASS');
 })();
@@ -632,7 +640,7 @@ console.log('SECOND PACK TESTS PASS');
 (() => {
   assert.ok(html.includes('.load-more[hidden]{display:none!important}'), 'show-more truly hidden');
   assert.ok(html.includes('$("load-more").hidden = !(listingsHasMore && items.length)'), 'show-more hidden at 0 listings');
-  assert.ok(html.includes('<span dir="ltr">-\' + esc(c.discount) + \'%</span>'), 'coupon % isolated LTR in RTL');
+  assert.ok(html.includes('<span dir="ltr">-\' + S.esc(c.discount) + \'%</span>'), 'coupon % isolated LTR in RTL');
   for (const id of ['conv-rate','conv-pi','conv-dzd'])
     assert.ok(new RegExp('id="'+id+'" type="text" inputmode="decimal" dir="ltr"').test(html), 'converter text/decimal input '+id);
   assert.ok(html.includes('function parseDecimal(v)') && html.includes('.replace(",",".")'), 'converter accepts comma decimal');
@@ -740,7 +748,7 @@ console.log('SECOND PACK TESTS PASS');
 // RETEST FIXES
 (() => {
   const fs2=require('fs'), path2=require('path');
-  const html2=['index.html','app.js','app.css','theme-init.js'].map(f=>fs2.readFileSync(path2.join(__dirname,'..',f),'utf8')).join('\n');
+  const html2=['index.html','app.js','i18n-fr.js','i18n-en.js','stores.js','extras.js','app.css','theme-init.js'].map(f=>fs2.readFileSync(path2.join(__dirname,'..',f),'utf8')).join('\n');
   for (const k of ['priceRangeInvalid','installUnavailable','installDismissed','installAccepted','sellCheckFields'])
     assert.strictEqual((html2.match(new RegExp(k+':','g'))||[]).length,3,'i18n x3 '+k);
   assert.ok(html2.includes('.toast{top:auto;bottom:') && html2.includes('z-index:200'),'toast above nav/sheet');
@@ -771,7 +779,7 @@ console.log('SECOND PACK TESTS PASS');
 (async () => {
   const lib2 = require('../api/_lib');
   const fs3 = require('fs'), path3 = require('path');
-  const html3 = ['index.html','app.js','app.css','theme-init.js'].map(f=>fs3.readFileSync(path3.join(__dirname,'..',f),'utf8')).join('\n');
+  const html3 = ['index.html','app.js','i18n-fr.js','i18n-en.js','stores.js','extras.js','app.css','theme-init.js'].map(f=>fs3.readFileSync(path3.join(__dirname,'..',f),'utf8')).join('\n');
   const schema3 = fs3.readFileSync(path3.join(__dirname,'..','db','schema.sql'),'utf8');
   const vercel3 = JSON.parse(fs3.readFileSync(path3.join(__dirname,'..','vercel.json'),'utf8'));
   const csp3 = vercel3.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
@@ -869,6 +877,6 @@ console.log('SECOND PACK TESTS PASS');
     assert.strictEqual((html3.match(new RegExp(k+':','g'))||[]).length, 3, 'Pi login i18n x3 '+k);
   assert.ok(csp3.includes('https://sdk.minepi.com') && csp3.includes('https://socialchain.app') && csp3.includes('https://api.minepi.com'), 'CSP Pi hosts');
   assert.ok(schema3.includes('pi_uid') && schema3.includes('pi_verified_at') && schema3.includes('users_pi_uid_unique_idx'), 'schema Pi identity columns');
-  assert.ok(fs3.readFileSync(path3.join(__dirname,'..','sw.js'),'utf8').includes('soukdz-shell-v3'), 'service worker cache bumped');
+  assert.ok(fs3.readFileSync(path3.join(__dirname,'..','sw.js'),'utf8').includes('soukdz-shell-v4'), 'service worker cache bumped');
   console.log('PI LOGIN TESTNET TESTS PASS');
 })().catch(e => { console.error(e); process.exit(1); });
