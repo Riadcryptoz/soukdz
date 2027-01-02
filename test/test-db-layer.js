@@ -25,7 +25,7 @@ let code=0; stores({method:'GET',query:{}},{status(c){code=c;return this;},json(
 
 // --- Pi stores directory: verified vs unverified sections ---
 const fs=require('fs'), path=require('path');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const html=['index.html','app.js','app.css','theme-init.js'].map(f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8')).join('\n');
 const schema=fs.readFileSync(path.join(__dirname,'..','db','schema.sql'),'utf8');
 // 17 verified seeds (stores only, no games), each with verified:true
 for(const n of ['خدماتي Khadamati','Map of Pi','PyNook','GPM GlobalPiMarket','Piketplace (Pi Marketplace)','Daabia Mall','Watugot','Starmax','Topup Pi','Servers Pi Hosting','Zynmart','KaPioneeR','boostr.','BSMonPi','1pi Mall','MyFestMap','Indo Digitalpi Indonesia'])
@@ -332,7 +332,7 @@ console.log('SECOND PACK TESTS PASS');
   }
   const sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
   assert.ok(sw.includes("startsWith('/api/')")&&sw.includes('never cache API'),'sw never caches API');
-  assert.ok(sw.includes('soukdz-shell-v2')&&sw.includes("req.mode === 'navigate'"),'sw shell cache + network-first navigation');
+  assert.ok(sw.includes('soukdz-shell-v3')&&sw.includes("req.mode === 'navigate'"),'sw shell cache + network-first navigation');
   for(const hook of ['rel="manifest"','beforeinstallprompt','appinstalled','install-btn','serviceWorker','register(\'/sw.js\')','apple-touch-icon'])
     assert.ok(html.includes(hook),'PWA hook: '+hook);
   assert.ok(html.includes('قد لا يدعمه Pi Browser'),'install honest about Pi Browser');
@@ -740,7 +740,7 @@ console.log('SECOND PACK TESTS PASS');
 // RETEST FIXES
 (() => {
   const fs2=require('fs'), path2=require('path');
-  const html2=fs2.readFileSync(path2.join(__dirname,'..','index.html'),'utf8');
+  const html2=['index.html','app.js','app.css','theme-init.js'].map(f=>fs2.readFileSync(path2.join(__dirname,'..',f),'utf8')).join('\n');
   for (const k of ['priceRangeInvalid','installUnavailable','installDismissed','installAccepted','sellCheckFields'])
     assert.strictEqual((html2.match(new RegExp(k+':','g'))||[]).length,3,'i18n x3 '+k);
   assert.ok(html2.includes('.toast{top:auto;bottom:') && html2.includes('z-index:200'),'toast above nav/sheet');
@@ -771,7 +771,7 @@ console.log('SECOND PACK TESTS PASS');
 (async () => {
   const lib2 = require('../api/_lib');
   const fs3 = require('fs'), path3 = require('path');
-  const html3 = fs3.readFileSync(path3.join(__dirname,'..','index.html'),'utf8');
+  const html3 = ['index.html','app.js','app.css','theme-init.js'].map(f=>fs3.readFileSync(path3.join(__dirname,'..',f),'utf8')).join('\n');
   const schema3 = fs3.readFileSync(path3.join(__dirname,'..','db','schema.sql'),'utf8');
   const vercel3 = JSON.parse(fs3.readFileSync(path3.join(__dirname,'..','vercel.json'),'utf8'));
   const csp3 = vercel3.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
@@ -869,6 +869,6 @@ console.log('SECOND PACK TESTS PASS');
     assert.strictEqual((html3.match(new RegExp(k+':','g'))||[]).length, 3, 'Pi login i18n x3 '+k);
   assert.ok(csp3.includes('https://sdk.minepi.com') && csp3.includes('https://socialchain.app') && csp3.includes('https://api.minepi.com'), 'CSP Pi hosts');
   assert.ok(schema3.includes('pi_uid') && schema3.includes('pi_verified_at') && schema3.includes('users_pi_uid_unique_idx'), 'schema Pi identity columns');
-  assert.ok(fs3.readFileSync(path3.join(__dirname,'..','sw.js'),'utf8').includes('soukdz-shell-v2'), 'service worker cache bumped');
+  assert.ok(fs3.readFileSync(path3.join(__dirname,'..','sw.js'),'utf8').includes('soukdz-shell-v3'), 'service worker cache bumped');
   console.log('PI LOGIN TESTNET TESTS PASS');
 })().catch(e => { console.error(e); process.exit(1); });
