@@ -266,4 +266,134 @@ function validateStoreReport(b) {
   if (!b || !STORE_REPORT_REASONS.includes(b.reason)) errs.push('reason');
   return { errs, storeName, reason: b && b.reason };
 }
-module.exports = { getSql, resolveDatabaseUrl, ensureUser, validateListing, publicListing, maskPhone, clampPagination, validateStoreSuggestion, hashToken, validateDirectoryStars, directoryRatingSummary, WANTED_CATEGORIES, validateWanted, publicWanted, STORE_REPORT_REASONS, validateStoreReport, LISTING_CATEGORIES, WILAYAS, CONDITIONS, isUuid, isValidDeviceToken, isValidPhoto, escapeLike, checkRateLimit, sendRateLimited, requestIp };
+// Pi login (Testnet Preview only). The browser sends the short-lived Pi
+// access token; identity is trusted only after Pi Platform API /v2/me
+// verifies it server-side. PI_API_KEY is a server-only configuration gate:
+// it is present only in Vercel Preview for the SoukDZ Testnet app, so a
+// Production deployment (no Preview key / VERCEL_ENV=production) cannot
+// enable this flow. The key itself is never sent to the browser and is not
+// used as a substitute for the user's Bearer token on /me.
+function piAuthConfigured(env){
+  const e = env || process.env;
+  return e.VERCEL_ENV === 'preview' && typeof e.PI_API_KEY === 'string' && e.PI_API_KEY.trim().length >= 16;
+}
+function parseBearerToken(req){
+  const h = (req && req.headers) || {};
+  const auth = String(h.authorization || h.Authorization || '');
+  const m = /^Bearer\s+([^\s]+)$/i.exec(auth.trim());
+  const token = m ? m[1] : String(((req && req.body) || {}).accessToken || '');
+  return (token.length >= 20 && token.length <= 4096 && !/\s/.test(token)) ? token : null;
+}
+function validPiIdentity(v){
+  if (!v || typeof v !== 'object') return null;
+  const uid = String(v.uid == null ? '' : v.uid).trim();
+  const username = String(v.username == null ? '' : v.username).trim();
+  if (!/^[A-Za-z0-9._-]{1,128}$/.test(uid)) return null;
+  if (!/^[A-Za-z0-9_.-]{1,64}$/.test(username)) return null;
+  return { uid, username };
+}
+async function verifyPiAccessToken(accessToken, fetchImpl){
+  const doFetch = fetchImpl || globalThis.fetch;
+  if (typeof doFetch !== 'function') {
+    const e = new Error('pi_auth_unavailable'); e.code = 'pi_auth_unavailable'; throw e;
+  }
+  let timer = null;
+  let signal;
+  if (typeof AbortController !== 'undefined') {
+    const ctl = new AbortController();
+    signal = ctl.signal;
+    timer = setTimeout(() => ctl.abort(), 10000);
+  }
+  try {
+    const r = await doFetch('https://api.minepi.com/v2/me', {
+      method: 'GET',
+      headers: { Authorization: 'Bearer ' + accessToken, Accept: 'application/json' },
+      signal
+    });
+    if (r.status === 401 || r.status === 403) {
+      const e = new Error('pi_auth_invalid'); e.code = 'pi_auth_invalid'; throw e;
+    }
+    if (!r.ok) {
+      const e = new Error('pi_auth_unavailable'); e.code = 'pi_auth_unavailable'; throw e;
+    }
+    const identity = validPiIdentity(await r.json());
+    if (!identity) {
+      const e = new Error('pi_auth_invalid'); e.code = 'pi_auth_invalid'; throw e;
+    }
+    return identity;
+  } catch (e) {
+    if (e && (e.code === 'pi_auth_invalid' || e.code === 'pi_auth_unavailable')) throw e;
+    const err = new Error('pi_auth_unavailable'); err.code = 'pi_auth_unavailable'; throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+let piColumnsReady = null;
+async function ensurePiColumns(sql){
+  if (!piColumnsReady) {
+    piColumnsReady = (async () => {
+      await sql`alter table users add column if not exists pi_uid text`;
+      await sql`alter table users add column if not exists pi_verified_at timestamptz`;
+      await sql`create unique index if not exists users_pi_uid_unique_idx on users(pi_uid) where pi_uid is not null`;
+    })().catch(e => { piColumnsReady = null; throw e; });
+  }
+  return piColumnsReady;
+}
+async function linkPiUser(sql, deviceUser, piUser){
+  await ensurePiColumns(sql);
+  const currentRows = await sql`select id, pi_uid, pi_username, device_token_hash from users where id=${deviceUser.id}`;
+  if (!currentRows.length) { const e = new Error('pi_account_conflict'); e.code = 'pi_account_conflict'; throw e; }
+  const current = currentRows[0];
+  if ((current.pi_uid && current.pi_uid !== piUser.uid) ||
+      (current.pi_username && current.pi_username.toLowerCase() !== piUser.username.toLowerCase())) {
+    const e = new Error('pi_account_conflict'); e.code = 'pi_account_conflict'; throw e;
+  }
+  const existingRows = await sql`select id, pi_uid, pi_username from users
+    where pi_uid=${piUser.uid} or lower(pi_username)=lower(${piUser.username})
+    order by (id=${current.id}) desc limit 1`;
+  const existing = existingRows[0] || null;
+  if (existing && ((existing.pi_uid && existing.pi_uid !== piUser.uid) ||
+      (existing.pi_username && existing.pi_username.toLowerCase() !== piUser.username.toLowerCase()))) {
+    const e = new Error('pi_account_conflict'); e.code = 'pi_account_conflict'; throw e;
+  }
+  if (!existing || existing.id === current.id) {
+    const rows = await sql`update users set pi_uid=${piUser.uid}, pi_username=${piUser.username}, pi_verified_at=now()
+      where id=${current.id} returning id, pi_username`;
+    return { id: rows[0].id, username: rows[0].pi_username, merged: false };
+  }
+  // Same Pi account already linked on another device row: merge this
+  // anonymous device row into the Pi row instead of losing its content.
+  // Each step is idempotent enough that a retry after a partial failure
+  // continues the merge; the device token moves last.
+  const src = current.id, dst = existing.id;
+  await sql`update listings set seller_id=${dst} where seller_id=${src}`;
+  await sql`update wanted_posts set buyer_id=${dst} where buyer_id=${src}`;
+  await sql`update stores set submitted_by=${dst} where submitted_by=${src}`;
+  await sql`insert into favorites (user_id, listing_id, created_at)
+    select ${dst}, listing_id, created_at from favorites where user_id=${src}
+    on conflict (user_id, listing_id) do nothing`;
+  await sql`delete from favorites where user_id=${src}`;
+  await sql`update reports set reporter_id=${dst} where reporter_id=${src}
+    and not exists (select 1 from reports r2 where r2.reporter_id=${dst} and r2.listing_id=reports.listing_id)`;
+  await sql`delete from reports where reporter_id=${src}`;
+  await sql`update store_reports set reporter_id=${dst} where reporter_id=${src}
+    and not exists (select 1 from store_reports s2 where s2.reporter_id=${dst} and s2.store_name=store_reports.store_name)`;
+  await sql`delete from store_reports where reporter_id=${src}`;
+  await sql`insert into directory_ratings (user_id, stars, created_at, updated_at)
+    select ${dst}, stars, created_at, updated_at from directory_ratings where user_id=${src}
+    on conflict (user_id) do nothing`;
+  await sql`delete from directory_ratings where user_id=${src}`;
+  await sql`update interactions set buyer_id=${dst} where buyer_id=${src}
+    and not exists (select 1 from interactions i2 where i2.buyer_id=${dst} and i2.listing_id=interactions.listing_id)`;
+  await sql`update interactions set seller_id=${dst} where seller_id=${src}`;
+  await sql`delete from interactions where buyer_id=${src} or seller_id=${src}`;
+  await sql`update ratings set rater_id=${dst} where rater_id=${src}`;
+  await sql`update ratings set rated_id=${dst} where rated_id=${src}`;
+  await sql`delete from ratings where rater_id=${dst} and rated_id=${dst}`;
+  await sql`delete from users where id=${src}`;
+  const rows = await sql`update users set device_token_hash=${current.device_token_hash},
+      pi_uid=${piUser.uid}, pi_username=${piUser.username}, pi_verified_at=now()
+    where id=${dst} returning id, pi_username`;
+  return { id: rows[0].id, username: rows[0].pi_username, merged: true };
+}
+module.exports = { getSql, resolveDatabaseUrl, ensureUser, validateListing, publicListing, maskPhone, clampPagination, validateStoreSuggestion, hashToken, validateDirectoryStars, directoryRatingSummary, WANTED_CATEGORIES, validateWanted, publicWanted, STORE_REPORT_REASONS, validateStoreReport, LISTING_CATEGORIES, WILAYAS, CONDITIONS, isUuid, isValidDeviceToken, isValidPhoto, escapeLike, checkRateLimit, sendRateLimited, requestIp, piAuthConfigured, parseBearerToken, validPiIdentity, verifyPiAccessToken, ensurePiColumns, linkPiUser };
