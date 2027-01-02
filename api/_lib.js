@@ -369,34 +369,39 @@ async function linkPiUser(sql, deviceUser, piUser){
   // Each step is idempotent enough that a retry after a partial failure
   // continues the merge; the device token moves last.
   const src = current.id, dst = existing.id;
-  await sql`update listings set seller_id=${dst} where seller_id=${src}`;
-  await sql`update wanted_posts set buyer_id=${dst} where buyer_id=${src}`;
-  await sql`update stores set submitted_by=${dst} where submitted_by=${src}`;
-  await sql`insert into favorites (user_id, listing_id, created_at)
+  const queries = [sql`select pg_advisory_xact_lock(hashtextextended(${'pi-link:' + piUser.uid}, 0))`];
+  queries.push(  sql`update listings set seller_id=${dst} where seller_id=${src}`);
+  queries.push(  sql`update wanted_posts set buyer_id=${dst} where buyer_id=${src}`);
+  queries.push(  sql`update stores set submitted_by=${dst} where submitted_by=${src}`);
+  queries.push(  sql`insert into favorites (user_id, listing_id, created_at)
     select ${dst}, listing_id, created_at from favorites where user_id=${src}
-    on conflict (user_id, listing_id) do nothing`;
-  await sql`delete from favorites where user_id=${src}`;
-  await sql`update reports set reporter_id=${dst} where reporter_id=${src}
-    and not exists (select 1 from reports r2 where r2.reporter_id=${dst} and r2.listing_id=reports.listing_id)`;
-  await sql`delete from reports where reporter_id=${src}`;
-  await sql`update store_reports set reporter_id=${dst} where reporter_id=${src}
-    and not exists (select 1 from store_reports s2 where s2.reporter_id=${dst} and s2.store_name=store_reports.store_name)`;
-  await sql`delete from store_reports where reporter_id=${src}`;
-  await sql`insert into directory_ratings (user_id, stars, created_at, updated_at)
+    on conflict (user_id, listing_id) do nothing`);
+  queries.push(  sql`delete from favorites where user_id=${src}`);
+  queries.push(  sql`update reports set reporter_id=${dst} where reporter_id=${src}
+    and not exists (select 1 from reports r2 where r2.reporter_id=${dst} and r2.listing_id=reports.listing_id)`);
+  queries.push(  sql`delete from reports where reporter_id=${src}`);
+  queries.push(  sql`update store_reports set reporter_id=${dst} where reporter_id=${src}
+    and not exists (select 1 from store_reports s2 where s2.reporter_id=${dst} and s2.store_name=store_reports.store_name)`);
+  queries.push(  sql`delete from store_reports where reporter_id=${src}`);
+  queries.push(  sql`insert into directory_ratings (user_id, stars, created_at, updated_at)
     select ${dst}, stars, created_at, updated_at from directory_ratings where user_id=${src}
-    on conflict (user_id) do nothing`;
-  await sql`delete from directory_ratings where user_id=${src}`;
-  await sql`update interactions set buyer_id=${dst} where buyer_id=${src}
-    and not exists (select 1 from interactions i2 where i2.buyer_id=${dst} and i2.listing_id=interactions.listing_id)`;
-  await sql`update interactions set seller_id=${dst} where seller_id=${src}`;
-  await sql`delete from interactions where buyer_id=${src} or seller_id=${src}`;
-  await sql`update ratings set rater_id=${dst} where rater_id=${src}`;
-  await sql`update ratings set rated_id=${dst} where rated_id=${src}`;
-  await sql`delete from ratings where rater_id=${dst} and rated_id=${dst}`;
-  await sql`delete from users where id=${src}`;
-  const rows = await sql`update users set device_token_hash=${current.device_token_hash},
+    on conflict (user_id) do nothing`);
+  queries.push(  sql`delete from directory_ratings where user_id=${src}`);
+  queries.push(  sql`update interactions set buyer_id=${dst} where buyer_id=${src}
+    and not exists (select 1 from interactions i2 where i2.buyer_id=${dst} and i2.listing_id=interactions.listing_id)`);
+  queries.push(  sql`update interactions set seller_id=${dst} where seller_id=${src}`);
+  queries.push(  sql`delete from interactions where buyer_id=${src} or seller_id=${src}`);
+  queries.push(  sql`update ratings set rater_id=${dst} where rater_id=${src}`);
+  queries.push(  sql`update ratings set rated_id=${dst} where rated_id=${src}`);
+  queries.push(  sql`delete from ratings where rater_id=${dst} and rated_id=${dst}`);
+  queries.push(  sql`delete from users where id=${src}`);
+  queries.push(sql`update users set device_token_hash=${current.device_token_hash},
       pi_uid=${piUser.uid}, pi_username=${piUser.username}, pi_verified_at=now()
-    where id=${dst} returning id, pi_username`;
+    where id=${dst} returning id, pi_username`);
+  let results;
+  if (typeof sql.transaction === 'function') results = await sql.transaction(queries);
+  else { results = []; for (const q of queries) results.push(await q); }
+  const rows = results[results.length - 1];
   return { id: rows[0].id, username: rows[0].pi_username, merged: true };
 }
 module.exports = { getSql, resolveDatabaseUrl, ensureUser, validateListing, publicListing, maskPhone, clampPagination, validateStoreSuggestion, hashToken, validateDirectoryStars, directoryRatingSummary, WANTED_CATEGORIES, validateWanted, publicWanted, STORE_REPORT_REASONS, validateStoreReport, LISTING_CATEGORIES, WILAYAS, CONDITIONS, isUuid, isValidDeviceToken, isValidPhoto, escapeLike, checkRateLimit, sendRateLimited, requestIp, piAuthConfigured, parseBearerToken, validPiIdentity, verifyPiAccessToken, ensurePiColumns, linkPiUser };
