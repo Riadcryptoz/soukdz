@@ -8,7 +8,9 @@ function resolveDatabaseUrl(raw) {
   if (!raw) return null;
   try {
     const u = new URL(raw);
-    u.pathname = '/soukdz_testnet';
+    if (process.env.VERCEL_ENV === 'production') {
+      if (u.pathname === '/soukdz_testnet' || u.pathname === '/neondb') return null;
+    } else u.pathname = '/soukdz_testnet';
     return u.toString();
   } catch (e) { return null; }
 }
@@ -53,8 +55,8 @@ function isValidPhoto(p){
 }
 function requestIp(req){
   const h = (req && req.headers) || {};
-  const fwd = String(h['x-forwarded-for'] || '').split(',')[0].trim();
-  return (fwd || String(h['x-real-ip'] || '')).slice(0, 64) || 'unknown';
+  const parts = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);
+  return (String(h['x-real-ip'] || '').trim() || parts[parts.length - 1] || '').slice(0, 64) || 'unknown';
 }
 // Persistent rate limiting (serverless instances share Neon). Key combines
 // the authenticated device user with a hashed IP so minting fresh device
@@ -71,6 +73,7 @@ async function checkRateLimit(sql, req, user, action, limit, windowSeconds){
     })().catch(e => { rateTableReady = null; throw e; });
   }
   await rateTableReady;
+  if (Math.random() < 0.01) { try { await sql`delete from rate_limit_events where created_at < now() - interval '2 days'`; } catch(e){} }
   const who = user && user.id ? String(user.id) : 'anon';
   // Two budgets: per-account and per-IP. Minting fresh device tokens resets
   // only the account budget, never the IP budget.

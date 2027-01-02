@@ -1,4 +1,4 @@
-const { getSql, ensureUser, hashToken, validateDirectoryStars, directoryRatingSummary, isValidDeviceToken } = require('./_lib');
+const { getSql, ensureUser, hashToken, validateDirectoryStars, directoryRatingSummary, isValidDeviceToken, checkRateLimit, sendRateLimited } = require('./_lib');
 
 // Optional rating of the Pi stores directory service itself.
 // Fully voluntary, never gates content, no reward, any 1-5 value accepted.
@@ -23,6 +23,8 @@ module.exports = async (req, res) => {
   if (req.method === 'POST') {
     const stars = validateDirectoryStars((req.body || {}).stars);
     if (!stars) return res.status(400).json({ error: 'stars' });
+    const rl0 = await checkRateLimit(sql, req, null, 'directory_rating_ip', 30, 3600);
+    if (!rl0.allowed) return sendRateLimited(res, rl0);
     const user = await ensureUser(sql, req);
     if (!user) return res.status(401).json({ error: 'device_token_required' });
     await sql`insert into directory_ratings (user_id, stars) values (${user.id}, ${stars})

@@ -39,6 +39,8 @@ module.exports = async (req, res) => {
       return res.status(200).json({ wanted: rows.slice(0, limit).map(r => publicWanted(r)), limit, offset, hasMore, nextOffset: hasMore ? offset + limit : null });
     }
     if (req.method === 'POST') {
+      const rl0 = await checkRateLimit(sql, req, null, 'wanted_post_ip', 10, 3600);
+      if (!rl0.allowed) return sendRateLimited(res, rl0);
       const user = await ensureUser(sql, req);
       if (!user) return res.status(401).json({ error: 'device_token_required' });
       const b = req.body || {};
