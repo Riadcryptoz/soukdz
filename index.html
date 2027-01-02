@@ -59,7 +59,7 @@ document.documentElement.dataset.theme="light";</script>
   .logo{width:52px;height:52px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;
     background:linear-gradient(145deg,#047857,#064e3b);border:1px solid var(--line2);
     box-shadow:0 10px 28px rgba(5,150,105,.45);font-family:"Changa",sans-serif;font-size:30px;font-weight:800;color:#fff;line-height:1}
-  .brand h1{font-family:"Changa",sans-serif;font-size:28px;line-height:1.05;margin:0;font-weight:800;white-space:nowrap}
+  .brand h1{font-family:"Changa",sans-serif;font-size:28px;line-height:1.05;margin:0;font-weight:800;white-space:normal;overflow-wrap:anywhere}
   .brand h1 .dz{color:var(--emerald2)}
   .brand p{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:500}
   .pi-chip{margin-inline-start:auto;display:flex;align-items:center;gap:7px;background:rgba(16,185,129,.14);
@@ -266,6 +266,7 @@ document.documentElement.dataset.theme="light";</script>
     .sheet{border-radius:26px;border-bottom:1px solid var(--line2)}
   }
   .searchbar input[type="text"]{border:0;background:none;padding:0;box-shadow:none}
+  @media(max-width:640px){header.top{gap:8px}.brand{flex:1 1 150px}.brand h1{font-size:19px}.top-login-btn{padding:8px 11px;font-size:14px}.theme-btn{width:40px;height:40px}.lang-select{max-width:112px}}
   @media(max-width:520px){
     .logo{width:46px;height:46px;font-size:26px;border-radius:14px}
     .brand h1{font-size:21px}
@@ -2363,7 +2364,7 @@ svg{flex:0 0 auto}.leaflet-popup-content{direction:inherit;overflow-wrap:anywher
     btn.textContent = piLoginState.busy ? t('piLoginLoading') : (piLoginState.linked ? t('piLoginAgain') : t('piLoginBtn'));
     var topBtn = $("top-pi-login-btn"), topLabel = $("top-pi-login-label");
     if (topBtn && topLabel){
-      topBtn.disabled = piLoginState.busy;
+      topBtn.disabled = piLoginState.busy || (piLoginState.configured === false && !piLoginState.linked);
       topLabel.textContent = piLoginState.busy ? t('piLoginLoading') : (piLoginState.linked && piLoginState.username ? '@' + piLoginState.username : t('piLoginTop'));
     }
     if (piLoginState.linked && piLoginState.username) status.textContent = t('piLoginLinked') + piLoginState.username;
@@ -2393,7 +2394,7 @@ svg{flex:0 0 auto}.leaflet-popup-content{direction:inherit;overflow-wrap:anywher
       toast(t('piLoginOutside')); renderPiLogin(); return;
     }
     piLoginState.busy = true; renderPiLogin();
-    if (!piInitPromise) piInitPromise = Promise.resolve(window.Pi.init({ version:"2.0", sandbox:false }));
+    if (!piInitPromise) piInitPromise = Promise.resolve(window.Pi.init({ version:"2.0", sandbox:false })).catch(function(e){ piInitPromise = null; throw e; });
     piInitPromise.then(function(){
       return window.Pi.authenticate(["username"], onIncompletePiPayment);
     }).then(function(auth){
@@ -2776,10 +2777,12 @@ svg{flex:0 0 auto}.leaflet-popup-content{direction:inherit;overflow-wrap:anywher
   function loadEconomicNews(){
     fetch('/api/news').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if (!d || !Array.isArray(d.items) || !d.items.length) return;
-      var html = d.items.map(function(it){
-        return '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(it.source) + ':</b> ' + esc(it.title) + '</a>';
-      }).join('');
-      $("news-ticker-move").innerHTML = html + html;
+      var safe = d.items.filter(function(it){ try { var u = new URL(it.url); return u.protocol === 'https:' && !u.username && !u.password; } catch(e){ return false; } });
+      if (!safe.length) return;
+      var make = function(dup){ return safe.map(function(it){
+        return '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer"' + (dup ? ' tabindex="-1" aria-hidden="true"' : '') + '><b>' + esc(it.source) + ':</b> ' + esc(it.title) + '</a>';
+      }).join(''); };
+      $("news-ticker-move").innerHTML = make(false) + make(true);
     }).catch(function(){/* keep SoukDZ fallback headlines */});
   }
 
