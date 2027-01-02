@@ -1,6 +1,8 @@
 // Economic headlines ticker: public RSS from named publishers only.
 // Headlines + links only, attributed to source; no article text copied.
 const SOURCES = [
+  { name: 'Pi Network الرسمي', feed: 'https://minepi.com/blog/feed/', hosts: ['minepi.com', 'www.minepi.com'], limit: 4 },
+  { name: 'Pi Medium الرسمي', feed: 'https://medium.com/feed/pinetwork-official', hosts: ['medium.com', 'www.medium.com'], limit: 2 },
   { name: 'Bloomberg', feed: 'https://feeds.bloomberg.com/markets/news.rss', hosts: ['bloomberg.com', 'www.bloomberg.com'] },
   { name: 'Reuters', feed: 'https://www.reutersagency.com/feed/?best-topics=business-finance&post_type=best', hosts: ['reuters.com', 'www.reuters.com', 'reutersagency.com', 'www.reutersagency.com'] },
   { name: 'Financial Times', feed: 'https://www.ft.com/markets?format=rss', hosts: ['ft.com', 'www.ft.com'] },
@@ -92,7 +94,7 @@ async function fetchSource(source) {
         continue;
       }
       if (!r.ok) return [];
-      return parseFeed(await readCapped(r, 300000), source, 2);
+      return parseFeed(await readCapped(r, 300000), source, source.limit || 2);
     }
     return [];
   } catch (e) { return []; } finally { clearTimeout(timer); }
@@ -107,7 +109,7 @@ module.exports = async (req, res) => {
   }
   const groups = await Promise.all(SOURCES.map(fetchSource));
   const items = [];
-  for (let i = 0; i < 2; i++) for (const group of groups) if (group[i]) items.push(group[i]);
+  for (let i = 0; i < 4; i++) for (const group of groups) if (group[i]) items.push(group[i]);
   const payload = { items, sources: SOURCES.map(s => s.name), updatedAt: new Date().toISOString() };
   if (items.length) memo = { at: Date.now(), payload };
   res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
